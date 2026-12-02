@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>12/2(수) RTK와 학기 총정리 · 세포생물학 기말 대비</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d7a5a'/%3E%3Ccircle cx='12.5' cy='13' r='4.5' fill='white'/%3E%3Ccircle cx='21' cy='20.5' r='5' fill='white' fill-opacity='.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f5f0; --card:#ffffff; --ink:#17201b; --muted:#56675d; --line:#dde3dc; --line-2:#e9ede7;
+  --brand:#1d7a5a; --brand-ink:#0f4d39; --brand-soft:#e1f2ea;
+  --star:#c8372d; --star-soft:#fde8e5;
+  --warn:#7a5200; --warn-soft:#fcf1d8; --warn-line:#eed592;
+  --info:#1f5f99; --info-soft:#e7f0fa; --info-line:#c3d9ef;
+  --note:#6b3fa0; --note-soft:#f2eafa; --note-line:#dac8ee;
+  --ok:#17703a; --ok-soft:#e2f4e8; --bad:#b3261e; --bad-soft:#fbe7e5;
+  --quiz-bg:#f7f9f4;
+  --gold:#b07c08; --gold-soft:#fcf3dc;
+  --svg-a:#a8d6c3; --svg-b:#5fa98a; --svg-c:#e9b44c; --svg-d:#d9695f; --svg-e:#6d9bd1; --svg-line:#6c7b72;
+  --shadow:0 1px 2px rgba(20,40,30,.05),0 20px 44px -26px rgba(20,40,30,.22);
+  --sel:rgba(29,122,90,.2);
+  --m-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E");
+  --m-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --m-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1412; --card:#171e1b; --ink:#e7ede9; --muted:#9fb2a7; --line:#29342f; --line-2:#212a26;
+    --brand:#52c79c; --brand-ink:#aeeed6; --brand-soft:#16302a;
+    --star:#ff8d7e; --star-soft:#3a1e1b;
+    --warn:#f0c76a; --warn-soft:#2f260f; --warn-line:#56461a;
+    --info:#8fc2f0; --info-soft:#13263a; --info-line:#24475f;
+    --note:#cbabf0; --note-soft:#251b36; --note-line:#44335f;
+    --ok:#72dd99; --ok-soft:#13301f; --bad:#ff968c; --bad-soft:#3a1d1a;
+    --quiz-bg:#131a17;
+    --gold:#f2c14e; --gold-soft:#2f2710;
+    --svg-a:#2f6b57; --svg-b:#52c79c; --svg-c:#d2a13c; --svg-d:#e0786d; --svg-e:#6aa0dc; --svg-line:#8fa398;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 20px 44px -26px rgba(0,0,0,.7);
+    --sel:rgba(82,199,156,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1412; --card:#171e1b; --ink:#e7ede9; --muted:#9fb2a7; --line:#29342f; --line-2:#212a26;
+  --brand:#52c79c; --brand-ink:#aeeed6; --brand-soft:#16302a;
+  --star:#ff8d7e; --star-soft:#3a1e1b;
+  --warn:#f0c76a; --warn-soft:#2f260f; --warn-line:#56461a;
+  --info:#8fc2f0; --info-soft:#13263a; --info-line:#24475f;
+  --note:#cbabf0; --note-soft:#251b36; --note-line:#44335f;
+  --ok:#72dd99; --ok-soft:#13301f; --bad:#ff968c; --bad-soft:#3a1d1a;
+  --quiz-bg:#131a17;
+  --gold:#f2c14e; --gold-soft:#2f2710;
+  --svg-a:#2f6b57; --svg-b:#52c79c; --svg-c:#d2a13c; --svg-d:#e0786d; --svg-e:#6aa0dc; --svg-line:#8fa398;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 20px 44px -26px rgba(0,0,0,.7);
+  --sel:rgba(82,199,156,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px;scrollbar-color:var(--line) transparent;color-scheme:light dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16.5px/1.8 "Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  letter-spacing:-.006em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+::selection{background:var(--sel)}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:8px}
+a{color:var(--brand);text-decoration:none;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+.i{width:1.12em;height:1.12em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.i.fill{fill:currentColor;stroke:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- layout ---------- */
+.topbar{display:none}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:30px 16px 28px 24px;border-right:1px solid var(--line);scrollbar-width:thin}
+.side .course{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 3px}
+.side h1{font-size:17px;line-height:1.4;margin:0 0 18px;letter-spacing:-.025em;font-weight:750}
+.progress{margin:0 0 14px;padding:13px 14px 12px;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.progress .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.progress .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line-2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:100%;background:var(--brand);transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.grp{font-size:12px;font-weight:700;color:var(--muted);margin:20px 0 6px 10px}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;color:var(--ink);font-size:14.3px;line-height:1.4;transition:background .15s}
+.toc a:hover{background:var(--line-2)}
+.toc a.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:650}
+.toc .n{flex:none;width:23px;height:23px;border-radius:7px;background:var(--line-2);display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.toc a.on .n{background:var(--brand);color:#fff}
+.toc .t{flex:1}
+.toc .sc{flex:none;font-size:11.5px;font-weight:700;color:var(--muted);min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.toc .sc.done{color:var(--ok)}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--ink);transition:border-color .15s,color .15s}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.side .icon-btn{margin:22px 0 0 4px}
+main{padding:44px 40px 140px;min-width:0}
+.wrap{max-width:800px;margin:0 auto}
+
+/* ---------- hero ---------- */
+.hero{padding:10px 0 30px}
+.hero h2{font-size:clamp(32px,4.6vw,50px);line-height:1.16;margin:0 0 14px;letter-spacing:-.04em;font-weight:820;text-wrap:balance}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);margin:0 0 18px}
+.hero .meta span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:middle;margin-right:14px;opacity:.6}
+.hero .intro{margin:0;color:var(--ink);opacity:.86;max-width:60ch;font-size:16.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:550;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.chip.gold{color:var(--ink);background:var(--gold-soft);border-color:transparent}
+.chip.gold .i{color:var(--gold)}
+.chip.red{color:var(--star);background:var(--star-soft);border-color:transparent}
+.chip.warn{color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}
+.chip.note{color:var(--note);background:var(--note-soft);border-color:var(--note-line)}
+.chip.info{color:var(--info);background:var(--info-soft);border-color:var(--info-line)}
+
+details.scope{border:1px solid var(--line);border-radius:18px;background:var(--card);margin:0 0 40px}
+details.scope>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 20px;font-weight:700;font-size:15.5px}
+details.scope>summary::-webkit-details-marker{display:none}
+details.scope>summary .i{color:var(--brand);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.scope[open]>summary .i.chev{transform:rotate(90deg)}
+details.scope>summary small{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+details.scope>div{padding:0 22px 18px;font-size:15.3px}
+details.scope ul{margin:0;padding-left:20px}
+details.scope li{margin:6px 0}
+details.scope li::marker{color:var(--brand)}
+
+/* ---------- units ---------- */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin:0 0 44px;overflow:hidden}
+.unit-head{display:flex;gap:18px;align-items:flex-start;padding:32px 34px 8px}
+.unit-head .no{flex:none;width:44px;height:44px;border-radius:13px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;margin-top:2px}
+.unit-head h3{margin:0;font-size:clamp(22px,2.7vw,28px);line-height:1.3;letter-spacing:-.035em;font-weight:780;text-wrap:balance}
+.unit-head .lead{margin:8px 0 0;color:var(--muted);font-size:15.4px;line-height:1.7}
+.body{padding:4px 34px 28px}
+.body h4{font-size:17.5px;margin:34px 0 10px;display:flex;align-items:center;gap:9px;letter-spacing:-.025em;font-weight:720}
+.body h4::before{content:"";width:5px;height:17px;border-radius:3px;background:var(--brand);flex:none}
+.body p{margin:9px 0}
+.body ul,.body ol{margin:9px 0;padding-left:22px}
+.body li{margin:6px 0}
+.body li::marker{color:var(--brand)}
+.mk{font-style:normal;background:linear-gradient(transparent 60%,var(--star-soft) 60%);box-shadow:inset 0 -2px 0 var(--star);padding:0 1px}
+b.k{color:var(--brand-ink);font-weight:720}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace;background:var(--brand-soft);padding:1px 6px;border-radius:6px}
+
+.co{border-radius:14px;padding:14px 18px;margin:20px 0;border:1px solid;font-size:15.3px;line-height:1.75}
+.co>b:first-child{display:flex;align-items:center;gap:7px;font-size:13.2px;font-weight:720;margin-bottom:4px;letter-spacing:0}
+.co.lecture{background:var(--info-soft);border-color:var(--info-line)}
+.co.lecture>b:first-child{color:var(--info)}
+.co.warn{background:var(--warn-soft);border-color:var(--warn-line)}
+.co.warn>b:first-child{color:var(--warn)}
+.co.note{background:var(--note-soft);border-color:var(--note-line)}
+.co.note>b:first-child{color:var(--note)}
+.co.core{background:var(--brand-soft);border-color:transparent}
+.co.core>b:first-child{color:var(--brand-ink)}
+.co p{margin:5px 0}.co ul{margin:5px 0}
+
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.62;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+thead th{background:var(--brand-soft);color:var(--brand-ink);font-weight:700;font-size:13.5px;white-space:nowrap;border-bottom-color:var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{font-weight:650;background:color-mix(in srgb,var(--brand-soft) 40%,transparent);white-space:nowrap}
+
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:16px 0}
+.flow .st{flex:1 1 118px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.flow .st b{display:block;font-size:12px;color:var(--brand);margin-bottom:2px}
+.flow .ar{align-self:center;color:var(--muted);font-weight:700}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin:16px 0}
+.map a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink);font-size:14.2px;line-height:1.45;transition:border-color .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.map a:hover{border-color:var(--brand);transform:translateY(-1px)}
+.map a b{display:block;color:var(--brand);font-size:12px}
+.fig{margin:22px 0;padding:18px 12px 12px;text-align:center;background:var(--bg);border-radius:16px}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:13.2px;color:var(--muted);margin-top:8px;line-height:1.55}
+.svg-t{fill:var(--ink);font:600 13px "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif}
+.svg-s{fill:var(--muted);font:500 11.5px "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif}
+.svg-line{stroke:var(--svg-line);fill:none;stroke-width:1.6}
+.svg-a{fill:var(--svg-a)}.svg-b{fill:var(--svg-b)}.svg-c{fill:var(--svg-c)}.svg-d{fill:var(--svg-d)}.svg-e{fill:var(--svg-e)}
+.svg-bg{fill:var(--bg)}
+.sf-n{fill:var(--card);stroke:var(--svg-line);stroke-width:1.4}
+.sf-a{fill:var(--brand-soft);stroke:var(--svg-b);stroke-width:1.6}
+.sf-c{fill:var(--warn-soft);stroke:var(--svg-c);stroke-width:1.6}
+.sf-d{fill:var(--bad-soft);stroke:var(--svg-d);stroke-width:1.6}
+.sf-e{fill:var(--info-soft);stroke:var(--svg-e);stroke-width:1.4}
+.fig.overview{background:var(--card);border:1px solid var(--line);margin:0 0 44px;padding:22px 22px 14px}
+.ov{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;text-align:left}
+.ov-h{margin:0 0 12px;font-weight:760;font-size:15.5px;letter-spacing:-.025em}
+.ov-h small{display:block;font-weight:500;color:var(--muted);font-size:12.8px;letter-spacing:0;margin-top:1px}
+.ov-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px}
+.ov-l{flex:0 0 122px;font-size:12.8px;font-weight:650;color:var(--muted)}
+.ov-s .ov-l{flex-basis:100%}
+.ov a{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 5px;border-radius:9px;background:var(--brand-soft);color:var(--brand-ink);font-size:13.6px;font-weight:620;line-height:1.5;transition:background .15s}
+.ov a:hover{background:color-mix(in srgb,var(--brand) 22%,var(--brand-soft))}
+.ov a b{display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:6px;background:var(--brand);color:#fff;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.ov-note{font-size:12.8px;color:var(--muted)}
+.ov-ar{position:relative;height:30px;margin:-4px 0 4px;padding-left:30px;display:flex;align-items:center;font-size:12.5px;color:var(--muted)}
+.ov-ar::before{content:"";position:absolute;left:19px;top:2px;width:2px;height:19px;background:var(--svg-line)}
+.ov-ar::after{content:"";position:absolute;left:15px;top:20px;border:5px solid transparent;border-top:7px solid var(--svg-line);border-bottom:0}
+.fig-scroll{overflow-x:auto;scrollbar-width:thin}
+
+details.slides{margin:0 34px 28px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+details.slides>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px 16px;font-weight:650;font-size:15px}
+details.slides>summary::-webkit-details-marker{display:none}
+details.slides>summary .i{color:var(--brand);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.slides[open]>summary .i.chev{transform:rotate(90deg)}
+details.slides>summary small{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:2px 14px 14px}
+.sthumb{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.sthumb:hover{border-color:var(--brand);transform:translateY(-1px)}
+.sthumb img{display:block;width:100%;height:auto}
+.sthumb span{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.62);color:#fff;border-radius:6px;padding:1px 7px}
+dialog.lb{padding:0;border:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible}
+dialog.lb::backdrop{background:rgba(8,12,10,.84)}
+dialog.lb img{display:block;max-width:96vw;max-height:84vh;width:auto;height:auto;border-radius:10px;background:#fff;margin:0 auto}
+.lb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:12px;color:#fff;font-size:13.5px}
+.lb-bar button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:6px 13px;cursor:pointer;font-size:13px}
+.lb-bar button:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- quiz ---------- */
+.quiz{border-top:1px solid var(--line);background:var(--quiz-bg);padding:28px 34px 30px}
+.quiz-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px}
+.quiz-h h4{margin:0;font-size:18px;letter-spacing:-.025em;display:flex;align-items:center;gap:8px}
+.quiz-h h4 .i{color:var(--brand)}
+.lv{font-size:11.5px;font-weight:750;color:#fff;background:var(--star);border-radius:6px;padding:2px 8px}
+.quiz-h .sc{margin-left:auto;font-weight:750;color:var(--brand-ink);font-size:14.5px;font-variant-numeric:tabular-nums}
+.quiz-sub{font-size:13.6px;color:var(--muted);margin:0 0 16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;margin:14px 0;transition:border-color .3s}
+.q.is-ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.q.is-no{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.q .qn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px -8px 2px 0;font-size:12.5px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.q .qt{font-weight:620;line-height:1.72;font-size:16.2px}
+.q .qt ul{font-weight:450;margin:10px 0 2px;padding:10px 14px;list-style:none;background:var(--bg);border-radius:12px;font-size:15.4px}
+.q .qt li{margin:3px 0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:flex;align-items:flex-start;gap:10px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;line-height:1.6;font-size:15.3px;transition:border-color .15s,background .15s,opacity .2s}
+.opt:hover:not(:disabled){border-color:var(--brand);background:color-mix(in srgb,var(--brand-soft) 45%,var(--card))}
+.opt:active:not(:disabled){transform:translateY(1px)}
+.opt .m{flex:none;font-weight:800;color:var(--muted);min-width:20px}
+.opt>span:last-child{flex:1}
+.opt:disabled{cursor:default}
+.opt.right,.opt.wrong{padding-right:12px}
+.opt.right::after,.opt.wrong::after{content:"";flex:none;width:18px;height:18px;margin-top:3px;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .m{color:var(--ok)}
+.opt.right::after{background:var(--ok);-webkit-mask-image:var(--m-check);mask-image:var(--m-check)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .m{color:var(--bad)}
+.opt.wrong::after{background:var(--bad);-webkit-mask-image:var(--m-x);mask-image:var(--m-x)}
+.opt.dim{opacity:.55}
+.why{margin-top:14px;padding:13px 16px;border-radius:12px;font-size:15px;line-height:1.75;background:var(--bg)}
+.why.ok{background:var(--ok-soft)}.why.no{background:var(--bad-soft)}
+.why b.v{display:flex;align-items:center;gap:6px;font-size:13.6px;margin-bottom:3px}
+.why.ok b.v{color:var(--ok)}.why.no b.v{color:var(--bad)}
+@media (prefers-reduced-motion:no-preference){
+  .why.pop{animation:reveal .42s cubic-bezier(.16,1,.3,1)}
+  .opt.right.pop::after,.opt.wrong.pop::after{animation:stamp .36s cubic-bezier(.16,1,.3,1)}
+}
+@keyframes reveal{from{opacity:.25;transform:translateY(-6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@keyframes stamp{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.quiz-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;font-size:14px;color:var(--muted)}
+.quiz-f .next{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14.2px;padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--brand-ink)}
+.quiz-f .next:hover{border-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 13px;cursor:pointer;font-size:13.5px;font-weight:600}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ---------- summary ---------- */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px 34px}
+.sum h3{margin:0 0 4px;font-size:26px;letter-spacing:-.035em}
+.big{font-size:52px;font-weight:820;color:var(--brand);letter-spacing:-.04em;line-height:1.05;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.srow{display:grid;grid-template-columns:30px 1fr 64px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14.6px}
+.srow:last-child{border-bottom:0}
+.srow .bar{margin:5px 0 0}
+.wrongs{margin-top:28px}
+.wrongs h4{margin:0 0 8px;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.wrongs h4 .i{color:var(--bad)}
+.wrongs p{margin:0;color:var(--muted);font-size:14.5px}
+.wrongs a{display:flex;gap:12px;align-items:baseline;padding:10px 12px;margin:0 -12px;border-radius:10px;color:var(--ink);font-size:14.6px;line-height:1.55}
+.wrongs a:hover{background:var(--bg)}
+.wrongs a b{flex:none;color:var(--bad);font-size:12.5px;min-width:76px;font-variant-numeric:tabular-nums}
+
+/* ---------- personal star system ---------- */
+.stars{display:inline-flex;align-items:center}
+.sb{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);opacity:.5;transition:opacity .15s,color .15s,transform .18s cubic-bezier(.16,1,.3,1)}
+.sb .i{width:18px;height:18px;stroke-width:1.7}
+.sb:hover{opacity:1;color:var(--gold);transform:scale(1.14)}
+.sb.on{opacity:1;color:var(--gold)}
+.sb.on .i{fill:currentColor}
+.u-stars{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding-top:2px}
+.u-stars>span:first-child{font-size:11.5px;font-weight:650;color:var(--muted);padding-right:6px}
+.unit-head>div:not(.u-stars){flex:1;min-width:0}
+.starbox{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.starbox .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.starbox .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.star-toggle{width:100%;justify-content:center;margin-top:9px}
+.star-toggle .i{color:var(--gold)}
+.star-toggle[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
+.star-toggle:disabled{opacity:.5;cursor:not-allowed}
+.star-toggle:disabled:hover{border-color:var(--line);color:var(--ink)}
+.toc .stv{flex:none;display:inline-flex;color:var(--gold)}
+.toc .stv .i{width:11px;height:11px}
+.star-bar{position:sticky;top:14px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:11px 14px;margin:0 0 26px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--gold);box-shadow:var(--shadow);font-weight:650;font-size:14.5px}
+.star-bar[hidden]{display:none}
+.star-bar>.i{color:var(--gold)}
+.star-bar #starRetry{margin-left:auto}
+.star-bar .btn:disabled{opacity:.5;cursor:not-allowed}
+body.star-only .hero,body.star-only details.scope,body.star-only .fig.overview{display:none}
+body.star-only .unit:not(.has-star){display:none}
+body.star-only .unit:not(.u-star)>.body,body.star-only .unit:not(.u-star)>details.slides{display:none}
+body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
+.starlist h4 .i{color:var(--gold)}
+.starlist a b{color:var(--ink)}
+.starlist .lvs{display:inline-flex;color:var(--gold);margin-right:6px;vertical-align:-1px}
+.starlist .lvs .i{width:11px;height:11px}
+
+/* ---------- exam-prep hub link & date tag ---------- */
+.hub-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;padding:5px 11px 5px 7px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--brand-ink);font-size:12.8px;font-weight:650;transition:border-color .15s}
+.hub-link:hover{border-color:var(--brand)}
+.hub-link .i{transform:rotate(180deg);color:var(--brand)}
+.dtag{display:inline-flex;align-items:center;padding:1px 9px;border-radius:99px;background:var(--brand-soft);color:var(--brand-ink);font-weight:700}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  html{scroll-padding-top:72px}
+  .layout{display:block}
+  .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:12px;padding:10px 16px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar b{font-size:14.5px;flex:1;line-height:1.35;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+  .topbar .tb-prog{font-size:12.5px;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+  .side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:40;height:auto;background:var(--card);transform:translateX(-102%);transition:transform .32s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow);border-right:1px solid var(--line)}
+  body.nav-open .side{transform:none}
+  .scrim{display:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.36)}
+  main{padding:26px 16px 100px}
+  .hero{padding-top:4px}
+  .unit{border-radius:18px;margin-bottom:30px}
+  .unit-head{padding:22px 18px 4px;gap:13px}
+  .unit-head .no{width:38px;height:38px;font-size:15px;border-radius:11px}
+  .body{padding:2px 18px 20px}
+  .quiz{padding:20px 14px 22px}
+  .q{padding:15px 14px 16px}
+  .fig{margin:18px -6px;padding:14px 6px 10px}
+  .sum{padding:24px 18px}
+  .quiz-f .next{margin-left:0}
+  details.slides{margin:0 18px 20px}
+  .sgrid{grid-template-columns:1fr 1fr;padding:2px 10px 10px;gap:8px}
+  .fig.overview{padding:16px 12px 10px}
+  .ov{grid-template-columns:1fr;gap:14px}
+  .unit-head{flex-wrap:wrap}
+  .u-stars{order:3;flex-basis:100%;flex-direction:row;align-items:center;gap:4px;padding:0 0 0 51px;margin-top:-6px}
+  .star-bar{position:static}
+}
+@media (max-width:640px){
+  .fig-scroll svg{min-width:var(--minw)}
+  .fig-scroll+figcaption::before{content:"좌우로 밀어 보기 · ";color:var(--brand);font-weight:650}
+}
+@media print{.side,.topbar,.quiz,.scope,.u-stars,.star-bar{display:none}.layout{display:block}.unit{box-shadow:none;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.2-4.7A8 8 0 1 1 20.5 11.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-2.9L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.2"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19.2 8.8a2.3 2.3 0 0 0-3.2-3.2L4.8 16.8 4 20z"/><path d="m14.5 7 3 3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v1.9M12 19.3v1.9M5.5 5.5l1.3 1.3M17.2 17.2l1.3 1.3M2.8 12h1.9M19.3 12h1.9M5.5 18.5l1.3-1.3M17.2 6.8l1.3-1.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.8h3.8"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4.5"/><path d="M5 4.5h11l-2 4 2 4H5"/></symbol>
+</svg>
+<div class="topbar"><button class="icon-btn" id="navBtn" aria-label="목차 열기" aria-expanded="false" aria-controls="side"><svg class="i"><use href="#i-menu"/></svg>목차</button><b id="curTitle">RTK와 학기 총정리</b><span class="tb-prog" id="tbProg">0/12</span></div>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<aside class="side" id="side">
+  <a class="hub-link" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg>복습할 요일 고르기</a>
+  <p class="course">세포생물학 기말고사 대비 · <span class="dtag">12/2 수</span></p>
+  <h1>세포의 신호전달 ③ 효소 연계 수용체 · 학기 총정리</h1>
+  <div class="progress"><div class="row"><span>퀴즈 진행</span><span><b id="pDone">0</b> / <b id="pTotal">0</b>문항</span></div><div class="bar"><i id="pBar"></i></div><div class="row" style="margin-top:7px"><span>맞힌 문항</span><span><b id="pOk">0</b>문항</span></div></div>
+  <div class="starbox"><div class="row"><span>내 별표</span><span>문제 <b id="sQ">0</b> · 소단원 <b id="sU">0</b></span></div><button type="button" class="icon-btn star-toggle" id="starOnly" aria-pressed="false" disabled><svg class="i"><use href="#i-star"/></svg><span>별표만 보기</span></button></div>
+  <nav class="toc" id="toc" aria-label="소단원 목차">
+    <p class="grp">A · 효소 연계 수용체</p>
+    <a href="#u1" data-u="u1"><span class="n">1</span><span class="t">효소 연계 수용체와 RTK의 구조</span><span class="sc" data-sc="u1"></span></a>
+    <a href="#u2" data-u="u2"><span class="n">2</span><span class="t">RTK의 활성화: 이량체화와 교차 인산화</span><span class="sc" data-sc="u2"></span></a>
+    <p class="grp">B · 학기 총정리</p>
+    <a href="#u3" data-u="u3"><span class="n">3</span><span class="t">구획화: 장점 · 막 · 단점</span><span class="sc" data-sc="u3"></span></a>
+    <a href="#u4" data-u="u4"><span class="n">4</span><span class="t">방향성과 입체 구조, 그리고 신호전달</span><span class="sc" data-sc="u4"></span></a>
+    <p class="grp">정리</p>
+    <a href="#summary" data-u="summary"><span class="n"><svg class="i" style="width:13px;height:13px"><use href="#i-flag"/></svg></span><span class="t">종합 점수 · 오답 노트</span><span class="sc"></span></a>
+  </nav>
+  <button class="icon-btn" id="themeBtn" type="button"><svg class="i"><use href="#i-moon"/></svg><span>어두운 화면</span></button>
+</aside>
+<main>
+<div class="wrap">
+<div class="star-bar" id="starBar" hidden><svg class="i fill" aria-hidden="true"><use href="#i-star"/></svg><span id="starBarTxt"></span><button type="button" class="btn" id="starRetry">별표 문제 답 지우고 다시 풀기</button><button type="button" class="btn" id="starExit">전체 보기</button></div>
+
+<section class="hero">
+  <h2>RTK와 학기 총정리</h2>
+  <p class="meta"><span class="dtag">12/2 수요일</span><span>세포생물학의 이해</span><span>세포의 신호전달 ③ 효소 연계 수용체 (CH16) · 마지막 진도</span></p>
+  <p class="intro">세포생물학 진도의 마지막 시간입니다. 앞부분(1~2)은 세 번째 세포표면 수용체인 효소 연계 수용체, 그중에서도 <b>RTK</b>이고, 뒷부분(3~4)은 선생님이 이번 학기를 한 번에 정리해 준 내용입니다. 총정리는 지금까지의 페이지로 이어지는 지도처럼 쓰세요. 소단원마다 난이도 상 확인 퀴즈가 있고, 별을 눌러 중요도를 매기면 <b>별표만 보기</b>로 모아 복습할 수 있습니다.</p>
+  <div class="legend">
+    <span class="chip info"><svg class="i"><use href="#i-chat"/></svg>강의 중 강조</span>
+    <span class="chip warn"><svg class="i"><use href="#i-alert"/></svg>심화 · 시험 범위 밖</span>
+    <span class="chip note"><svg class="i"><use href="#i-search"/></svg>자료 표기 주의</span>
+    <span class="chip gold"><svg class="i fill"><use href="#i-star"/></svg>내 별표 1~3개</span>
+  </div>
+</section>
+
+<details class="scope" open>
+  <summary><svg class="i chev"><use href="#i-chev"/></svg>시험 범위 체크<small>수업 언급 + 슬라이드 기준</small></summary>
+  <div>
+    <ul>
+      <li><b class="k">출제 예고</b>: <b>7점짜리 문제</b> — RTK에 대한 설명을 주고 이름을 쓰게 한다. 답은 <b>RTK</b>(Receptor Tyrosine Kinase, 수용체 타이로신 인산화효소). 글자 순서를 바꿔 TKR처럼 쓰면 안 된다. 다른 반에도 똑같이 알려 준다고 했습니다.</li>
+      <li><b class="k">핵심</b>: 효소 연계 수용체 = 막을 <b>한 번</b> 관통(GPCR은 7번) · RTK의 세 부분(리간드 결합 부위 · 단일 막관통 도메인 · 타이로신 인산화효소 도메인) · <b>이량체화</b> · <b>교차 인산화</b> · 인산화된 RTK가 하위 신호전달 단백질을 활성화.</li>
+      <li><b class="k">몰라도 됨</b>: "그 PPT는 RTK만 아시면 됩니다. 다시 안 보셔도 돼요." → 9~11쪽(Ras · MAP 인산화효소 경로, PI 3-인산화효소 · Akt, Bad · Bcl2, Tor, GPCR과 RTK의 다섯 경로 비교 그림)과 12~15쪽 번외 세포내 수용체(스테로이드 호르몬 · 코티솔 · 에틸렌 · 신호 통합)는 수업에서 다루지 않았습니다.</li>
+      <li><b class="k">같은 말</b>: 수용체 타이로신 인산화효소 = 수용체 타이로신 카이네이스 = RTK · 이량체 = 2량체 · 교차 인산화 = cross-phosphorylation.</li>
+      <li><b class="k">기말 범위</b>: "우리는 1.5배의 시간을 들여서 지난번 중간고사랑 비슷한 범위를 했으니까 이번엔 다 들어가는 거죠." 중간고사 뒤에 배운 것 전부입니다.</li>
+      <li><b class="k">필수수행 (12/2, 수업 중 제출)</b>: 클래스룸의 PDF에 인포그래픽 4장 — ① GPCR의 <b>Gs 경로</b> ② <b>Gq 경로</b> (<a href="ch11.html#u10">12/1 페이지</a>) ③ 핵공 수송에서 <b>Ran</b>과 임포틴을 이용해 핵 안으로 들여오는 수송 (<a href="ch5.html#u5">11/4 페이지</a>) ④ <b>Rab</b>을 통한 소낭 수송 — 소낭이 출아한 다음 세포막과 융합할 때까지만 (<a href="ch5b.html#u10">11/10 페이지</a>).</li>
+    </ul>
+    <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">슬라이드와 수업 내용을 대조해 정리했습니다. 이번 PDF에는 필기가 없어 슬라이드 원문과 수업 내용만 썼습니다.</p>
+  </div>
+</details>
+
+<figure class="fig overview">
+  <div class="ov">
+    <div>
+      <p class="ov-h">효소 연계 수용체<small>RTK만</small></p>
+      <div class="ov-r"><span class="ov-l">구조</span><a href="#u1"><b>1</b>한 번 관통 · 세 부분</a></div>
+      <div class="ov-r"><span class="ov-l">활성화</span><a href="#u2"><b>2</b>이량체화 · 교차 인산화</a></div>
+    </div>
+    <div>
+      <p class="ov-h">학기 총정리<small>세포는 어떻게 움직이나</small></p>
+      <div class="ov-r ov-s"><span class="ov-l">구획</span><a href="#u3"><b>3</b>장점 · 막 · 단점</a></div>
+      <div class="ov-r ov-s"><span class="ov-l">원리</span><a href="#u4"><b>4</b>방향성 · 입체 구조 · 신호</a></div>
+    </div>
+  </div>
+  <figcaption>한눈에 보는 12/2 페이지. 이름을 누르면 해당 소단원으로 이동합니다.</figcaption>
+</figure>
+
+<!-- ================= U1 효소 연계 수용체와 RTK의 구조 ================= -->
+<section class="unit" id="u1">
+  <header class="unit-head"><span class="no">1</span><div>
+    <h3>효소 연계 수용체와 RTK의 구조</h3>
+    <p class="lead">세포표면 수용체의 세 번째 종류. 수용체 자체가 효소처럼 일한다. 막을 일곱 번 꿰뚫던 GPCR과 달리 막을 한 번만 지나간다.</p>
+  </div></header>
+  <div class="body">
+    <h4>세 가지 세포표면 수용체 다시 보기 (4쪽)</h4>
+    <ul>
+      <li>아주 작고 소수성인 신호분자는 인지질 이중층을 바로 통과한다. 크고 극성인 신호분자는 통과하지 못해 <b>세포 표면의 수용체 단백질</b>에 붙어 신호를 이어 간다(<a href="ch11.html#u5">12/1 페이지</a>).</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>수용체</th><th>구조</th><th>신호를 넘기는 방식</th></tr></thead>
+      <tbody>
+        <tr><th>이온 통로 연계 수용체</th><td>통로 단백질</td><td>리간드가 결합하면 통로가 열려 이온 유입 → 막전위를 빠르게 바꿈 (<a href="ch7.html">11/24</a>)</td></tr>
+        <tr><th>G 단백질 연계 수용체 (GPCR)</th><td><b>7회</b> 막관통</td><td>삼량체 G 단백질을 매개로 2차 전달자 조절 (<a href="ch11.html#u8">12/1</a>)</td></tr>
+        <tr><th>효소 연계 수용체</th><td><b>단일</b> 막관통이 많음</td><td>인산화 연쇄(캐스케이드)와 단백질 간 상호작용 복합체 형성 → 신호 증폭 · 분배</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b class="k">효소 연계 수용체</b>: 세포막을 <b>한 번</b> 관통하는 막단백질. 세포 밖 신호분자(리간드)가 결합하면 세포 안쪽 도메인 자체가 <b>효소 활성</b>을 나타내거나, 세포질 효소와 결합해 신호전달을 시작한다. 예: RTK.</li>
+      <li><b class="k">RTK (Receptor Tyrosine Kinase, 수용체 타이로신 인산화효소)</b>: 타이로신을 인산화시키는 수용체. 수용체이면서 <b>동시에 스스로 인산화효소(kinase)로 작용</b>할 수 있어서 효소 연계 수용체라고 부른다.</li>
+      <li>타이로신이 인산화되는 까닭은 곁사슬의 수산기(-OH) 때문이다(<a href="ch11.html#u6">12/1 분자 스위치</a>).</li>
+    </ul>
+    <figure class="fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="GPCR과 RTK의 구조 비교. 왼쪽 GPCR은 알파나선이 일곱 번 막을 관통한다. 오른쪽 RTK는 막을 한 번만 관통하며 세 부분으로 되어 있다: 세포 밖의 리간드 결합 부위, 세포막을 한 차례 가로지르는 단일 막관통 도메인, 세포 안의 타이로신 인산화효소 도메인. 인산화효소 도메인 아래쪽 꼬리에는 인산화될 타이로신이 여러 개 있다">
+        <rect x="8" y="96" width="624" height="38" style="fill:var(--line-2)"/>
+        <path d="M8 96H632M8 134H632" style="stroke:var(--svg-line);stroke-width:1.2"/>
+        <text x="14" y="22" class="svg-s">세포 밖</text><text x="14" y="242" class="svg-s">세포질</text>
+        <g style="fill:var(--svg-e)">
+          <rect x="70" y="88" width="7" height="54" rx="3"/><rect x="80" y="88" width="7" height="54" rx="3"/><rect x="90" y="88" width="7" height="54" rx="3"/><rect x="100" y="88" width="7" height="54" rx="3"/><rect x="110" y="88" width="7" height="54" rx="3"/><rect x="120" y="88" width="7" height="54" rx="3"/><rect x="130" y="88" width="7" height="54" rx="3"/>
+        </g>
+        <path d="M70 88Q66 70 80 72M137 142Q142 160 128 158" style="fill:none;stroke:var(--svg-e);stroke-width:3"/>
+        <text x="104" y="186" text-anchor="middle" class="svg-t">GPCR</text>
+        <text x="104" y="204" text-anchor="middle" class="svg-s">알파나선 7번 관통</text>
+        <path d="M218 20V230" style="stroke:var(--line);stroke-width:1;stroke-dasharray:4 4"/>
+        <path d="M338 40Q338 74 360 74Q382 74 382 40" style="fill:none;stroke:var(--svg-c);stroke-width:9;stroke-linecap:round"/>
+        <rect x="355" y="74" width="10" height="20" rx="3" style="fill:var(--svg-c)"/>
+        <rect x="353" y="92" width="14" height="46" rx="4" style="fill:var(--svg-e)"/>
+        <rect x="342" y="140" width="36" height="34" rx="10" style="fill:var(--svg-d)"/>
+        <path d="M360 174V214" style="stroke:var(--svg-d);stroke-width:7;stroke-linecap:round"/>
+        <g style="fill:var(--card);stroke:var(--svg-d);stroke-width:1.6"><circle cx="360" cy="184" r="5"/><circle cx="360" cy="198" r="5"/><circle cx="360" cy="212" r="5"/></g>
+        <path d="M392 52H446M372 115H446M384 157H446M370 198H446" style="stroke:var(--line-2);stroke-width:1;stroke:var(--muted);stroke-opacity:.5"/>
+        <g class="svg-s">
+          <text x="452" y="49" class="svg-t" style="font-size:12.5px">① 세포외 리간드 결합 부위</text><text x="452" y="66">신호분자가 결합</text>
+          <text x="452" y="112" class="svg-t" style="font-size:12.5px">② 단일 막관통 도메인</text><text x="452" y="129">막을 한 차례 가로지르며 구조 고정</text>
+          <text x="452" y="154" class="svg-t" style="font-size:12.5px">③ 타이로신 인산화효소 도메인</text><text x="452" y="171">세포 안쪽 촉매 부위</text>
+          <text x="452" y="202">○ = 인산화될 타이로신(Tyr)</text>
+        </g>
+        <text x="360" y="244" text-anchor="middle" class="svg-t">RTK</text>
+      </svg>
+      <figcaption>GPCR은 7번, RTK는 1번 관통. RTK는 그림처럼 단량체 하나씩 막에 꽂혀 있다가 신호가 오면 둘이 짝을 짓는다(2소단원).</figcaption>
+    </figure>
+    <h4>RTK의 세 부분 (6쪽)</h4>
+    <ul>
+      <li><b>세포외 리간드 결합 부위</b>: 신호분자 결합.</li>
+      <li><b>단일 막관통 도메인</b>: 세포막을 한 차례 가로지르며 구조를 고정.</li>
+      <li><b>세포내 촉매 도메인 또는 효소 결합 부위</b>: 리간드 결합에 따라 형태가 바뀌며 효소 활성을 발휘하거나 별도의 세포질 효소를 불러온다. RTK에서는 이 부분이 타이로신 인산화효소로 작동한다.</li>
+    </ul>
+    <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"GPCR은 몇 번 막 관통했지? 7번." 효소 연계 수용체는 한 번. 수업 그림의 예시는 EGF 수용체(6쪽)입니다.</div>
+  </div>
+  <div class="quiz" data-quiz="u1"></div>
+</section>
+
+<!-- ================= U2 RTK의 활성화 ================= -->
+<section class="unit" id="u2">
+  <header class="unit-head"><span class="no">2</span><div>
+    <h3>RTK의 활성화 — 이량체화와 교차 인산화</h3>
+    <p class="lead">떨어져 있던 두 수용체가 신호를 받으면 짝을 짓고, 서로의 타이로신에 인산기를 붙여 준다. 중요한 기작은 이 두 가지다.</p>
+  </div></header>
+  <div class="body">
+    <div class="co core"><b><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>7점 문제 예고</b>"시험 문제는… 이거에 설명을 주고 RTK를 적게 할 겁니다." 아래 특징을 주고 이름을 묻습니다. 답은 <b>RTK</b> — 글자 순서를 바꿔 쓰지 마세요.</div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 236" role="img" aria-label="RTK 활성화 네 단계. 1 불활성: 수용체 단량체 두 개가 떨어져 있다. 2 신호분자가 결합하면 두 수용체가 가까워져 이량체가 된다. 3 인산화효소가 활성화되어 ATP의 인산기로 서로의 타이로신을 인산화한다(교차 인산화). 4 인산화된 타이로신에 세포내 신호전달 단백질이 결합해 활성화되고 하위 신호전달 경로가 켜진다">
+        <defs><marker id="m11b2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <g style="fill:var(--card);stroke:var(--line)"><rect x="4" y="4" width="152" height="228" rx="12"/><rect x="164" y="4" width="152" height="228" rx="12"/><rect x="324" y="4" width="152" height="228" rx="12"/><rect x="484" y="4" width="152" height="228" rx="12"/></g>
+        <g style="fill:var(--line-2)"><rect x="4" y="64" width="152" height="30"/><rect x="164" y="64" width="152" height="30"/><rect x="324" y="64" width="152" height="30"/><rect x="484" y="64" width="152" height="30"/></g>
+        <g text-anchor="middle" class="svg-t" style="font-size:12.5px"><text x="80" y="24">① 불활성</text><text x="240" y="24">② 이량체화</text><text x="400" y="24">③ 교차 인산화</text><text x="560" y="24">④ 하위로 전달</text></g>
+        <g id="rtkL" style="fill:none">
+          <path d="M34 36Q34 56 46 56Q58 56 58 36" style="stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="42" y="56" width="8" height="42" rx="3" style="fill:var(--svg-e)"/><rect x="36" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+          <path d="M102 36Q102 56 114 56Q126 56 126 36" style="stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="110" y="56" width="8" height="42" rx="3" style="fill:var(--svg-e)"/><rect x="104" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        </g>
+        <g style="fill:var(--card);stroke:var(--svg-d);stroke-width:1.4"><circle cx="46" cy="114" r="4"/><circle cx="46" cy="128" r="4"/><circle cx="46" cy="142" r="4"/><circle cx="114" cy="114" r="4"/><circle cx="114" cy="128" r="4"/><circle cx="114" cy="142" r="4"/></g>
+        <ellipse cx="240" cy="34" rx="22" ry="8" style="fill:var(--svg-d);opacity:.85"/>
+        <path d="M206 38Q206 58 218 58Q230 58 230 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="214" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="208" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <path d="M250 38Q250 58 262 58Q274 58 274 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="258" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="252" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <g style="fill:var(--card);stroke:var(--svg-d);stroke-width:1.4"><circle cx="218" cy="114" r="4"/><circle cx="218" cy="128" r="4"/><circle cx="218" cy="142" r="4"/><circle cx="262" cy="114" r="4"/><circle cx="262" cy="128" r="4"/><circle cx="262" cy="142" r="4"/></g>
+        <ellipse cx="400" cy="34" rx="22" ry="8" style="fill:var(--svg-d);opacity:.85"/>
+        <path d="M366 38Q366 58 378 58Q390 58 390 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="374" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="368" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <path d="M410 38Q410 58 422 58Q434 58 434 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="418" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="412" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <g style="fill:var(--svg-c)"><circle cx="360" cy="114" r="6"/><circle cx="360" cy="128" r="6"/><circle cx="360" cy="142" r="6"/><circle cx="440" cy="114" r="6"/><circle cx="440" cy="128" r="6"/><circle cx="440" cy="142" r="6"/></g>
+        <g text-anchor="middle" style="font-size:8px;font-weight:700;fill:var(--ink)"><text x="360" y="117">P</text><text x="360" y="131">P</text><text x="360" y="145">P</text><text x="440" y="117">P</text><text x="440" y="131">P</text><text x="440" y="145">P</text></g>
+        <path d="M388 112Q400 100 412 112" style="fill:none;stroke:var(--svg-line);stroke-width:1.5" marker-end="url(#m11b2)"/>
+        <path d="M412 146Q400 158 388 146" style="fill:none;stroke:var(--svg-line);stroke-width:1.5" marker-end="url(#m11b2)"/>
+        <text x="400" y="176" text-anchor="middle" class="svg-s">ATP → ADP</text>
+        <ellipse cx="560" cy="34" rx="22" ry="8" style="fill:var(--svg-d);opacity:.85"/>
+        <path d="M526 38Q526 58 538 58Q550 58 550 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="534" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="528" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <path d="M570 38Q570 58 582 58Q594 58 594 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="578" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="572" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <g style="fill:var(--svg-c)"><circle cx="520" cy="114" r="6"/><circle cx="520" cy="142" r="6"/><circle cx="600" cy="114" r="6"/><circle cx="600" cy="142" r="6"/></g>
+        <path d="M494 120Q492 104 508 104Q520 104 516 118Z" class="sf-a"/>
+        <path d="M626 120Q628 104 612 104Q600 104 604 118Z" class="sf-a"/>
+        <path d="M494 150Q492 134 508 134Q520 134 516 148Z" class="sf-e"/>
+        <path d="M560 160V184" class="svg-line" marker-end="url(#m11b2)"/>
+        <g text-anchor="middle" class="svg-s">
+          <text x="80" y="190">단량체 둘이</text><text x="80" y="206">떨어져 있음</text>
+          <text x="240" y="190">신호분자 결합</text><text x="240" y="206">→ 둘이 가까워짐</text>
+          <text x="400" y="196">서로의 타이로신을</text><text x="400" y="212">인산화</text>
+          <text x="560" y="202">하위 신호전달</text><text x="560" y="218">단백질 활성화</text>
+        </g>
+      </svg>
+      <figcaption>빨간 막대 = 타이로신 인산화효소 도메인, 노란 P = 인산화된 타이로신. ③의 교차하는 화살표처럼 각자가 상대편을 인산화한다. ④의 초록 · 파랑 모양 = 인산화된 타이로신에 붙는 세포내 신호전달 단백질.</figcaption>
+    </figure>
+    <div class="flow">
+      <div class="st"><b>1 불활성</b>수용체 단량체가 각각 떨어져 있음</div><span class="ar">→</span>
+      <div class="st"><b>2 이량체화</b>신호분자가 결합하면 둘이 가까워져 이량체(한 줄 → 두 줄)</div><span class="ar">→</span>
+      <div class="st"><b>3 교차 인산화</b>인산화효소 기능이 활성화되어 서로의 타이로신을 인산화(ATP의 인산기)</div><span class="ar">→</span>
+      <div class="st"><b>4 하위 전달</b>인산화된 RTK가 다른 신호전달 단백질을 활성화 → 연계 경로 형성</div>
+    </div>
+    <ul>
+      <li><b class="k">이량체화(dimerization)</b>: 따로 떨어져 있던 수용체 두 개가 신호분자 결합 뒤 짝을 이루는 것.</li>
+      <li><b class="k">교차 인산화(cross-phosphorylation)</b>: 짝을 이룬 두 수용체가 <b>서로</b> 상대편의 타이로신을 인산화하는 것. 7쪽 그림에서는 ATP의 인산기를 쓴다(6 ATP → 6 ADP).</li>
+      <li>교차 인산화가 끝나면 수용체가 완전히 활성화되고, 인산화된 부분을 통해 다른 단백질들이 차례로 활성화되며 신호가 퍼진다.</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>문제에 이런 설명이 나오면</th><th>답</th></tr></thead>
+      <tbody>
+        <tr><td>세포막을 한 번 관통 · 수용체이면서 타이로신 인산화효소 · 신호분자가 결합하면 이량체화 · 서로를 인산화(교차 인산화)</td><td><b>RTK</b><br>(수용체 타이로신 인산화효소)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>수업에서는 인산화된 RTK가 "인산기를 또 다른 아이들한테 전해 준다"고 설명했습니다. 슬라이드 그림(5 · 7쪽)에는 하위 신호전달 단백질(중계 단백질)이 <b>인산화된 타이로신을 인식해 결합</b>하고 구조가 바뀌며 활성화되는 것으로 그려져 있습니다. 답안에는 "인산화된 RTK가 하위 신호전달 단백질을 활성화한다"고 쓰면 두 설명 모두와 맞습니다.</div>
+    <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>"그 PPT는 RTK만 아시면 됩니다. 다시 안 보셔도 돼요." 9쪽 Ras-GEF · Ras · MAP 인산화효소 연쇄, 10쪽 PI 3-인산화효소 · Akt · Bad · Bcl2 · Tor, 11쪽 다섯 경로 비교 그림, 12~15쪽 번외 세포내 수용체는 다루지 않았습니다. 12/1에 Ras는 "마지막에 RTK 하면서 배울 거거든요"라고 했지만, 12/2 수업에서는 Ras까지 가지 않았습니다.</div>
+  </div>
+  <div class="quiz" data-quiz="u2"></div>
+</section>
+
+<!-- ================= U3 구획화 ================= -->
+<section class="unit" id="u3">
+  <header class="unit-head"><span class="no">3</span><div>
+    <h3>학기 총정리 ① 구획화 — 장점 · 막 · 단점</h3>
+    <p class="lead">진도를 마치고 선생님이 이번 학기를 정리해 준 내용이다. 기말고사 범위의 중심은 세포를 칸으로 나누는 일, 구획화였다.</p>
+  </div></header>
+  <div class="body">
+    <h4>출발점: 단백질</h4>
+    <ul>
+      <li>중간고사 범위에서는 작은 단위체가 모였을 때 새로운 성질이 나타나는 <b>창발성</b>을 배웠다(탄수화물 · 지방 · 핵산 · 단백질).</li>
+      <li>그중 중요한 것은 <b>단백질</b> — 효소도, 방금 배운 수용체도, 통로도 거의 다 단백질이다. 세포 안에서 움직이는 많은 것이 단백질에 의존한다.</li>
+    </ul>
+    <h4>구획화의 장점</h4>
+    <figure class="fig">
+      <svg viewBox="0 0 640 300" role="img" aria-label="구획화 정리 그림. 세포막으로 세포 안과 밖이 나뉘고, 안에는 핵 · 소포체 · 골지체 · 리소좀 같은 구획이 있다. 1 리소좀에 가수분해효소를 가둬 그 안에서만 활성을 갖게 한다. 2 막을 사이에 두고 K+는 안에, Na+와 Ca2+는 밖에 많아 퍼텐셜 에너지, 곧 막전위가 생긴다. 3 작고 소수성인 분자는 막을 바로 지나고, 나머지는 막단백질 통로 · 수송체로 옮긴다. 4 구획이 너무 독립적이면 유기적으로 움직일 수 없으므로 소낭 수송으로 구획 사이를 잇는다">
+        <defs><marker id="m11b3" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <rect x="40" y="40" width="400" height="232" rx="60" style="fill:var(--card);stroke:var(--svg-line);stroke-width:5"/>
+        <rect x="40" y="40" width="400" height="232" rx="60" style="fill:none;stroke:var(--card);stroke-width:1.4"/>
+        <ellipse cx="128" cy="150" rx="46" ry="38" class="sf-n"/>
+        <text x="128" y="154" text-anchor="middle" class="svg-t" style="font-size:12px">핵</text>
+        <path d="M188 112Q206 150 188 188M204 108Q222 150 204 192" style="fill:none;stroke:var(--muted);stroke-opacity:.5;stroke-width:5;stroke-linecap:round"/>
+        <text x="200" y="210" text-anchor="middle" class="svg-s">소포체</text>
+        <path d="M268 120Q260 150 268 180M282 116Q274 150 282 184M296 120Q288 150 296 180" style="fill:none;stroke:var(--muted);stroke-opacity:.5;stroke-width:6;stroke-linecap:round"/>
+        <text x="282" y="202" text-anchor="middle" class="svg-s">골지체</text>
+        <circle cx="236" cy="150" r="5" class="sf-c"/>
+        <path d="M216 150H254" class="svg-line" marker-end="url(#m11b3)"/>
+        <circle cx="362" cy="110" r="26" class="sf-d"/>
+        <g style="fill:var(--svg-d)"><circle cx="354" cy="104" r="2.6"/><circle cx="368" cy="102" r="2.6"/><circle cx="362" cy="116" r="2.6"/><circle cx="352" cy="118" r="2.6"/><circle cx="372" cy="116" r="2.6"/></g>
+        <text x="362" y="150" text-anchor="middle" class="svg-s">리소좀</text>
+        <circle cx="362" cy="110" r="34" style="fill:none;stroke:var(--svg-d);stroke-width:1.4;stroke-dasharray:3 3"/>
+        <text x="372" y="208" class="svg-t" style="font-size:13px">K⁺</text><text x="402" y="232" class="svg-t" style="font-size:13px">K⁺</text>
+        <text x="458" y="70" class="svg-t" style="font-size:13px">Na⁺</text><text x="490" y="96" class="svg-t" style="font-size:13px">Ca²⁺</text><text x="18" y="292" class="svg-t" style="font-size:13px">Na⁺</text>
+        <path d="M300 18V62" class="svg-line" marker-end="url(#m11b3)"/>
+        <circle cx="300" cy="14" r="4" class="sf-e"/>
+        <rect x="430" y="168" width="20" height="40" rx="5" class="sf-a"/>
+        <path d="M478 188H456" class="svg-line" marker-end="url(#m11b3)"/>
+        <g class="svg-s">
+          <text x="476" y="134" class="svg-t" style="font-size:12.5px">① 기능 한정 · 보호</text><text x="476" y="150">가수분해효소를 리소좀에 가둠</text>
+          <text x="484" y="176" class="svg-t" style="font-size:12.5px">③ 선택적 투과성</text><text x="484" y="192">작고 소수성 → 바로 통과</text><text x="484" y="208">나머지 → 막단백질</text>
+          <text x="458" y="236" class="svg-t" style="font-size:12.5px">② 퍼텐셜 에너지</text><text x="458" y="252">K⁺ 안 · Na⁺ · Ca²⁺ 밖 → 막전위</text>
+          <text x="316" y="30" class="svg-t" style="font-size:12.5px">작고 소수성인 분자</text>
+          <text x="240" y="238" text-anchor="middle" class="svg-t" style="font-size:12.5px">④ 구획 사이 연결</text><text x="240" y="254" text-anchor="middle">소낭 수송</text>
+        </g>
+      </svg>
+      <figcaption>두꺼운 테두리 = 세포막(인지질 이중층). 점선 원 = 리소좀 막 안에 갇힌 가수분해효소. ①·②는 장점, ③은 구획을 만드는 막의 성질, ④는 단점을 메우는 방법.</figcaption>
+    </figure>
+    <ul>
+      <li>세포막으로 세포 안과 밖이 구분되고, 안에서도 핵 · 소포체 · 골지체 등으로 다시 나뉜다. 그 사이를 <b>소낭</b>이 중계한다.</li>
+      <li><b>① 안에서 일어나는 일을 그 안으로 한정</b>: 가수분해효소를 리소좀 같은 곳에 가둬, 바깥으로 터져 나오지 않고 그 안에서만 활성을 갖게 한다(<a href="ch6.html#u1">11/11 정정</a>). 구획마다 특정한 기능을 맡길 수 있다.</li>
+      <li>같은 방식으로 내용물을 <b>보호</b>할 수도 있다. 그 밖에도 장점이 많다.</li>
+      <li><b>② 퍼텐셜 에너지</b>: 막을 기준으로 K⁺는 안에, Ca²⁺ · Na⁺는 밖에 많다 → 세포막 수준의 퍼텐셜 에너지 = <b>막전위</b>(<a href="ch7.html#u2">11/24</a>). 세포소기관에도 퍼텐셜 에너지를 만들 수 있다.</li>
+    </ul>
+    <h4>③ 구획을 만드는 것: 인지질 이중층과 선택적 투과성</h4>
+    <ul>
+      <li>인지질은 <b>양친매성</b> → 이중층의 안쪽은 소수성, 바깥쪽은 친수성(<a href="ch6.html#u8">11/11</a>).</li>
+      <li>그래서 <b>선택적 투과성</b>을 갖는다: 소수성이면서 분자량이 작은 분자는 이중층을 바로 뚫고 지나간다.</li>
+      <li>그렇지 않은 물질은 <b>막단백질</b>로 옮긴다 — 통로를 만들 수도, 수송체를 만들 수도 있다 → 막을 통과하는 수송(<a href="ch6b.html#u6">11/17</a> · <a href="ch7.html#u1">11/24</a>).</li>
+    </ul>
+    <h4>④ 구획화의 단점과 해결</h4>
+    <ul>
+      <li>각 구획이 <b>너무 독립적</b>이면 하나의 개체로서 유기적으로 움직일 수 없다 → 구획끼리 어떻게 상호작용하는지 알아야 한다.</li>
+      <li>상호작용의 예: <b>소낭 수송</b>, <b>단백질 합성</b>, <b>인지질 합성</b> — 각 성분이 세포 안에서 총체적으로 어떻게 움직이는지(<a href="ch5b.html">11/10</a> · <a href="ch6.html#u5">11/11</a>).</li>
+    </ul>
+    <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"기말고사 범위에서는 본격적으로 구획화에 대해서 다뤘습니다." 장점(한정 · 보호 · 퍼텐셜)과 단점(너무 독립적 → 상호작용 필요)을 한 쌍으로 기억하세요.</div>
+  </div>
+  <div class="quiz" data-quiz="u3"></div>
+</section>
+
+<!-- ================= U4 방향성 · 입체 구조 · 신호전달 ================= -->
+<section class="unit" id="u4">
+  <header class="unit-head"><span class="no">4</span><div>
+    <h3>학기 총정리 ② 방향성과 입체 구조, 그리고 신호전달</h3>
+    <p class="lead">구획 사이를 오가는 움직임에는 방향이 있어야 하고, 모든 생체 분자의 일은 결국 입체 구조가 정한다. 마지막 두 단원은 세포와 바깥의 소통이었다.</p>
+  </div></header>
+  <div class="body">
+    <h4>방향성</h4>
+    <ul>
+      <li>"세포 안에서는 목적지가 항상 있어." A에서 B로 가야 하는데 돌아가거나 역행하면 문제가 생긴다.</li>
+      <li><b>① 비가역성 만들기</b>: ATP 같은 것의 <b>가수분해 에너지</b>를 투입하면 화학 평형 자체가 이동해 비가역성이 생기고, 한 방향으로만 갈 수 있다(운동 단백질 <a href="ch4.html#u5">11/3</a>, GTP 스위치 <a href="ch11.html#u7">12/1</a>).</li>
+      <li><b>② 특정 방향 지정</b>: COPII는 <b>순행</b>, COPI는 <b>역행</b>, 클라트린은 그 사이에서 매개(<a href="ch5b.html#u9">11/10</a> · <a href="ch11.html#u2">12/1 피복 소낭 표</a>).</li>
+    </ul>
+    <h4>입체 구조가 기능을 결정한다</h4>
+    <ul>
+      <li>단백질: <b>리간드</b>라는 신호분자가 붙으면 입체 구조가 바뀌고, 거기서 연계해 신호가 퍼져 나간다.</li>
+      <li>효소: 무언가가 달라붙으면 <b>알로스테릭</b>하게 저해되기도 한다(<a href="ch4.html#u2">11/3</a>).</li>
+      <li>GPCR: 리간드가 달라붙었을 때 구조가 변형된다(<a href="ch11.html#u8">12/1</a>).</li>
+      <li>DNA도 마찬가지: 큰 홈과 작은 홈은 입체 구조가 달라 기능도 다르다, A형 · B형 DNA — 중간고사 범위에서 예로 든 것.</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>원리</th><th>수업에서 든 예</th><th>다시 볼 곳</th></tr></thead>
+      <tbody>
+        <tr><th>구획화</th><td>리소좀에 가수분해효소 가두기 · 막전위</td><td><a href="ch6.html#u1">11/11</a> · <a href="ch7.html#u2">11/24</a></td></tr>
+        <tr><th>선택적 투과성</th><td>작고 소수성 → 통과, 나머지 → 통로 · 수송체</td><td><a href="ch6b.html#u6">11/17</a> · <a href="ch7.html#u1">11/24</a></td></tr>
+        <tr><th>구획 사이 상호작용</th><td>소낭 수송 · 단백질 합성 · 인지질 합성</td><td><a href="ch5b.html">11/10</a> · <a href="ch6.html#u5">11/11</a></td></tr>
+        <tr><th>방향성</th><td>ATP 가수분해로 비가역성 · COPII 순행 · COPI 역행 · 클라트린</td><td><a href="ch4.html#u5">11/3</a> · <a href="ch5b.html#u9">11/10</a></td></tr>
+        <tr><th>입체 구조 → 기능</th><td>리간드 결합 · 알로스테릭 저해 · GPCR 구조 변화</td><td><a href="ch4.html#u2">11/3</a> · <a href="ch11.html#u8">12/1</a></td></tr>
+        <tr><th>신호전달</th><td>리간드 결합 → 신호 증폭 · 확산 · 이온 통로와 신경 전달</td><td><a href="ch11.html">12/1</a> · <a href="ch7.html#u10">11/24</a></td></tr>
+      </tbody>
+    </table></div>
+    <h4>마지막 두 단원: 신호전달</h4>
+    <ul>
+      <li>지금까지는 세포 <b>안쪽</b> 구획들 사이의 상호작용을 봤고, 마지막 두 단원에서는 세포가 <b>바깥과 어떻게 소통하는지</b>를 보며 세포생물학을 마무리했다.</li>
+      <li>리간드가 달라붙었을 때 연계되어 신호가 어떻게 <b>증폭</b>되고 퍼져 나가는지, 이온 통로를 통한 <b>신경 전달</b>을 배웠다.</li>
+      <li>정리하면: 세포는 이런 물질들로 구성되어 있고, 그것들이 합목적적으로 움직인다는 것을 배운 학기.</li>
+    </ul>
+    <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>다음 학기 분자생물학을 위해 개념을 잘 세워 두라고 했습니다. "분자생물학은 요리하는 과목이고요. 세포생물학은 재료를 손질하는 과목입니다."</div>
+  </div>
+  <div class="quiz" data-quiz="u4"></div>
+</section>
+<!-- ================= 종합 ================= -->
+<section class="sum" id="summary">
+  <h3>종합 점수</h3>
+  <p style="color:var(--muted);margin:0">푼 문항 기준 정답률입니다. 낮은 소단원부터 다시 보세요.</p>
+  <div class="big" id="sumBig">–</div>
+  <p id="sumSub" style="margin:0 0 14px;color:var(--muted)"></p>
+  <div id="sumRows"></div>
+  <div class="wrongs starlist">
+    <h4><svg class="i fill" aria-hidden="true"><use href="#i-star"/></svg>별표 모아보기</h4>
+    <div id="starList"></div>
+  </div>
+  <div class="wrongs">
+    <h4><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>오답 노트</h4>
+    <div id="wrongList"><p>아직 틀린 문제가 없습니다.</p></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+    <button class="btn" id="resetAll" type="button"><svg class="i" aria-hidden="true"><use href="#i-retry"/></svg>모든 퀴즈 기록 지우기</button>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+</main>
+</div><!-- /layout -->
+<dialog class="lb" id="lb" aria-label="슬라이드 크게 보기"><img alt=""><div class="lb-bar"><button type="button" data-lb="-1">이전</button><span id="lbCap"></span><button type="button" data-lb="1">다음</button><button type="button" data-lb="x">닫기</button></div></dialog>
+
+<script>
+const UNITS = [
+  {id:'u1', name:'효소 연계 수용체와 RTK의 구조'},
+  {id:'u2', name:'RTK의 활성화: 이량체화와 교차 인산화'},
+  {id:'u3', name:'구획화: 장점 · 막 · 단점'},
+  {id:'u4', name:'방향성과 입체 구조, 그리고 신호전달'}
+];
+
+const L = s => '<ul>' + s.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+
+const QUIZ = {
+u1: [
+  { q: '효소 연계 수용체와 GPCR을 비교한 설명으로 옳은 것은?',
+    o: ['GPCR은 막을 한 번 관통하고, 효소 연계 수용체는 알파나선이 일곱 번 막을 관통한다.',
+        '효소 연계 수용체는 리간드가 결합하면 삼량체 G 단백질을 켜서 2차 전달자를 조절한다.',
+        '효소 연계 수용체는 막을 한 번 관통하며, 세포 안쪽 부분이 효소 활성을 띨 수 있다.',
+        '두 수용체 모두 리간드가 세포 안으로 들어온 뒤에야 세포질에서 수용체와 결합한다.',
+        'GPCR은 세포 안쪽 도메인 자체가 타이로신 인산화효소로 작용해 서로를 인산화한다.'],
+    a: 2,
+    w: '효소 연계 수용체는 세포막을 한 번 관통하고, 리간드가 결합하면 세포 안쪽 도메인 자체가 효소 활성을 나타내거나 세포질 효소와 결합한다. GPCR은 7회 막관통이며 삼량체 G 단백질을 거쳐 2차 전달자를 조절한다. 리간드는 두 경우 모두 세포 밖에서 수용체에 붙는다.' },
+  { q: 'RTK의 구조에 대한 설명으로 옳은 것만 모두 고르면?' +
+       L(['ㄱ. 세포 밖에는 신호분자가 결합하는 리간드 결합 부위가 있다.',
+          'ㄴ. 막관통 도메인이 세포막을 한 차례 가로지르며 구조를 고정한다.',
+          'ㄷ. 세포 안쪽 부분은 인지질 이중층 속에 묻혀 있어 효소 활성이 없다.']),
+    o: ['ㄱ, ㄴ', 'ㄱ', 'ㄷ', 'ㄱ, ㄷ', 'ㄴ, ㄷ'],
+    a: 0,
+    w: 'RTK = 세포외 리간드 결합 부위 + 단일 막관통 도메인 + 세포내 타이로신 인산화효소 도메인. ㄷ: 세포 안쪽 부분은 세포질에 있으며, 여기가 타이로신 인산화효소로 작동한다.' },
+  { q: '"RTK"라는 이름에 대한 설명으로 옳은 것은?',
+    o: ['Receptor Transport Kinase의 줄임말로, 이온을 수송하는 통로형 수용체라는 뜻이다.',
+        '타이로신을 분해하는 수용체라는 뜻이어서, 글자 순서를 바꿔 TKR로 써도 같은 답이다.',
+        '수용체와 효소가 서로 떨어진 두 단백질이라서 둘을 한데 묶어 부르는 이름이다.',
+        'Receptor Tyrosine Kinase의 줄임말이며, G 단백질 연계 수용체의 한 종류이다.',
+        'Receptor Tyrosine Kinase의 줄임말로, 수용체이면서 타이로신 인산화효소이다.'],
+    a: 4,
+    w: 'RTK = Receptor Tyrosine Kinase(수용체 타이로신 인산화효소). 수용체이면서 동시에 스스로 인산화효소로 작용해서 효소 연계 수용체다. 7점 문제의 답이므로 순서를 바꿔 쓰지 않는다.' }
+],
+u2: [
+  { q: 'RTK가 활성화되는 과정을 순서대로 나열한 것은?' +
+       L(['ㄱ. 두 수용체가 가까워져 이량체를 이룬다.',
+          'ㄴ. 신호분자(리간드)가 수용체에 결합한다.',
+          'ㄷ. 인산화된 RTK가 하위 신호전달 단백질을 활성화한다.',
+          'ㄹ. 인산화효소가 활성화되어 서로의 타이로신을 인산화한다.']),
+    o: ['ㄱ → ㄴ → ㄹ → ㄷ', 'ㄴ → ㄱ → ㄹ → ㄷ', 'ㄴ → ㄹ → ㄱ → ㄷ', 'ㄹ → ㄴ → ㄱ → ㄷ', 'ㄴ → ㄱ → ㄷ → ㄹ'],
+    a: 1,
+    w: '신호분자 결합(ㄴ) → 둘이 가까워져 이량체화(ㄱ) → 인산화효소 활성화, 교차 인산화(ㄹ) → 하위 신호전달 단백질 활성화(ㄷ). 이량체가 되어야 인산화효소 기능이 켜진다.' },
+  { q: 'RTK의 이량체화와 교차 인산화에 대한 설명으로 옳은 것만 모두 고르면?' +
+       L(['ㄱ. 불활성 상태에서는 수용체 단량체들이 서로 떨어져 있다.',
+          'ㄴ. 교차 인산화는 짝을 이룬 두 수용체가 서로 상대편의 타이로신을 인산화하는 것이다.',
+          'ㄷ. 교차 인산화에 쓰이는 인산기는 GTP가 GDP로 가수분해되며 나온다.']),
+    o: ['ㄱ', 'ㄷ', 'ㄴ, ㄷ', 'ㄱ, ㄴ', 'ㄱ, ㄴ, ㄷ'],
+    a: 3,
+    w: 'ㄷ: 슬라이드 7쪽 그림처럼 인산기는 ATP에서 온다(ATP → ADP). GTP를 GDP로 바꾸는 것은 GTP 결합 단백질의 스위치다.' },
+  { q: '신호분자는 결합하지만 두 수용체가 서로 가까워지지 못하는 돌연변이 RTK가 있다. 이 세포에서 예상되는 결과로 가장 적절한 것은?',
+    o: ['교차 인산화가 일어나지 않아, 하위 신호전달 단백질이 활성화되지 못한다.',
+        '리간드가 결합하지 못하므로 세포 밖 신호분자가 세포 안으로 직접 들어간다.',
+        '이량체가 없어도 교차 인산화는 정상이므로 하위 경로가 그대로 활성화된다.',
+        '수용체가 G 단백질을 대신 켜서 cAMP를 늘리는 방식으로 하위 경로를 켠다.',
+        '타이로신이 계속 인산화된 채로 남아 하위 경로가 끊임없이 켜져 있게 된다.'],
+    a: 0,
+    w: '이량체화가 되어야 인산화효소 기능이 활성화되고 서로를 인산화한다. 짝을 짓지 못하면 교차 인산화가 없고, 인산화된 RTK가 없으니 하위 신호전달 단백질도 켜지지 않는다. 리간드 결합 자체는 문제에서 정상이다.' }
+],
+u3: [
+  { q: '수업에서 정리한 구획화의 장점과 그 예를 옳게 짝지은 것은?',
+    o: ['보호 ─ 리소좀의 가수분해효소를 세포질에 풀어 두어 세포 전체를 지키게 한다.',
+        '퍼텐셜 에너지 ─ K⁺를 세포 밖에, Na⁺와 Ca²⁺를 세포 안에 많이 모아 둔다.',
+        '기능 한정 ─ 핵과 소포체를 하나로 합쳐 모든 반응을 한곳에서 일으키게 한다.',
+        '선택적 투과 ─ 크고 극성인 분자가 막단백질 없이 인지질 이중층을 통과한다.',
+        '기능 한정 ─ 가수분해효소를 리소좀 안에 가둬 그 안에서만 활성을 갖게 한다.'],
+    a: 4,
+    w: '구획화하면 안에서 일어나는 일을 그 안으로 한정할 수 있다: 가수분해효소를 리소좀에 가둬 바깥으로 터져 나오지 않고 그 안에서만 활성을 갖게 한다. 퍼텐셜 에너지는 K⁺ 안, Na⁺ · Ca²⁺ 밖. 크고 극성인 분자는 막단백질이 있어야 지나간다.' },
+  { q: '세포막과 선택적 투과성에 대한 설명으로 옳은 것만 모두 고르면?' +
+       L(['ㄱ. 인지질은 양친매성이어서 이중층의 안쪽은 소수성, 바깥쪽은 친수성을 띤다.',
+          'ㄴ. 작고 소수성인 분자는 인지질 이중층을 바로 통과할 수 있다.',
+          'ㄷ. 막을 바로 통과하지 못하는 물질은 모두 소낭 수송으로만 옮겨진다.']),
+    o: ['ㄱ', 'ㄷ', 'ㄱ, ㄴ', 'ㄴ, ㄷ', 'ㄱ, ㄴ, ㄷ'],
+    a: 2,
+    w: 'ㄷ: 바로 통과하지 못하는 물질은 막단백질 — 통로나 수송체 — 로 옮길 수 있다고 정리했다(막을 통과하는 수송).' },
+  { q: '수업에서 말한 구획화의 단점과 그에 대한 세포의 해결로 가장 적절한 것은?',
+    o: ['구획이 많을수록 막이 두꺼워지므로, 세포는 인지질 합성을 멈춰 막을 얇게 둔다.',
+        '각 구획이 너무 독립적이면 유기적으로 움직이지 못해, 소낭 수송 등으로 잇는다.',
+        '구획 안의 효소가 밖으로 터져 나오므로, 세포는 모든 효소를 세포질에만 둔다.',
+        '구획마다 생기는 퍼텐셜 에너지는 손해이므로, 이온 농도를 안팎에서 같게 맞춘다.',
+        '구획끼리는 물질을 주고받을 수 없어서, 단백질을 각 구획이 따로따로 만든다.'],
+    a: 1,
+    w: '구획이 너무 독립적이면 하나의 개체로 유기적으로 움직일 수 없다 → 구획 사이의 상호작용(소낭 수송, 단백질 합성, 인지질 합성)을 알아야 한다고 정리했다.' }
+],
+u4: [
+  { q: '세포 안에서 방향성을 유지하는 방법에 대한 설명으로 옳은 것은?',
+    o: ['ATP를 가수분해해도 화학 평형은 그대로여서 반응은 양쪽으로 똑같이 진행된다.',
+        'COPII 소낭은 역행, COPI 소낭은 순행 수송을 맡아 서로 반대 방향으로 이동한다.',
+        '세포 안에는 정해진 목적지가 없어서 물질이 확산으로만 고르게 퍼져 나간다.',
+        'ATP 같은 분자의 가수분해 에너지를 넣어 평형을 옮기면 한 방향으로 진행된다.',
+        '클라트린 소낭은 소포체에서 골지체로 가는 순행 수송만 맡아 방향을 정해 준다.'],
+    a: 3,
+    w: '세포 안에는 목적지가 항상 있다. ATP 같은 것의 가수분해 에너지를 투입하면 화학 평형이 이동해 비가역성이 생기고 한 방향으로만 간다. COPII = 순행, COPI = 역행, 클라트린은 그 사이를 매개한다(소포체 → 골지는 COPII).' },
+  { q: '입체 구조와 기능의 관계에 대한 설명으로 옳은 것만 모두 고르면?' +
+       L(['ㄱ. 리간드가 결합하면 GPCR의 구조가 바뀌어 신호가 이어진다.',
+          'ㄴ. 효소에 어떤 분자가 결합하면 알로스테릭하게 저해되기도 한다.',
+          'ㄷ. 아미노산 서열만 같으면 입체 구조가 달라져도 단백질의 기능은 그대로다.']),
+    o: ['ㄱ, ㄴ', 'ㄱ', 'ㄷ', 'ㄱ, ㄷ', 'ㄱ, ㄴ, ㄷ'],
+    a: 0,
+    w: '"입체 구조가 결국 기능을 결정한다." 리간드 결합에 따른 구조 변화(GPCR 포함), 알로스테릭 저해가 수업에서 든 예다. ㄷ은 그 반대 — 구조가 바뀌면 기능도 바뀐다.' },
+  { q: '수업에서 정리한 신호전달 단원의 의미로 가장 적절한 것은?',
+    o: ['세포 안 구획끼리의 물질 이동만 다루므로 세포와 바깥의 소통은 포함하지 않는다.',
+        '리간드가 결합해도 신호는 증폭되지 않고, 수용체 한 곳에서 반응이 끝나 버린다.',
+        '세포가 바깥과 소통하는 방식을 다루며, 리간드 결합 뒤 신호가 증폭되어 퍼진다.',
+        '이온 통로는 신호전달과 관계가 없으므로 신경 전달은 이 단원에서 다루지 않는다.',
+        '신호전달은 DNA의 홈 구조만으로 설명되므로 수용체 단백질은 필요하지 않게 된다.'],
+    a: 2,
+    w: '앞에서는 세포 안 구획 사이의 상호작용을 봤고, 마지막 두 단원에서는 세포가 바깥과 어떻게 소통하는지를 봤다: 리간드 결합 뒤 신호의 증폭과 확산, 이온 통로를 통한 신경 전달.' }
+]
+};
+
+/* ---------- state ---------- */
+const KEY = 'cellbio-ch11b-quiz-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+/* ---------- personal star system: rate units & questions 1–3 ---------- */
+const STAR_KEY = 'cellbio-ch11b-stars-v1';
+let stars = {};
+try { stars = JSON.parse(localStorage.getItem(STAR_KEY)) || {}; } catch (e) { stars = {}; }
+const saveStars = () => { try { localStorage.setItem(STAR_KEY, JSON.stringify(stars)); } catch (e) {} };
+const STAR_SVG = '<svg class="i fill" aria-hidden="true"><use href="#i-star"/></svg>';
+const starCtl = (key, label) =>
+  '<span class="stars" data-key="' + key + '" role="group" aria-label="' + label + ' 별표">' +
+  [1, 2, 3].map(v => '<button type="button" class="sb" data-v="' + v + '" title="별 ' + v + '개" aria-label="' + label + ' 별 ' + v + '개">' +
+    '<svg class="i" aria-hidden="true"><use href="#i-star"/></svg></button>').join('') +
+  '</span>';
+const MARK = ['①', '②', '③', '④', '⑤'];
+const TOTAL = UNITS.reduce((n, u) => n + QUIZ[u.id].length, 0);
+
+function stats(id) {
+  const st = state[id] || {}, qs = QUIZ[id];
+  let done = 0, ok = 0;
+  qs.forEach((q, i) => { if (st[i] != null) { done++; if (st[i] === q.a) ok++; } });
+  return { done, ok, n: qs.length };
+}
+
+const ICON = name => '<svg class="i" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+
+function renderQuiz(box) {
+  const id = box.dataset.quiz, qs = QUIZ[id];
+  const ui = UNITS.findIndex(u => u.id === id), nx = UNITS[ui + 1];
+  const next = nx
+    ? '<a class="next" href="#' + nx.id + '">다음 · ' + (ui + 2) + '. ' + nx.name + ICON('arrow') + '</a>'
+    : '<a class="next" href="#summary">종합 점수 · 오답 노트' + ICON('arrow') + '</a>';
+  box.innerHTML =
+    '<div class="quiz-h"><h4>' + ICON('pencil') + '개념 확인 퀴즈</h4><span class="lv">난이도 상</span><span class="sc" data-qsc></span></div>' +
+    '<p class="quiz-sub">하나를 고르면 바로 채점되고 해설이 열립니다. 함정 선택지에 주의하세요.</p>' +
+    qs.map((q, i) =>
+      '<div class="q" id="' + id + '-q' + (i + 1) + '" data-i="' + i + '"><div class="qn"><span>Q' + (i + 1) + '</span>' + starCtl(id + '-q' + (i + 1), 'Q' + (i + 1)) + '</div><div class="qt">' + q.q + '</div>' +
+      '<ol class="opts">' + q.o.map((o, k) =>
+        '<li><button class="opt" type="button" data-k="' + k + '"><span class="m">' + MARK[k] + '</span><span>' + o + '</span></button></li>').join('') +
+      '</ol><div class="why" hidden aria-live="polite"></div></div>').join('') +
+    '<div class="quiz-f"><span data-qmsg></span><button class="btn" type="button" data-retry hidden>' + ICON('retry') + '다시 풀기</button>' + next + '</div>';
+  const st = state[id] || {};
+  qs.forEach((q, i) => { if (st[i] != null) mark(box, id, i, st[i], false); });
+  refresh(id);
+}
+
+function mark(box, id, i, k, animate) {
+  const q = QUIZ[id][i], card = box.querySelector('.q[data-i="' + i + '"]');
+  const ok = k === q.a;
+  card.classList.add(ok ? 'is-ok' : 'is-no');
+  card.querySelectorAll('.opt').forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.a) b.classList.add('right');
+    else if (j === k) b.classList.add('wrong');
+    else b.classList.add('dim');
+    if (animate && (j === q.a || j === k)) b.classList.add('pop');
+  });
+  const why = card.querySelector('.why');
+  why.className = 'why ' + (ok ? 'ok' : 'no') + (animate ? ' pop' : '');
+  why.innerHTML = '<b class="v">' + (ok ? '정답' : '오답 · 정답은 ' + MARK[q.a]) + '</b>' + q.w;
+  why.hidden = false;
+}
+
+function refresh(id) {
+  const s = stats(id);
+  const box = document.querySelector('.quiz[data-quiz="' + id + '"]');
+  if (box) {
+    box.querySelector('[data-qsc]').textContent = s.done ? s.ok + ' / ' + s.n + ' 정답' : s.n + '문항';
+    box.querySelector('[data-qmsg]').textContent =
+      s.done === s.n ? (s.ok === s.n ? '완벽합니다. 다음 소단원으로!' : '틀린 문제의 해설을 읽고 본문의 해당 부분을 다시 확인하세요.') : (s.done ? (s.n - s.done) + '문항 남음' : '');
+    box.querySelector('[data-retry]').hidden = !s.done;
+  }
+  const badge = document.querySelector('.toc .sc[data-sc="' + id + '"]');
+  if (badge) { badge.textContent = s.done ? s.ok + '/' + s.n : ''; badge.classList.toggle('done', s.done === s.n); }
+  refreshGlobal();
+}
+
+function refreshGlobal() {
+  let done = 0, ok = 0;
+  const wrong = [];
+  const rows = UNITS.map((u, idx) => {
+    const s = stats(u.id); done += s.done; ok += s.ok;
+    const st = state[u.id] || {};
+    QUIZ[u.id].forEach((q, i) => {
+      if (st[i] != null && st[i] !== q.a) {
+        const plain = q.q.replace(/<\/?(ul|li)[^>]*>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        wrong.push('<a href="#' + u.id + '-q' + (i + 1) + '"><b>' + (idx + 1) + '단원 Q' + (i + 1) + '</b><span>' +
+          (plain.length > 70 ? plain.slice(0, 70) + '…' : plain) + '</span></a>');
+      }
+    });
+    const pct = s.n ? Math.round(100 * s.ok / s.n) : 0;
+    return '<div class="srow"><span style="color:var(--muted);font-weight:700">' + (idx + 1) + '</span>' +
+      '<div><a href="#' + u.id + '" style="color:var(--ink)">' + u.name + '</a><div class="bar"><i style="--p:' + (pct / 100) + '"></i></div></div>' +
+      '<span style="text-align:right;font-weight:700">' + (s.done ? s.ok + ' / ' + s.n : '–') + '</span></div>';
+  }).join('');
+  document.getElementById('pDone').textContent = done;
+  document.getElementById('pTotal').textContent = TOTAL;
+  document.getElementById('pOk').textContent = ok;
+  document.getElementById('pBar').style.setProperty('--p', done / TOTAL);
+  document.getElementById('sumRows').innerHTML = rows;
+  document.getElementById('sumBig').textContent = done ? Math.round(100 * ok / done) + '%' : '–';
+  document.getElementById('sumSub').textContent = '전체 ' + TOTAL + '문항 중 ' + done + '문항 풀이 · ' + ok + '문항 정답';
+  document.getElementById('tbProg').textContent = done + '/' + TOTAL;
+  document.getElementById('wrongList').innerHTML = wrong.length
+    ? wrong.join('')
+    : '<p>' + (done ? '틀린 문제가 없습니다.' : '퀴즈를 풀면 틀린 문제가 여기에 모입니다. 누르면 그 문제로 이동합니다.') + '</p>';
+}
+
+document.querySelectorAll('.quiz[data-quiz]').forEach(box => {
+  renderQuiz(box);
+  box.addEventListener('click', e => {
+    const id = box.dataset.quiz;
+    if (e.target.closest('[data-retry]')) { delete state[id]; save(); renderQuiz(box); refreshStars(); return; }
+    const btn = e.target.closest('.opt');
+    if (!btn || btn.disabled) return;
+    const i = +btn.closest('.q').dataset.i, k = +btn.dataset.k;
+    (state[id] = state[id] || {})[i] = k;
+    save(); mark(box, id, i, k, true); refresh(id);
+  });
+});
+document.getElementById('resetAll').addEventListener('click', () => {
+  if (!confirm('모든 소단원의 퀴즈 기록을 지울까요?')) return;
+  state = {}; save();
+  document.querySelectorAll('.quiz[data-quiz]').forEach(renderQuiz);
+  refreshStars();
+});
+
+/* ---------- nav: scroll spy, mobile drawer, theme ---------- */
+const links = [...document.querySelectorAll('.toc a')];
+const curTitle = document.getElementById('curTitle');
+const TITLE = curTitle.textContent;
+const io = new IntersectionObserver(es => {
+  es.forEach(en => {
+    if (!en.isIntersecting) return;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+    const ui = UNITS.findIndex(u => u.id === en.target.id);
+    curTitle.textContent = ui >= 0 ? (ui + 1) + '. ' + UNITS[ui].name : (en.target.id === 'summary' ? '종합 점수 · 오답 노트' : TITLE);
+  });
+}, { rootMargin: '-35% 0px -60% 0px' });
+document.querySelectorAll('.unit, #summary').forEach(s => io.observe(s));
+const navBtn = document.getElementById('navBtn');
+const setNav = open => { document.body.classList.toggle('nav-open', open); navBtn.setAttribute('aria-expanded', open); };
+navBtn.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
+document.getElementById('scrim').addEventListener('click', () => setNav(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+links.forEach(a => a.addEventListener('click', () => setNav(false)));
+
+document.querySelectorAll('.unit').forEach(sec => {
+  const ui = UNITS.findIndex(u => u.id === sec.id);
+  const box = document.createElement('div');
+  box.className = 'u-stars';
+  box.innerHTML = '<span>중요도</span>' + starCtl(sec.id, (ui + 1) + '단원');
+  sec.querySelector('.unit-head').appendChild(box);
+});
+document.querySelectorAll('.toc a[data-u^="u"]').forEach(a => {
+  const s = document.createElement('span');
+  s.className = 'stv';
+  s.setAttribute('aria-hidden', 'true');
+  a.querySelector('.sc').before(s);
+});
+const starOnlyBtn = document.getElementById('starOnly'), starBar = document.getElementById('starBar');
+
+function refreshStars() {
+  document.querySelectorAll('.stars[data-key]').forEach(el => {
+    const lv = stars[el.dataset.key] || 0;
+    el.querySelectorAll('.sb').forEach((b, j) => { b.classList.toggle('on', j < lv); b.setAttribute('aria-pressed', j < lv); });
+  });
+  let nQ = 0, nU = 0;
+  const items = [];
+  UNITS.forEach((u, ui) => {
+    const sec = document.getElementById(u.id), ulv = stars[u.id] || 0;
+    let any = !!ulv;
+    if (ulv) { nU++; items.push({ lv: ulv, ord: ui * 100, href: '#' + u.id, tag: '소단원 ' + (ui + 1), text: u.name }); }
+    QUIZ[u.id].forEach((q, i) => {
+      const key = u.id + '-q' + (i + 1), lv = stars[key] || 0, card = document.getElementById(key);
+      if (card) card.classList.toggle('q-star', !!lv);
+      if (!lv) return;
+      nQ++; any = true;
+      const plain = q.q.replace(/<\/?(ul|li)[^>]*>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      items.push({ lv, ord: ui * 100 + i + 1, href: '#' + key, tag: (ui + 1) + '단원 Q' + (i + 1), text: plain.length > 64 ? plain.slice(0, 64) + '…' : plain });
+    });
+    sec.classList.toggle('u-star', !!ulv);
+    sec.classList.toggle('has-star', any);
+    const stv = document.querySelector('.toc a[data-u="' + u.id + '"] .stv');
+    if (stv) stv.innerHTML = STAR_SVG.repeat(ulv);
+  });
+  document.getElementById('sQ').textContent = nQ;
+  document.getElementById('sU').textContent = nU;
+  starOnlyBtn.disabled = !(nQ + nU);
+  document.getElementById('starRetry').disabled = !nQ;
+  if (!(nQ + nU) && document.body.classList.contains('star-only')) setStarOnly(false);
+  document.getElementById('starBarTxt').textContent = '별표만 보는 중 · 문제 ' + nQ + '개 · 소단원 ' + nU + '개';
+  items.sort((a, b) => b.lv - a.lv || a.ord - b.ord);
+  document.getElementById('starList').innerHTML = items.length
+    ? items.map(it => '<a href="' + it.href + '"><b><span class="lvs">' + STAR_SVG.repeat(it.lv) + '</span>' + it.tag + '</b><span>' + it.text + '</span></a>').join('')
+    : '<p>소단원 제목이나 문제 옆의 별을 눌러 중요도(1~3개)를 매기면 여기에 별 많은 순으로 모입니다.</p>';
+}
+function setStarOnly(on) {
+  document.body.classList.toggle('star-only', on);
+  starOnlyBtn.setAttribute('aria-pressed', on);
+  starBar.hidden = !on;
+  if (on) window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.sb');
+  if (!b) return;
+  const key = b.closest('.stars').dataset.key, v = +b.dataset.v;
+  if ((stars[key] || 0) === v) delete stars[key]; else stars[key] = v;
+  saveStars();
+  refreshStars();
+});
+starOnlyBtn.addEventListener('click', () => { setStarOnly(!document.body.classList.contains('star-only')); setNav(false); });
+document.getElementById('starExit').addEventListener('click', () => setStarOnly(false));
+document.getElementById('starRetry').addEventListener('click', () => {
+  const touched = new Set();
+  Object.keys(stars).forEach(k => {
+    const m = k.match(/^(u\d+)-q(\d+)$/);
+    if (m && state[m[1]]) { delete state[m[1]][+m[2] - 1]; touched.add(m[1]); }
+  });
+  save();
+  touched.forEach(u => renderQuiz(document.querySelector('.quiz[data-quiz="' + u + '"]')));
+  refreshStars();
+  window.scrollTo(0, 0);
+});
+refreshStars();
+
+/* ---------- wide diagrams keep a readable size on phones (swipe sideways) ---------- */
+document.querySelectorAll('.fig svg[viewBox]').forEach(svg => {
+  const w = svg.viewBox.baseVal.width;
+  if (w < 500) return;
+  const box = document.createElement('div');
+  box.className = 'fig-scroll';
+  svg.style.setProperty('--minw', Math.round(w * 0.9) + 'px');
+  svg.before(box);
+  box.appendChild(svg);
+});
+
+/* ---------- slide lightbox (local build only has thumbnails) ---------- */
+const lb = document.getElementById('lb');
+if (document.querySelector('.sthumb')) {
+  const lbImg = lb.querySelector('img'), lbCap = document.getElementById('lbCap');
+  let list = [], idx = 0;
+  const show = () => { lbImg.src = list[idx].src; lbImg.alt = list[idx].alt; lbCap.textContent = list[idx].alt + ' · ' + (idx + 1) + '/' + list.length; };
+  const step = d => { idx = (idx + d + list.length) % list.length; show(); };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.sthumb');
+    if (!t) return;
+    list = [...t.closest('.sgrid').querySelectorAll('img')];
+    idx = list.indexOf(t.querySelector('img'));
+    show(); lb.showModal();
+  });
+  lb.addEventListener('click', e => {
+    const b = e.target.closest('[data-lb]');
+    if (b) { b.dataset.lb === 'x' ? lb.close() : step(+b.dataset.lb); return; }
+    if (e.target === lb) lb.close();
+  });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+} else {
+  lb.remove();
+}
+
+const root = document.documentElement, themeBtn = document.getElementById('themeBtn');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paintThemeBtn = () => {
+  const d = isDark();
+  themeBtn.innerHTML = ICON(d ? 'sun' : 'moon') + '<span>' + (d ? '밝은 화면' : '어두운 화면') + '</span>';
+};
+try { const t = localStorage.getItem('cellbio-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+paintThemeBtn();
+themeBtn.addEventListener('click', () => {
+  root.dataset.theme = isDark() ? 'light' : 'dark';
+  try { localStorage.setItem('cellbio-theme', root.dataset.theme); } catch (e) {}
+  paintThemeBtn();
+});
+</script>
+</body>
+</html>
