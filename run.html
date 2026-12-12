@@ -369,7 +369,7 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4.5"/><path d="M5 4.5h11l-2 4 2 4H5"/></symbol>
 </svg>
 <style>
-/* 정주행: every unit of every lesson, one per screen. Unit markup and quiz data are lifted from the built lesson pages. */
+/* 정주행: a digest of every unit, one per screen. The full unit and the quiz (lifted from the built lesson pages) open on demand. */
 html{scroll-padding-top:84px}
 .rb{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .rmain [hidden]{display:none!important}
@@ -383,32 +383,52 @@ html{scroll-padding-top:84px}
 .rb .icon-btn:disabled{opacity:.35;cursor:default;border-color:var(--line);color:var(--ink)}
 .rb-bar{height:3px;background:var(--line-2)}
 .rb-bar i{display:block;height:100%;background:var(--brand);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.rmain{padding:30px 24px 110px}
-.ep-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:0 2px 14px}
-.ep-top p{margin:0;font-size:14.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.ep-top p b{color:var(--ink);font-weight:750}
-.sw{display:inline-flex;align-items:center;gap:9px;min-height:40px;font-size:14px;font-weight:620;cursor:pointer;user-select:none}
-.sw input{appearance:none;width:40px;height:23px;margin:0;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .18s;flex:none}
-.sw input::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:var(--card);transition:transform .2s cubic-bezier(.16,1,.3,1)}
-.sw input:checked{background:var(--brand)}
-.sw input:checked::after{transform:translateX(17px)}
-.day-open{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;margin:0 0 20px;padding:20px 22px;border-radius:18px;background:var(--brand-soft);color:var(--brand-ink)}
-.day-open .d{grid-row:span 2;text-align:center;font-weight:800;font-size:25px;line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.day-open .d small{display:block;font-size:13px;font-weight:700;letter-spacing:0}
-.day-open h2{margin:0;font-size:21px;line-height:1.35;letter-spacing:-.03em;font-weight:780;text-wrap:balance}
-.day-open p{margin:0;font-size:14px;line-height:1.55}
-.rmain details.scope{margin:0 0 20px}
-.rmain .unit{margin:0 0 20px}
-.rmain .unit h3{outline:0}
-.no-quiz .quiz{display:none}
-.go{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:20px 22px;border:0;border-radius:18px;background:var(--brand);color:var(--card);cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)}
-.go:hover{transform:translateY(-2px)}
-.go:active{transform:none}
+.rmain{padding:22px 24px 40px}
+.day-open{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 2px 12px}
+.day-open b{font-size:17px;font-weight:780;letter-spacing:-.025em;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.day-open span{font-size:15px;color:var(--muted)}
+.rmain details.scope{margin:0 0 14px;border-radius:14px}
+.rmain details.scope>summary{padding:11px 18px;font-size:14.5px}
+.dg{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.dg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 26px 0}
+.dg-h>div{flex:1;min-width:0}
+.dg-h>.stars{flex:none;margin-right:-8px}
+.dg-h p{margin:0 0 2px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dg-h h2{margin:0;font-size:clamp(21px,3vw,26px);line-height:1.32;letter-spacing:-.035em;font-weight:790;text-wrap:balance;outline:0}
+.dg-b{padding:8px 26px 20px}
+.dg-b ul{margin:10px 0;padding-left:19px}
+.dg-b li{margin:7px 0;line-height:1.66}
+.dg-b li::marker{color:var(--brand)}
+.dg-b li b,.dt b{font-weight:750;color:var(--brand-ink)}
+.dg-b .fig{margin:14px 0;padding:12px 8px 10px;border-radius:14px}
+.dt{margin:12px 0;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.dt table{min-width:0;table-layout:auto;font-size:15px;line-height:1.5}
+.dt th,.dt td{padding:8px 13px}
+.dt thead th{font-size:13.5px;white-space:normal}
+.dt tbody th{white-space:normal;min-width:62px}
+.say{display:flex;gap:11px;align-items:baseline;margin:12px 0 4px;padding:10px 14px;border-radius:12px;background:var(--info-soft);font-size:15.2px;line-height:1.6}
+.say .lb{flex:none;font-size:13px;font-weight:780;color:var(--info)}
+.say.exam{background:var(--gold-soft)}
+.say.exam .lb{color:var(--warn)}
+.more{border-top:1px solid var(--line)}
+.more>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 26px;cursor:pointer;font-size:15px;font-weight:680}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary .i{color:var(--brand);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.more[open]>summary .i{transform:rotate(90deg)}
+.more>summary:hover{color:var(--brand)}
+.more>summary em{margin-left:auto;font-style:normal;font-weight:600;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.more .body{padding-top:0}
+.more .body>h4:first-child{margin-top:8px}
+.more .quiz{border-top:0;padding-top:4px}
+.go{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:13px 20px;border:0;border-radius:16px;background:var(--brand);color:var(--card);cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.go:active{transform:translateY(1px)}
 .go span{flex:1;min-width:0}
-.go small{display:block;font-size:13.5px;font-weight:600;line-height:1.5}
-.go b{display:block;font-size:19px;line-height:1.4;letter-spacing:-.03em;font-weight:780;text-wrap:balance}
-.go .i{width:24px;height:24px}
-.left{margin:10px 4px 0;font-size:14px;color:var(--muted)}
+.go small{display:block;font-size:13px;font-weight:600;line-height:1.4}
+.go b{display:block;font-size:17px;line-height:1.4;letter-spacing:-.025em;font-weight:770}
+.go .i{width:22px;height:22px}
+#go{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;margin-top:16px;box-shadow:0 0 0 6px var(--bg)}
+#go b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#endmark{height:1px}
 @media (prefers-reduced-motion:no-preference){.enter{animation:epIn .34s cubic-bezier(.16,1,.3,1)}}
 @keyframes epIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* list */
@@ -424,6 +444,7 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
 .ep[aria-current]{background:var(--brand-soft);color:var(--brand-ink);font-weight:700}
 .ep>span:first-child{color:var(--muted);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .ep em{font-style:normal;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ep .tg{display:inline-block;margin-left:7px;padding:0 7px;border-radius:6px;background:var(--gold-soft);color:var(--warn);font-size:12px;font-weight:750;line-height:1.7;vertical-align:1px}
 .ep .ck{width:17px;height:17px;background:var(--brand);-webkit-mask:var(--m-check) center/contain no-repeat;mask:var(--m-check) center/contain no-repeat;visibility:hidden}
 .ep.seen .ck{visibility:visible}
 .eps-f{padding:12px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:var(--muted)}
@@ -446,11 +467,14 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
   .rb-in{padding:7px 10px;gap:6px}
   .hide-s{display:none}
   .rb-t span{display:none}
-  .rmain{padding:18px 12px 80px}
-  .day-open{padding:16px 18px;gap:2px 16px}
-  .day-open h2{font-size:18.5px}
-  .go{padding:18px}
-  .go b{font-size:17.5px}
+  .rmain{padding:14px 12px 30px}
+  .dg-h{padding:17px 18px 0}
+  .dg-b{padding:6px 18px 16px}
+  .dg-b li{font-size:16px}
+  .dt th,.dt td{padding:7px 10px}
+  .dt table{font-size:14.5px}
+  .say{padding:9px 12px;gap:9px;font-size:14.8px}
+  .more>summary{padding:8px 18px}
 }
 </style>
 <header class="rb">
@@ -483,7 +507,8 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">슬라이드·필기본과 수업 내용을 대조해 정리했습니다. 범위는 수업 공지로 한 번 더 확인하세요.</p>
   </div>
 </details></template>
-<template id="t-ch4-u1"><section class="unit">
+<template id="d-ch4-u1"><ul><li>Y자 모양. 양 끝의 <b>항원결합부위</b> 2개가 항원과 입체적으로 맞을 때만 결합한다(특이성).</li><li>연구에 쓰기 ① <b>순수 분리</b>: 항체를 붙인 비즈로 원하는 단백질만 건진다.</li><li>연구에 쓰기 ② <b>분자 꼬리표</b>: 형광 염료는 형광현미경, 금 입자는 전자현미경으로 위치를 본다.</li><li><b>2차 항체</b>는 1차 항체에 여러 개 붙어 신호를 증폭한다.</li></ul><p class="say"><b class="lb">강조</b><span>깊게 안 들어간다. 항원결합부위가 있고 특이적으로 결합한다는 것까지면 충분하다.</span></p></template>
+<template id="t-ch4-u1">
   <header class="unit-head"><span class="no">1</span><div>
     <h3>항체 — 특이적으로 결합하는 단백질</h3>
     <p class="lead">효소에 이어 살펴보는 또 하나의 대표 단백질. 구조는 가볍게, "특이적 입체 결합"이 연구 도구로 어떻게 쓰이는지가 핵심입니다.</p>
@@ -554,8 +579,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co core"><b>왜 2차 항체를 쓰나?</b>2차 항체는 <b>1차 항체에 결합</b>하므로 항원에 특이적일 필요가 없고, 1차 항체 하나에 2차 항체 여러 개가 붙어 <b>신호가 증폭</b>된다. 1차 항체는 조금만 써도 된다.</div>
   </div>
   <div class="quiz" data-quiz="u1"></div>
-</section></template>
-<template id="t-ch4-u2"><section class="unit">
+</template>
+<template id="d-ch4-u2"><ul><li><b>다른자리 입체성 조절</b>: 활성 부위가 아닌 <b>조절 부위</b>에 분자가 비공유결합해 효소의 모양과 활성이 바뀐다.</li><li>활성자는 활성형을, 저해제는 불활성형을 안정시킨다.</li><li><b>협동성</b>: 기질 하나가 붙으면 다른 소단위체의 활성 부위까지 활성이 커진다.</li><li>헤모글로빈: 산소가 하나 붙으면 나머지 자리의 친화도가 오른다. 폐에서 잔뜩 싣고, 산소가 부족한 조직에서 한꺼번에 내린다.</li></ul></template>
+<template id="t-ch4-u2">
   <header class="unit-head"><span class="no">2</span><div>
     <h3>다른자리 입체성 조절과 협동성</h3>
     <p class="lead">조절 분자가 활성 부위가 아닌 '다른 자리'에 붙어 효소 모양을 바꾼다. 소단위체끼리 변화를 주고받으면 협동성이 된다.</p>
@@ -650,8 +676,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </figure>
   </div>
   <div class="quiz" data-quiz="u2"></div>
-</section></template>
-<template id="t-ch4-u3"><section class="unit">
+</template>
+<template id="d-ch4-u3"><ul><li>경로의 <b>최종 생성물</b>이 <b>초기 효소</b>의 조절 부위에 붙어 경로를 멈춘다.</li><li>다른자리 입체성 조절의 한 형태라서, 최종 생성물이 첫 기질과 닮을 필요가 없다.</li><li>비공유, 가역적 결합이라 최종 생성물이 줄면 억제가 풀린다.</li><li>의의: 재료와 에너지 낭비를 막는다.</li></ul></template>
+<template id="t-ch4-u3">
   <header class="unit-head"><span class="no">3</span><div>
     <h3>되먹임 억제 (negative feedback)</h3>
     <p class="lead">경로의 최종 생성물이 경로 초기 효소를 다른자리 입체성으로 억제해, 필요 이상 만들지 않게 한다.</p>
@@ -687,8 +714,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>교재 그림의 빨간 선들은 모두 되먹임 억제 — 실제 대사 경로 곳곳에 아주 많이 쓰인다. 경로 앞단을 막으니 뒤에 쌓일 중간물질도 안 만들고, 재료와 에너지를 둘 다 아낀다.</div>
   </div>
   <div class="quiz" data-quiz="u3"></div>
-</section></template>
-<template id="t-ch4-u4"><section class="unit">
+</template>
+<template id="d-ch4-u4"><ul><li>인산기를 <b>공유결합</b>으로 붙였다 뗀다. 붙이는 효소는 <b>kinase</b>, 떼는 효소는 <b>phosphatase</b>.</li><li>인산기의 음전하가 양전하 곁사슬을 끌어당긴다 → 구조가 바뀐다 → 활성이 바뀐다.</li><li>광인산화와 산화적 인산화는 다른 말이다. ADP로 ATP를 만드는 것.</li></ul><p class="say"><b class="lb">주의</b><span>인산화가 곧 켜짐은 아니다. 켜지는 단백질도, 꺼지는 단백질도 있다.</span></p></template>
+<template id="t-ch4-u4">
   <header class="unit-head"><span class="no">4</span><div>
     <h3>인산화 (phosphorylation)</h3>
     <p class="lead">인산기를 단백질에 공유결합으로 붙였다 뗐다 하며 단백질을 켜고 끈다. 포유류 세포 단백질의 1/3 이상이 인산화된다.</p>
@@ -741,8 +769,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </table></div>
   </div>
   <div class="quiz" data-quiz="u4"></div>
-</section></template>
-<template id="t-ch4-u5"><section class="unit">
+</template>
+<template id="d-ch4-u5"><ul><li><b>GTP 결합 = ON, GDP 결합 = OFF</b>.</li><li>켜는 것은 <b>신호</b>(GDP를 GTP로 교체), 끄는 것은 <b>단백질 자신</b>(GTP 가수분해).</li><li>인산화 스위치는 붙이고 떼는 효소가 따로 필요하다.</li><li><b>운동단백질</b>: ATP 가수분해 단계를 되돌릴 수 없어서 <b>한 방향</b>으로만 걷는다.</li></ul><p class="say"><b class="lb">강조</b><span>GTP 스위치는 "굉장히 중요한 분량". 신호전달에서 다시 나온다.</span></p></template>
+<template id="t-ch4-u5">
   <header class="unit-head"><span class="no">5</span><div>
     <h3>GTP 분자 스위치 · ATP로 비가역성 부여</h3>
     <p class="lead">뉴클레오타이드 삼인산의 가수분해를 이용하는 두 방식: GTP-결합 단백질의 ON/OFF 스위치와, ATP 가수분해로 한 방향 운동을 만드는 운동단백질.</p>
@@ -828,8 +857,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </div>
   </div>
   <div class="quiz" data-quiz="u5"></div>
-</section></template>
-<template id="t-ch4-u6"><section class="unit">
+</template>
+<template id="d-ch4-u6"><ul><li><b>다효소 복합체</b>: 앞 효소의 생성물이 바로 옆 효소의 기질이 되어 반응이 쉽게 이어진다.</li><li>효소는 특정 막에 박혀 있거나, 소기관 안쪽 용액에 자리 잡는다.</li><li><b>단백질 기구</b>: 여러 단백질이 한 몸처럼 일한다. ATP나 GTP가 가수분해되며 구조가 규칙적으로 바뀐다.</li><li><b>골격 단백질</b>: 여러 단백질이 제자리에 모이도록 틀을 잡아 준다.</li></ul></template>
+<template id="t-ch4-u6">
   <header class="unit-head"><span class="no">6</span><div>
     <h3>단백질 기구와 지역화</h3>
     <p class="lead">효소들을 한곳에 모으고 고정해 경로에 질서를 준다. 여러 단백질이 한 몸처럼 움직이면 단백질 기구, 그 틀을 잡아 주면 골격 단백질.</p>
@@ -887,8 +917,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </ul>
   </div>
   <div class="quiz" data-quiz="u6"></div>
-</section></template>
-<template id="t-ch4-u7"><section class="unit">
+</template>
+<template id="d-ch4-u7"><ul><li>단백질과 RNA가 <b>약한 결합</b>으로 뭉친 <b>막 없는</b> 구획(응축체). 대표 예는 핵 속의 <b>인</b>.</li><li>기름방울처럼 둥글고, 서로 합쳐지거나 나뉜다(위상 분리).</li><li>장점: 막을 만드는 에너지 없이 스스로 구획을 만들고, 필요하면 쪼개지고 합쳐진다.</li></ul></template>
+<template id="t-ch4-u7">
   <header class="unit-head"><span class="no">7</span><div>
     <h3>세포 내 영역 — 막 없는 구획, 응축체</h3>
     <p class="lead">단백질과 RNA가 약한 결합으로 뭉쳐 주변과 분리된 '물방울'. 대표 예가 핵 속의 인(핵소체)이다.</p>
@@ -921,8 +952,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </div>
   </div>
   <div class="quiz" data-quiz="u7"></div>
-</section></template>
-<template id="t-ch4-u8"><section class="unit">
+</template>
+<template id="d-ch4-u8"><div class="dt"><table><thead><tr><th>종류</th><th>기준</th><th>먼저 나오는 것</th></tr></thead><tbody><tr><td>이온 교환</td><td>전하</td><td>구슬과 같은 전하</td></tr><tr><td>젤 여과</td><td>크기</td><td><b>큰</b> 단백질</td></tr><tr><td>친화</td><td>특이적 결합</td><td>리간드에 안 붙는 것 전부</td></tr></tbody></table></div><ul><li>젤 여과에서 작은 단백질은 구슬의 구멍을 드나드느라 늦게 나온다.</li><li>구슬에 붙은 단백질은 pH나 이온 세기를 바꿔 떼어 낸다.</li></ul><p class="say"><b class="lb">강조</b><span>친화 크로마토그래피가 가장 중요하고 가장 많이 쓴다. 슬라이드의 '친환성'은 오타다.</span></p></template>
+<template id="t-ch4-u8">
   <header class="unit-head"><span class="no">8</span><div>
     <h3>분리·정제 ① 관 크로마토그래피</h3>
     <p class="lead">단백질 연구의 첫 단계는 원하는 단백질만 깨끗하게 뽑는 것. 크기·전하·친화도 차이를 이용해 관을 통과하는 속도를 다르게 만든다.</p>
@@ -990,8 +1022,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </div>
   </div>
   <div class="quiz" data-quiz="u8"></div>
-</section></template>
-<template id="t-ch4-u9"><section class="unit">
+</template>
+<template id="d-ch4-u9"><div class="dt"><table><thead><tr><th>방법</th><th>기준</th><th>핵심</th></tr></thead><tbody><tr><td>SDS-PAGE</td><td>크기</td><td>SDS가 단백질을 펴고 음전하로 덮는다. 작을수록 멀리 간다</td></tr><tr><td>IEF</td><td>등전점(pI)</td><td>순전하가 0이 되는 pH에서 멈춘다</td></tr><tr><td>2D-PAGE</td><td>pI와 크기</td><td>수천 개 단백질을 지도처럼 본다</td></tr></tbody></table></div><ul><li>SDS-PAGE는 분자량을 알려 주지만, 변성시켰으니 기능은 알 수 없다.</li><li>2D-PAGE로 환자에게만 있는 점(spot)을 찾아 잘라 내고 정체를 확인한다.</li></ul><p class="say exam"><b class="lb">기출</b><span>등전점으로 단백질을 분리할 수 있다는 내용을 시험에 낸 적이 있다.</span></p></template>
+<template id="t-ch4-u9">
   <header class="unit-head"><span class="no">9</span><div>
     <h3>분리·정제 ② 젤 전기영동 — SDS-PAGE · IEF · 2D-PAGE</h3>
     <p class="lead">전기장 속에서 단백질을 젤 위로 이동시켜 분리한다. 크기로(SDS-PAGE), 전하로(IEF), 둘 다로(2D-PAGE).</p>
@@ -1096,8 +1129,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>번역 후 변형(PTM)은 아직 배우지 않아 출제하지 않는다고 했습니다. "IEF는 미세한 전하 차이에 강하다"까지만 챙기세요.</div>
   </div>
   <div class="quiz" data-quiz="u9"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs></svg></section></template>
-<template id="t-ch4-u10"><section class="unit">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs></svg></template>
+<template id="d-ch4-u10"><ul><li>단백질을 이온으로 만들어 <b>m/z(질량 ÷ 전하)</b>로 나누고, 스펙트럼으로 정체를 알아낸다.</li><li>전하가 2배면 m/z는 절반이 된다.</li><li>흐름: 젤의 점을 자른다 → <b>트립신</b>으로 조각낸다 → 질량분석 → 유전자 서열로 예측한 질량과 대조한다.</li><li>조각들의 질량 조합이 단백질마다 고유한 지문이다.</li></ul></template>
+<template id="t-ch4-u10">
   <header class="unit-head"><span class="no">10</span><div>
     <h3>단백질의 동정 — 질량분석법(MS)</h3>
     <p class="lead">분리한 단백질이 "누구인지" 밝힌다. 이온으로 만들어 질량 대 전하비(m/z)로 가르고, 그 패턴으로 정체를 알아낸다.</p>
@@ -1152,8 +1186,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>MALDI-TOF처럼 방식에 따라 붙는 이름은 "아직 몰라도 됩니다"라고 했습니다. 질량 분리의 물리적 원리는 선생님도 "정확한 원리는 잘 모른다, 물리를 배우면 알 것"이라며 넘어갔습니다. 참고로 MALDI는 이온화 방식, TOF는 질량 분리 방식의 이름입니다.</div>
   </div>
   <div class="quiz" data-quiz="u10"></div>
-</section></template>
-<template id="t-ch4-u11"><section class="unit">
+</template>
+<template id="d-ch4-u11"><div class="dt"><table><thead><tr><th></th><th>X선 결정학</th><th>Cryo-EM</th></tr></thead><tbody><tr><th>시료</th><td><b>결정</b>을 만들어야 함</td><td>급속 냉동, 결정 불필요</td></tr><tr><th>강점</th><td>최고 수준의 해상도</td><td>막단백질과 거대 복합체, 원형 유지</td></tr><tr><th>한계</th><td>결정화가 어렵고 정적인 구조만</td><td>장비가 비싸고 작은 분자는 어려움</td></tr></tbody></table></div><ul><li>Cryo-EM은 <b>−160 ℃ 미만</b>에서 순간적으로 얼린다. 얼음 결정이 생길 틈이 없어 구조가 안 찢어진다.</li><li>여러 방향의 2차원 영상을 합쳐 3차원 구조를 만든다.</li><li>의의: 약물 표적인 세포막 단백질의 구조를 볼 수 있어 신약 개발에 쓴다.</li></ul></template>
+<template id="t-ch4-u11">
   <header class="unit-head"><span class="no">11</span><div>
     <h3>구조 결정 — X선 결정학 vs Cryo-EM</h3>
     <p class="lead">단백질의 기능은 입체 구조에서 나온다. 정체를 알았다면 마지막은 구조를 보는 것. 고전적인 X선 결정학과, 결정 없이 얼려서 보는 Cryo-EM.</p>
@@ -1260,7 +1295,7 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>아주 작은 분자는 NMR(MRI와 비슷한 원리)로 보기도 하지만, 시험에는 내지 않는다고 했습니다.</div>
   </div>
   <div class="quiz" data-quiz="u11"></div>
-</section></template>
+</template>
 <template id="s-ch5"><details class="scope" open>
   <summary><svg class="i chev"><use href="#i-chev"/></svg>시험 범위 체크<small>강의 중 언급 기준</small></summary>
   <div>
@@ -1275,7 +1310,8 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">슬라이드·필기본과 수업 내용을 대조해 정리했습니다. 범위는 수업 공지로 한 번 더 확인하세요.</p>
   </div>
 </details></template>
-<template id="t-ch5-u1"><section class="unit">
+<template id="d-ch5-u1"><ul><li>장점: 일을 나눠 <b>효율적, 체계적, 전문적</b>이다. 예: 리소좀은 산과 분해효소를 가둔다.</li><li>대가: 구획끼리 소통할 길이 필요하다(핵공, 이어진 막, 소낭).</li><li><b>세포내막계</b>: 막이 직접 이어지거나(핵막과 소포체) 소낭으로 이어진(소포체 → 골지체 → 리소좀) 하나의 막 체계.</li><li>미토콘드리아와 엽록체는 세포내 공생에서 왔고, 여기 들지 않는다.</li></ul></template>
+<template id="t-ch5-u1">
   <header class="unit-head"><span class="no">1</span><div>
     <h3>구획화와 막성 소기관</h3>
     <p class="lead">구획을 나누면 안과 밖이 생기고, 각 구획이 전문적인 일을 맡는다. 대신 구획끼리 소통할 길이 필요해진다 — 이번 단원 전체를 꿰는 관점.</p>
@@ -1335,8 +1371,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>이번 단원의 흐름: 소기관 각각의 <b>구성</b>과 <b>기능</b>을 본 뒤, 이들이 함께 <b>단백질 합성과 수송</b>을 해내는 과정(오케스트레이션)으로 이어진다. 단백질을 그렇게 오래 배운 이유가 여기서 드러난다.</div>
   </div>
   <div class="quiz" data-quiz="u1"></div>
-</section></template>
-<template id="t-ch5-u2"><section class="unit">
+</template>
+<template id="d-ch5-u2"><ul><li><b>외핵막</b>은 리보솜이 붙어 있고 소포체와 이어진다. <b>내핵막</b>은 염색질과 닿는다.</li><li><b>핵 라미나</b>: 내핵막 안쪽의 그물. 중간섬유인 <b>라민</b> 단백질로 되어 있다. 핵 모양을 받치고 염색체를 붙잡는다.</li><li>이중막의 의의: <b>전사와 번역의 시공간적 분리</b>가 제일 중요하다. 나가기 전에 RNA를 가공할 시간이 생긴다. 그다음은 유전체 보호.</li></ul><p class="say exam"><b class="lb">기출</b><span>"라민과 라미나로 뽑아서" 시험에 낸 적이 있다.</span></p></template>
+<template id="t-ch5-u2">
   <header class="unit-head"><span class="no">2</span><div>
     <h3>핵의 기능과 핵막 · 핵 라미나</h3>
     <p class="lead">DNA를 보관하고 전사하는 곳. 두 겹의 막과 그 안쪽을 받치는 라미나가 핵의 모양과 염색체 배치를 지킨다.</p>
@@ -1414,8 +1451,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>슬라이드 8에는 "인산화효소들에 의해 일시적으로 <b>산화</b>되어 녹아내림"이라고 적혀 있지만, 문맥상 <b>인산화</b>입니다 (핵 라미나의 라민이 인산화되면서 핵막이 해체됨).</div>
   </div>
   <div class="quiz" data-quiz="u2"></div>
-</section></template>
-<template id="t-ch5-u3"><section class="unit">
+</template>
+<template id="d-ch5-u3"><ul><li><b>뉴클레오포린</b> 약 30종이 모인 거대한 문. <b>8중 대칭</b>이다.</li><li>세포질 필라멘트가 들어올 화물을 붙잡고, 핵 바구니가 나갈 물질을 검수한다.</li></ul><div class="dt"><table><thead><tr><th></th><th>수동 확산</th><th>능동 수송</th></tr></thead><tbody><tr><th>대상</th><td>약 40~60 kDa 이하</td><td>큰 분자(효소, 전사인자, RNA)</td></tr><tr><th>에너지</th><td>필요 없음</td><td>Ran-GTP 구배</td></tr><tr><th>필요한 것</th><td>없음</td><td>신호 서열과 수송 단백질</td></tr></tbody></table></div><p class="say"><b class="lb">강조</b><span>"이번 범위에서 핵공복합체와 인이 제일 중요하다."</span></p></template>
+<template id="t-ch5-u3">
   <header class="unit-head"><span class="no">3</span><div>
     <h3>핵공복합체(NPC) — 구조와 두 가지 통과 방식</h3>
     <p class="lead">핵공은 그냥 뚫린 구멍이 아니라, 리보솜보다 큰 단백질 복합체가 지키는 검문소다. 작은 분자는 그냥 지나가고 큰 분자는 허가가 필요하다.</p>
@@ -1470,8 +1508,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>강의에서는 큰 효소의 예로 DNA 중합효소 III(τ·β 클램프·γ 복합체)를 들었지만, 이것은 <b>대장균(원핵)</b>의 복제 효소라 핵 수송과는 관계가 없습니다. "큰 단백질은 확산으로 못 들어온다"는 원리만 가져가세요. 6번 소단원의 Pol III는 진핵 <b>RNA</b> 중합효소 III로, 다른 효소입니다. 또 히스톤은 약 11~15 kDa로 작지만("사실 작긴 하죠") <b>NLS를 달고 importin으로 능동 수입</b>되므로 슬라이드가 능동 수송 쪽에 묶었습니다.</div>
   </div>
   <div class="quiz" data-quiz="u3"></div>
-</section></template>
-<template id="t-ch5-u4"><section class="unit">
+</template>
+<template id="d-ch5-u4"><div class="dt"><table><thead><tr><th></th><th>수입(핵으로)</th><th>수출(세포질로)</th></tr></thead><tbody><tr><th>표식</th><td><b>NLS</b></td><td><b>NES</b></td></tr><tr><th>수송 단백질</th><td>importin</td><td>exportin</td></tr><tr><th>동력</th><td>Ran-GTP 농도 구배</td><td>Ran-GTP 농도 구배</td></tr></tbody></table></div><ul><li><b>Ran-GEF(충전기)</b>는 핵 안에 있고 GDP를 GTP로 바꾼다. <b>Ran-GAP(방전기)</b>는 세포질에 있고 GTP를 가수분해한다.</li><li>그래서 핵 안에는 Ran-GTP가, 세포질에는 Ran-GDP가 많다.</li><li>핵공을 지날 때 ATP를 직접 쓰지 않고, 이 <b>농도 차이</b>를 동력으로 쓴다.</li></ul></template>
+<template id="t-ch5-u4">
   <header class="unit-head"><span class="no">4</span><div>
     <h3>능동 수송의 세 준비물 — 표식 · 수송체 · Ran-GTP 구배</h3>
     <p class="lead">택배로 비유하면 운송장(신호 서열), 배송 기사(수송 단백질), 결제 시스템(Ran-GTP 농도 구배). 결제 시스템은 따로 돌아가며 기사와 맞물린다.</p>
@@ -1537,8 +1576,45 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </figure>
   </div>
   <div class="quiz" data-quiz="u4"></div>
-</section></template>
-<template id="t-ch5-u5"><section class="unit">
+</template>
+<template id="d-ch5-u5"><ul><li><b>수입은 후불</b>: importin이 화물을 싣고 들어와, 핵 안에서 Ran-GTP를 만나면 내린다.</li><li><b>수출은 선불</b>: exportin은 핵 안에서 Ran-GTP와 붙어야 화물을 싣고, 세포질에서 GTP가 분해되면 내린다.</li><li>의의: <b>방향성 유지</b>, <b>위치 감지</b>(Ran-GTP가 많으면 핵 안), <b>에너지 효율</b>(구배 하나로 모든 화물을 움직임).</li></ul><figure class="fig">
+      <svg viewBox="0 0 680 270" role="img" aria-label="수입 사이클: importin이 세포질에서 NLS 화물을 잡아 핵공으로 들어가고, 핵 안에서 Ran-GTP가 결합하면 화물을 내린 뒤 Ran-GTP와 함께 나가 세포질의 Ran-GAP에 의해 풀려난다. 수출 사이클: exportin이 핵 안에서 Ran-GTP와 NES 화물에 함께 결합해 나가고, 세포질에서 Ran-GAP가 GTP를 분해하면 화물과 exportin이 떨어진다">
+        <defs><marker id="mk-c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <g style="fill:var(--info-soft)">
+          <rect x="10" y="130" width="75" height="16"/><rect x="105" y="130" width="140" height="16"/><rect x="265" y="130" width="65" height="16"/>
+          <rect x="350" y="130" width="75" height="16"/><rect x="445" y="130" width="140" height="16"/><rect x="605" y="130" width="65" height="16"/>
+        </g>
+        <path d="M10 130 H85 M105 130 H245 M265 130 H330 M10 146 H85 M105 146 H245 M265 146 H330 M350 130 H425 M445 130 H585 M605 130 H670 M350 146 H425 M445 146 H585 M605 146 H670" stroke="var(--svg-b)" stroke-width="2.4"/>
+        <g class="svg-e"><rect x="80" y="126" width="6" height="24" rx="2"/><rect x="104" y="126" width="6" height="24" rx="2"/><rect x="240" y="126" width="6" height="24" rx="2"/><rect x="264" y="126" width="6" height="24" rx="2"/>
+          <rect x="420" y="126" width="6" height="24" rx="2"/><rect x="444" y="126" width="6" height="24" rx="2"/><rect x="580" y="126" width="6" height="24" rx="2"/><rect x="604" y="126" width="6" height="24" rx="2"/></g>
+
+        <text x="170" y="20" text-anchor="middle" class="svg-t">수입 — importin (후불)</text>
+        <text x="170" y="114" text-anchor="middle" class="svg-s">세포질</text>
+        <text x="170" y="170" text-anchor="middle" class="svg-s">핵</text>
+        <rect x="25" y="40" width="140" height="50" rx="10" class="sf-n"/><text x="95" y="61" text-anchor="middle" class="svg-t" style="font-size:12px">① importin이</text><text x="95" y="78" text-anchor="middle" class="svg-s">NLS 화물을 잡음</text>
+        <rect x="25" y="192" width="140" height="50" rx="10" class="sf-a"/><text x="95" y="213" text-anchor="middle" class="svg-t" style="font-size:12px">② Ran-GTP 결합</text><text x="95" y="230" text-anchor="middle" class="svg-s">→ 화물 하차</text>
+        <rect x="185" y="192" width="140" height="50" rx="10" class="sf-a"/><text x="255" y="213" text-anchor="middle" class="svg-t" style="font-size:12px">③ importin+Ran-GTP</text><text x="255" y="230" text-anchor="middle" class="svg-s">함께 핵 밖으로</text>
+        <rect x="185" y="40" width="140" height="50" rx="10" class="sf-d"/><text x="255" y="61" text-anchor="middle" class="svg-t" style="font-size:12px">④ Ran-GAP: GTP 분해</text><text x="255" y="78" text-anchor="middle" class="svg-s">→ importin 풀려남</text>
+        <line x1="95" y1="92" x2="95" y2="189" class="svg-line" marker-end="url(#mk-c5)"/>
+        <line x1="166" y1="217" x2="183" y2="217" class="svg-line" marker-end="url(#mk-c5)"/>
+        <line x1="255" y1="190" x2="255" y2="93" class="svg-line" marker-end="url(#mk-c5)"/>
+        <line x1="184" y1="65" x2="167" y2="65" class="svg-line" marker-end="url(#mk-c5)"/>
+
+        <text x="510" y="20" text-anchor="middle" class="svg-t">수출 — exportin (선불)</text>
+        <text x="510" y="114" text-anchor="middle" class="svg-s">세포질</text>
+        <text x="510" y="170" text-anchor="middle" class="svg-s">핵</text>
+        <rect x="365" y="192" width="140" height="50" rx="10" class="sf-a"/><text x="435" y="213" text-anchor="middle" class="svg-t" style="font-size:12px">① exportin+Ran-GTP</text><text x="435" y="230" text-anchor="middle" class="svg-s">+ NES 화물 함께 결합</text>
+        <rect x="365" y="40" width="140" height="50" rx="10" class="sf-d"/><text x="435" y="61" text-anchor="middle" class="svg-t" style="font-size:12px">② Ran-GAP: GTP 분해</text><text x="435" y="78" text-anchor="middle" class="svg-s">→ 화물·exportin 하차</text>
+        <rect x="525" y="40" width="140" height="50" rx="10" class="sf-n"/><text x="595" y="61" text-anchor="middle" class="svg-t" style="font-size:12px">③ 빈 exportin</text><text x="595" y="78" text-anchor="middle" class="svg-s">다시 핵으로</text>
+        <rect x="525" y="192" width="140" height="50" rx="10" class="sf-n"/><text x="595" y="213" text-anchor="middle" class="svg-t" style="font-size:12px">④ 다음 화물과</text><text x="595" y="230" text-anchor="middle" class="svg-s">Ran-GTP를 기다림</text>
+        <line x1="435" y1="190" x2="435" y2="93" class="svg-line" marker-end="url(#mk-c5)"/>
+        <line x1="506" y1="65" x2="523" y2="65" class="svg-line" marker-end="url(#mk-c5)"/>
+        <line x1="595" y1="92" x2="595" y2="189" class="svg-line" marker-end="url(#mk-c5)"/>
+        <line x1="524" y1="217" x2="507" y2="217" class="svg-line" marker-end="url(#mk-c5)"/>
+      </svg>
+      
+    </figure><p class="say exam"><b class="lb">기출</b><span>Ran 순환을 예전에 시험에 냈다(12/1 필기).</span></p></template>
+<template id="t-ch5-u5">
   <header class="unit-head"><span class="no">5</span><div>
     <h3>수입·수출 사이클과 생물학적 의의</h3>
     <p class="lead">결제 시스템(Ran 구배)은 하나, 운송장과 기사만 다르다. 수입은 핵 안에서 "후불"로 화물을 내리고, 수출은 핵 안에서 "선불"로 화물을 싣는다.</p>
@@ -1612,8 +1688,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>슬라이드 표의 "주요 아미노산(라이신·아르기닌 / 류신)", "전하 및 성질", "대표적 구성(importin α/β, CRM1)" 줄은 지워도 된다고 했습니다. 슬라이드에 소개된 논문(빈혈과 핵공복합체)도 시험 범위가 아닙니다.</div>
   </div>
   <div class="quiz" data-quiz="u5"></div>
-</section></template>
-<template id="t-ch5-u6"><section class="unit">
+</template>
+<template id="d-ch5-u6"><ul><li>인이 하는 일: <b>rRNA 합성</b> → 리보솜 단백질과 <b>조립</b> → 대단위체와 소단위체를 따로 <b>수출</b>. 둘은 세포질에서 합쳐진다.</li><li>진핵생물: <b>Pol I</b>이 인에서 18S, 5.8S, 28S를, <b>Pol III</b>가 핵질에서 <b>5S</b>를 만든다.</li><li>원핵생물: 중합효소 하나로 16S, 23S, 5S를 모두 만든다.</li></ul><p class="say"><b class="lb">강조</b><span>모든 rRNA가 인에서 만들어지는 것은 아니다.</span></p></template>
+<template id="t-ch5-u6">
   <header class="unit-head"><span class="no">6</span><div>
     <h3>인 — 리보솜 공장과 rRNA의 합성·가공</h3>
     <p class="lead">인은 리보솜 부품 공장이다. rRNA를 만들어 자르고, 세포질에서 들어온 리보솜 단백질과 조립해 대·소단위체를 내보낸다.</p>
@@ -1680,8 +1757,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>비교표의 회색 두 줄(주요 가공 효소: RNase III 등 / snoRNA의 역할: 메틸화·슈도우리딘화)과 NOR(인 형성 부위)은 몰라도 된다고 했습니다.</div>
   </div>
   <div class="quiz" data-quiz="u6"></div>
-</section></template>
-<template id="t-ch5-u7"><section class="unit">
+</template>
+<template id="d-ch5-u7"><ul><li>인은 막이 없는 <b>생체 응축물</b>이다.</li><li><b>IDR</b>(흐물흐물한 단백질 부위)이 여러 분자와 동시에 약하게 붙는다. 농도가 짙어지면 방울로 갈라져 나온다. 이것이 <b>LLPS</b>(액체-액체 상분리).</li><li>중요한 힘은 <b>정전기적 인력</b>: 핵산(−)과 리보솜 단백질(+).</li><li>의의: 막 없이 빨리 만들고 없앤다. 분열 때 인이 흩어졌다가 다시 생긴다.</li></ul></template>
+<template id="t-ch5-u7">
   <header class="unit-head"><span class="no">7</span><div>
     <h3>인의 구조 — 상분리와 생체 응축물</h3>
     <p class="lead">막이 없는데도 독립된 구획처럼 보이는 이유. 녹아 있던 분자들끼리의 인력이 물과의 인력보다 커지면, 기름방울처럼 스스로 뭉친다.</p>
@@ -1743,8 +1821,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>막으로 싸인 구조였다면 분열 때마다 이렇게 흩어졌다 다시 합치기가 곤란하다 — 그래서 LLPS가 의미가 크다. 최근 생명공학에서 활발히 연구되는 주제(면역·염증 신호, 바이러스 복제, RNA 가공, 자가포식, 광유전학, 신경퇴행성 질환 치료 등)라 소개했습니다. 응용 사례는 참고용 읽기 자료입니다.</div>
   </div>
   <div class="quiz" data-quiz="u7"></div>
-</section></template>
-<template id="t-ch5-u8"><section class="unit">
+</template>
+<template id="d-ch5-u8"><div class="dt"><table><thead><tr><th></th><th>원핵 70S</th><th>진핵 80S</th></tr></thead><tbody><tr><th>대단위체</th><td>50S: 23S, 5S</td><td>60S: 28S, 5.8S, 5S</td></tr><tr><th>소단위체</th><td>30S: 16S</td><td>40S: 18S</td></tr></tbody></table></div><ul><li>S는 질량이 아니라 <b>가라앉는 속도</b>라서 더해도 맞지 않는다.</li><li><b>A</b> 새 tRNA가 들어온다 → <b>P</b> 자라는 사슬이 달려 있다 → <b>E</b> 빈 tRNA가 나간다.</li><li>항생제는 세균 리보솜만 막는다(선택적 독성). 16S와 18S rRNA는 생물을 구별하는 마커로 쓴다.</li></ul><p class="say exam"><b class="lb">외우기</b><span>위 표의 rRNA 종류. 단백질 수는 몰라도 된다.</span></p></template>
+<template id="t-ch5-u8">
   <header class="unit-head"><span class="no">8</span><div>
     <h3>리보솜 — 침강계수, 구성, 항생제, A·P·E 자리</h3>
     <p class="lead">막 없는 두 단위체가 합쳐진 단백질 합성 기계. 원핵과 진핵의 차이는 항생제의 표적이 되고, 단위체마다 맡은 일이 다르다.</p>
@@ -1849,7 +1928,7 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </table></div>
   </div>
   <div class="quiz" data-quiz="u8"></div>
-</section></template>
+</template>
 <template id="s-ch5b"><details class="scope" open>
   <summary><svg class="i chev"><use href="#i-chev"/></svg>시험 범위 체크<small>강의 언급 + 필기 기준</small></summary>
   <div>
@@ -1864,7 +1943,8 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">수업 앞 20분은 지난 시간 복습(핵공·Ran, 인, 리보솜)이라 <a href="ch5.html">5차시 핵과 리보솜 페이지</a>에 이미 있습니다. 거기서 다시 강조한 것: rRNA 구성은 외우기, 리보솜 단백질 수는 몰라도 됨, A·P·E 자리는 면접 단골. 슬라이드·필기본과 수업 내용을 대조해 정리했습니다.</p>
   </div>
 </details></template>
-<template id="t-ch5b-u1"><section class="unit">
+<template id="d-ch5b-u1"><ul><li>자유 리보솜과 부착 리보솜은 <b>구조가 똑같다</b>. 어디서 일할지는 번역 중인 단백질이 정한다.</li></ul><div class="dt"><table><thead><tr><th></th><th>자유 리보솜</th><th>부착 리보솜</th></tr></thead><tbody><tr><th>위치</th><td>세포질</td><td>RER, 외핵막</td></tr><tr><th>만드는 것</th><td>세포질, 핵, 미토콘드리아 단백질</td><td>분비 단백질, 세포막 단백질, 리소좀 효소</td></tr></tbody></table></div><ul><li><b>거친면 소포체(RER)</b>: 입구가 넓은 시스터나. 단백질을 보내는 통로.</li><li><b>매끈면 소포체(SER)</b>: 입구가 좁은 관. 담아 두는 칸.</li></ul></template>
+<template id="t-ch5b-u1">
   <header class="unit-head"><span class="no">1</span><div>
     <h3>자유 리보솜 · 부착 리보솜과 소포체의 두 얼굴</h3>
     <p class="lead">리보솜은 한 종류뿐이다. 어디서 일하느냐는 지금 번역 중인 단백질이 정한다. 그 단백질이 들어갈 소포체도 생김새에 따라 하는 일이 갈린다.</p>
@@ -1920,8 +2000,44 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"구조적인 차이가 결국 기능적인 차이와 연결되어 있기 때문에 구조를 잘 보셔야 됩니다." 넓은 입구의 시스터나는 물질이 드나드는 통로, 좁은 입구의 관은 저장 칸이라고 짝지어 기억하세요.</div>
   </div>
   <div class="quiz" data-quiz="u1"></div>
-</section></template>
-<template id="t-ch5b-u2"><section class="unit">
+</template>
+<template id="d-ch5b-u2"><ul><li>RER이 만드는 것: <b>분비 단백질, 막 단백질, 내막계 소기관의 단백질</b>.</li><li><b>공동번역 전좌</b>: 번역하면서 동시에 소포체 내강으로 들어간다.</li><li>순서: <b>SRP</b>가 신호 펩타이드를 붙잡는다 → 막의 SRP 수용체에 붙는다 → <b>트랜스로콘</b>으로 사슬이 밀려 들어간다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 252" role="img" aria-label="공동번역 전좌 네 장면: 1 세포질의 리보솜에서 신호 펩타이드가 먼저 나온다. 2 SRP가 신호 펩타이드를 붙잡는다. 3 SRP가 소포체 막의 SRP 수용체에 붙고 리보솜이 트랜스로콘 위에 자리 잡는다. 4 SRP는 떨어지고, 번역되는 사슬이 트랜스로콘을 지나 소포체 내강으로 들어간다">
+        <defs><marker id="mk-d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker>
+          <g id="rib-d2"><path d="M-30 -8 H30" style="stroke:var(--svg-line);stroke-width:1.6"/><ellipse cx="0" cy="0" rx="18" ry="8" class="sf-c"/><ellipse cx="0" cy="21" rx="25" ry="15" class="sf-c"/></g></defs>
+        <rect x="0" y="152" width="640" height="18" style="fill:var(--line-2)"/>
+        <path d="M0 152H640M0 170H640" style="stroke:var(--svg-line);stroke-width:1.2"/>
+        <text x="8" y="44" class="svg-s">세포질</text>
+        <text x="8" y="166" class="svg-s">막</text>
+        <text x="8" y="196" class="svg-s">소포체 내강</text>
+        <g text-anchor="middle" class="svg-t" style="font-size:12px"><text x="95" y="20">① 신호 펩타이드 등장</text><text x="255" y="20">② SRP가 붙잡음</text><text x="415" y="20">③ 수용체에 결합</text><text x="575" y="20">④ 내강으로 밀려 들어감</text></g>
+        <path d="M152 40H198" class="svg-line" marker-end="url(#mk-d2)"/><path d="M312 40H358" class="svg-line" marker-end="url(#mk-d2)"/><path d="M472 40H518" class="svg-line" marker-end="url(#mk-d2)"/>
+        <use href="#rib-d2" x="95" y="70"/>
+        <path d="M95 106V118" style="stroke:var(--svg-line);stroke-width:2.6"/><path d="M95 118V132" style="stroke:var(--svg-d);stroke-width:4;stroke-linecap:round"/>
+        <use href="#rib-d2" x="255" y="70"/>
+        <path d="M255 106V118" style="stroke:var(--svg-line);stroke-width:2.6"/><path d="M255 118V130" style="stroke:var(--svg-d);stroke-width:4;stroke-linecap:round"/>
+        <ellipse cx="255" cy="134" rx="17" ry="9" class="sf-a"/><text x="255" y="138" text-anchor="middle" class="svg-t" style="font-size:10px">SRP</text>
+        <use href="#rib-d2" x="415" y="110"/>
+        <rect x="364" y="146" width="18" height="28" rx="4" class="sf-a"/>
+        <ellipse cx="380" cy="138" rx="15" ry="8" class="sf-a"/><text x="380" y="142" text-anchor="middle" class="svg-t" style="font-size:9.5px">SRP</text>
+        <rect x="400" y="146" width="10" height="28" rx="3" class="sf-e"/><rect x="420" y="146" width="10" height="28" rx="3" class="sf-e"/>
+        <path d="M415 146V158" style="stroke:var(--svg-d);stroke-width:4;stroke-linecap:round"/>
+        <text x="373" y="190" text-anchor="middle" class="svg-s">SRP 수용체</text>
+        <text x="425" y="208" text-anchor="middle" class="svg-s">트랜스로콘</text>
+        <use href="#rib-d2" x="575" y="110"/>
+        <rect x="524" y="146" width="18" height="28" rx="4" class="sf-a"/>
+        <ellipse cx="518" cy="108" rx="15" ry="8" class="sf-a"/><text x="518" y="112" text-anchor="middle" class="svg-t" style="font-size:9.5px">SRP</text>
+        <text x="518" y="94" text-anchor="middle" class="svg-s">떨어져 재사용</text>
+        <rect x="560" y="146" width="10" height="28" rx="3" class="sf-e"/><rect x="580" y="146" width="10" height="28" rx="3" class="sf-e"/>
+        <path d="M575 150V164" style="stroke:var(--svg-d);stroke-width:4;stroke-linecap:round"/>
+        <path d="M575 164C575 186 556 190 560 206S600 222 592 238" style="fill:none;stroke:var(--svg-line);stroke-width:2.6"/>
+        <text x="604" y="200" class="svg-s">새 사슬</text>
+        <path d="M24 232H40" style="stroke:var(--svg-d);stroke-width:4;stroke-linecap:round"/><text x="46" y="236" class="svg-s">신호 펩타이드</text>
+        <ellipse cx="152" cy="232" rx="13" ry="7" class="sf-c"/><text x="170" y="236" class="svg-s">리보솜</text>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch5b-u2">
   <header class="unit-head"><span class="no">2</span><div>
     <h3>거친면 소포체 ① 목적지가 있는 단백질과 공동번역 전좌</h3>
     <p class="lead">세포질에 남지 않고 특별한 경로로 가야 하는 단백질은 만들어지는 순간부터 소포체 안으로 들어간다. 번역과 이동이 동시에 일어난다.</p>
@@ -1982,8 +2098,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>참고</b>"공동번역 전좌는 AP 생물에서 배우는 내용이고, 생물의 유전 과목에서는 딱히 몰라도 된다"고 했지만 이번 수업에서는 정식으로 다뤘습니다. SRP가 떨어져 재사용되는 것, 신호 펩타이드가 나중에 잘려 나가는 것은 교과서 보충입니다.</div>
   </div>
   <div class="quiz" data-quiz="u2"></div>
-</section></template>
-<template id="t-ch5b-u3"><section class="unit">
+</template>
+<template id="d-ch5b-u3"><ul><li><b>N-결합 당화</b>: 소포체에서 <b>아스파라긴(Asn)</b>의 N에 당사슬을 붙인다. 안정성을 높이고 접힘의 표식이 된다.</li><li><b>샤페론</b>이 올바른 접힘을 돕는다.</li><li><b>UPR</b>: 불량이 쌓이면 합성을 늦추고 샤페론을 늘려 고쳐 본다.</li><li><b>ERAD</b>: 그래도 안 되면 세포질로 내보내 유비퀴틴을 붙이고 프로테아솜에서 분해한다. 예: CFTR.</li></ul><p class="say exam"><b class="lb">외우기</b><span>N-결합은 Asn의 N, O-결합은 Ser과 Thr의 OH.</span></p></template>
+<template id="t-ch5b-u3">
   <header class="unit-head"><span class="no">3</span><div>
     <h3>거친면 소포체 ② N-결합 당화 · 접힘 · 품질 관리</h3>
     <p class="lead">들어온 사슬에 당을 붙이고 접어서 기능을 갖추게 한다. 불량이 생기면 공장처럼 대응한다 — 먼저 라인을 늦추고 손을 보태고, 그래도 안 되면 폐기한다.</p>
@@ -2040,8 +2157,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>강의에서 ERAD를 "소포체 안에서 분해가 일어난다는 뜻"이라고 풀이하는 부분이 있는데, 바로 뒤 설명과 슬라이드대로 <b>실제 분해는 세포질의 프로테아솜에서</b> 일어납니다. 불량 단백질을 세포질로 내보낸 뒤 유비퀴틴을 붙여 부수는 것이고, "소포체 연관"은 소포체가 골라내 내보낸다는 뜻입니다.</div>
   </div>
   <div class="quiz" data-quiz="u3"></div>
-</section></template>
-<template id="t-ch5b-u4"><section class="unit">
+</template>
+<template id="d-ch5b-u4"><ul><li><b>지질 합성</b>: 소포체 막의 <b>세포질 쪽</b> 층에서 만든다. <b>스크램블레이스</b>가 반대층으로 넘겨 균형을 맞춘다.</li><li><b>해독</b>: <b>사이토크롬 P450</b>이 독성 물질에 극성 작용기를 만들어 물에 녹여 내보내게 한다.</li><li><b>근소포체</b>: 평소 에너지를 써서 Ca²⁺를 모아 두었다가, 신호가 오면 한꺼번에 내보내 근육을 수축시키고, 다시 퍼 담는다.</li></ul></template>
+<template id="t-ch5b-u4">
   <header class="unit-head"><span class="no">4</span><div>
     <h3>매끈면 소포체 — 지질 합성 · 해독 · 근소포체</h3>
     <p class="lead">리보솜이 없으니 단백질 말고 다른 일을 한다. 세 가지만: 막 재료(지질)를 만들고, 독을 풀고, 칼슘을 모아 두었다 터뜨린다.</p>
@@ -2103,8 +2221,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>쉬는 시간 질문에 "<b>활동전위랑 SERCA 펌프에 대한 건 안 나오는데</b>"라고 답했습니다. 16쪽 근수축 그림은 필기로 "몰라도 됨". 저장 → 방출 → 재흡수의 흐름과 "평소 에너지를 써서 모아 둔 퍼텐셜 에너지를 한 번에 터뜨린다"는 의미만 챙기세요.</div>
   </div>
   <div class="quiz" data-quiz="u4"></div>
-</section></template>
-<template id="t-ch5b-u5"><section class="unit">
+</template>
+<template id="d-ch5b-u5"><ul><li><b>당화</b>: 소포체에서 붙은 N-당사슬을 다듬고, <b>O-결합 당화</b>(Ser, Thr의 OH)를 한다.</li><li><b>M6P 표지</b>: 리소좀으로 갈 효소의 만노스에 인산을 붙인다. 출구(TGN)의 수용체가 알아본다.</li><li><b>잘라서 성숙</b>: 비활성 전구체를 잘라 활성형으로 만든다. 예: 인슐린. 가는 도중에 미리 일하지 않게 하려는 것이다.</li></ul><p class="say exam"><b class="lb">외우기</b><span>만노스. 탄수화물 단원에서 외우라고 한 이유가 M6P다.</span></p></template>
+<template id="t-ch5b-u5">
   <header class="unit-head"><span class="no">5</span><div>
     <h3>골지체의 세 가지 가공 — 당화 · M6P 태깅 · 절단해 성숙</h3>
     <p class="lead">소포체에서 1차 가공을 마친 단백질에 2차 가공을 하고, 어디로 보낼지 분류한다. 생산·저장·분류·수송을 맡은 물류센터.</p>
@@ -2164,8 +2283,44 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>20쪽 그림은 "모르셔도 되고요. 그런 작용이 일어난다 정도만".</div>
   </div>
   <div class="quiz" data-quiz="u5"></div>
-</section></template>
-<template id="t-ch5b-u6"><section class="unit">
+</template>
+<template id="d-ch5b-u6"><ul><li><b>시스(CGN)</b> 입구 → <b>메디알</b> 작업장 → <b>트랜스(TGN)</b> 출구.</li><li><b>시스터나 성숙 모델</b>: 시스터나 자체가 시스에서 트랜스로 성숙하며 나아가고, 화물은 거기 실려 간다.</li><li>효소는 <b>COPI 소낭</b>을 타고 <b>뒤로</b> 돌아간다.</li><li>시스터나는 고정되고 소낭이 화물을 앞으로 나른다는 옛 모델은 폐기됐다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 262" role="img" aria-label="두 골지체 모델 비교: 왼쪽 시스터나 성숙 모델에서는 소포체 소낭이 모여 새 시스 시스터나가 생기고, 시스터나 자체가 트랜스 쪽으로 이동하며 성숙하고, 효소는 COPI 소낭으로 뒤로 돌아가며, TGN은 분해되어 방출 소포가 된다. 오른쪽 옛 소낭 수송 모델에서는 시스터나가 고정되어 있고 화물만 소낭으로 앞으로 이동한다">
+        <defs><marker id="mk-d6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <rect x="6" y="6" width="382" height="250" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+        <rect x="400" y="6" width="234" height="250" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+        <text x="20" y="30" class="svg-t">시스터나 성숙 모델 (현재)</text>
+        <text x="414" y="30" class="svg-t">소낭 수송 모델 (폐기)</text>
+        <g class="sf-c"><circle cx="152" cy="60" r="6"/><circle cx="182" cy="56" r="6"/><circle cx="222" cy="56" r="6"/><circle cx="252" cy="60" r="6"/></g>
+        <path d="M134 74h40M190 74h22M228 74h40" style="stroke:var(--svg-c);stroke-width:5;stroke-linecap:round"/>
+        <text x="200" y="46" text-anchor="middle" class="svg-s">TGN: 분해되며 방출 소포로</text>
+        <rect x="126" y="88" width="148" height="16" rx="8" class="sf-c"/><text x="200" y="100" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">트랜스</text>
+        <rect x="126" y="118" width="148" height="16" rx="8" class="sf-a"/><text x="200" y="130" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">중간</text>
+        <rect x="126" y="148" width="148" height="16" rx="8" class="sf-a"/><text x="200" y="160" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">중간</text>
+        <rect x="126" y="178" width="148" height="16" rx="8" class="sf-e"/><text x="200" y="190" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">시스</text>
+        <g class="svg-b"><circle cx="148" cy="96" r="3"/><circle cx="252" cy="96" r="3"/><circle cx="148" cy="126" r="3"/><circle cx="252" cy="126" r="3"/><circle cx="148" cy="156" r="3"/><circle cx="252" cy="156" r="3"/><circle cx="148" cy="186" r="3"/><circle cx="252" cy="186" r="3"/></g>
+        <rect x="116" y="226" width="168" height="16" rx="8" class="sf-n"/><text x="200" y="238" text-anchor="middle" class="svg-s" style="font-size:10.5px">소포체</text>
+        <g class="sf-e"><circle cx="170" cy="210" r="5"/><circle cx="230" cy="210" r="5"/></g>
+        <path d="M200 222V200" class="svg-line" marker-end="url(#mk-d6)"/>
+        <text x="296" y="214" class="svg-s">ER 소포 융합</text><text x="296" y="230" class="svg-s">→ 새 시스</text>
+        <path d="M60 196V82" style="stroke:var(--svg-b);stroke-width:3" marker-end="url(#mk-d6)"/>
+        <text x="60" y="214" text-anchor="middle" class="svg-s">시스터나가</text><text x="60" y="230" text-anchor="middle" class="svg-s">통째로 이동</text>
+        <path d="M276 96C298 100 298 122 276 126" class="svg-line" marker-end="url(#mk-d6)"/><path d="M276 126C298 130 298 152 276 156" class="svg-line" marker-end="url(#mk-d6)"/><path d="M276 156C298 160 298 182 276 186" class="svg-line" marker-end="url(#mk-d6)"/>
+        <g class="sf-d"><circle cx="292" cy="111" r="5"/><circle cx="292" cy="141" r="5"/><circle cx="292" cy="171" r="5"/></g>
+        <text x="306" y="116" class="svg-s">효소는</text><text x="306" y="132" class="svg-s">COPI 소낭</text><text x="306" y="148" class="svg-s">으로 뒤로</text>
+        <rect x="456" y="88" width="120" height="16" rx="8" class="sf-c"/><rect x="456" y="118" width="120" height="16" rx="8" class="sf-a"/><rect x="456" y="148" width="120" height="16" rx="8" class="sf-a"/><rect x="456" y="178" width="120" height="16" rx="8" class="sf-e"/>
+        <g class="svg-d"><circle cx="476" cy="96" r="3"/><circle cx="476" cy="126" r="3"/><circle cx="476" cy="156" r="3"/><circle cx="476" cy="186" r="3"/></g>
+        <text x="516" y="100" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">고정</text><text x="516" y="130" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">고정</text><text x="516" y="160" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">고정</text><text x="516" y="190" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">고정</text>
+        <path d="M578 186C600 182 600 160 578 156" class="svg-line" marker-end="url(#mk-d6)"/><path d="M578 156C600 152 600 130 578 126" class="svg-line" marker-end="url(#mk-d6)"/><path d="M578 126C600 122 600 100 578 96" class="svg-line" marker-end="url(#mk-d6)"/>
+        <g class="sf-n"><circle cx="594" cy="171" r="5"/><circle cx="594" cy="141" r="5"/><circle cx="594" cy="111" r="5"/></g>
+        <g class="svg-b"><circle cx="594" cy="171" r="2.2"/><circle cx="594" cy="141" r="2.2"/><circle cx="594" cy="111" r="2.2"/></g>
+        <text x="516" y="216" text-anchor="middle" class="svg-s">화물만 소낭으로 앞으로,</text><text x="516" y="232" text-anchor="middle" class="svg-s">효소는 제자리</text>
+        <circle cx="418" cy="248" r="3" class="svg-b"/><text x="426" y="252" class="svg-s" style="font-size:10.5px">화물</text>
+        <circle cx="466" cy="248" r="3" class="svg-d"/><text x="474" y="252" class="svg-s" style="font-size:10.5px">골지 효소</text>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch5b-u6">
   <header class="unit-head"><span class="no">6</span><div>
     <h3>골지체의 구조적 극성과 시스터나 성숙 모델</h3>
     <p class="lead">골지체에는 입구와 출구가 있다. 그리고 물건이 층을 건너뛰어 다니는 게 아니라, 층 자체가 입구에서 출구 쪽으로 자라며 이동한다.</p>
@@ -2233,8 +2388,40 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>22쪽에 "효소들이 <b>순방향</b>(retrograde) 소포(COPI 소포)에 실려 이전 단계로 역이동"이라고 적혀 있는데, 선생님이 수업 중 "잘못 썼다, 순방향 아닙니다, <b>역방향</b>입니다"라고 정정했습니다. retrograde = 역방향(뒤로), anterograde = 순방향(앞으로).</div>
   </div>
   <div class="quiz" data-quiz="u6"></div>
-</section></template>
-<template id="t-ch5b-u7"><section class="unit">
+</template>
+<template id="d-ch5b-u7"><ul><li>내포작용으로 생긴 주머니가 <b>엔도솜</b>이다. 조기(약산성)에서 후기(더 산성)로 성숙한다.</li><li>막의 <b>V-형 H⁺-ATPase</b>가 ATP를 써서 H⁺를 안으로 넣기 때문에 산성이 된다.</li><li>후기 엔도솜과 리소좀이 합쳐지면 <b>엔도리소좀</b>. 여기서 물질과 효소가 만나 분해된다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 216" role="img" aria-label="엔도솜 성숙 경로: 세포막이 함입되어 조기 엔도솜(pH 6.0~6.5)이 되고, 핵 쪽으로 이동하며 더 산성인 후기 엔도솜(pH 5.5~6.0)이 된다. 이미 산성이고 효소가 활성인 리소좀과 융합하면 엔도리소좀(pH 4.5~5.0)이 되어, 엔도솜이 데려온 물질과 리소좀의 효소가 만나 분해된다. 분해 후 리소좀이 재생된다. 막의 V형 H+ ATPase가 ATP를 써서 H+를 안으로 넣는다">
+        <defs><marker id="mk-d7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <text x="320" y="16" text-anchor="middle" class="svg-s">V-형 H⁺-ATPase가 ATP를 써서 H⁺를 안으로 → 성숙할수록 pH↓</text>
+        <path d="M0 34H40C52 34 52 62 66 62S80 34 92 34H640" style="fill:none;stroke:var(--svg-line);stroke-width:2"/>
+        <text x="634" y="52" text-anchor="end" class="svg-s">세포질 pH 7.2~7.4</text>
+        <text x="100" y="52" class="svg-s">세포막 함입</text>
+        <path d="M70 66L96 92" class="svg-line" marker-end="url(#mk-d7)"/>
+        <circle cx="120" cy="120" r="30" class="sf-e"/>
+        <text x="120" y="117" text-anchor="middle" class="svg-t" style="font-size:12px">조기</text><text x="120" y="133" text-anchor="middle" class="svg-t" style="font-size:12px">엔도솜</text>
+        <text x="120" y="170" text-anchor="middle" class="svg-s">pH 6.0~6.5</text><text x="120" y="186" text-anchor="middle" class="svg-s">약산성</text>
+        <path d="M154 120H226" class="svg-line" marker-end="url(#mk-d7)"/>
+        <text x="190" y="110" text-anchor="middle" class="svg-s">핵 쪽으로</text>
+        <circle cx="266" cy="120" r="36" style="fill:var(--info-soft);stroke:var(--svg-e);stroke-width:2.2"/>
+        <rect x="258" y="78" width="16" height="10" rx="3" class="sf-a"/>
+        <text x="296" y="70" class="svg-s" style="font-size:11px">H⁺</text>
+        <path d="M294 72C284 72 270 74 268 92" class="svg-line" marker-end="url(#mk-d7)"/>
+        <text x="266" y="174" text-anchor="middle" class="svg-s">후기 엔도솜</text><text x="266" y="190" text-anchor="middle" class="svg-s">pH 5.5~6.0</text>
+        <circle cx="400" cy="58" r="18" class="sf-c"/><text x="400" y="62" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">리소좀</text>
+        <text x="424" y="50" class="svg-s">이미 산성 · 효소 활성</text><path d="M408 76L418 90" class="svg-line" marker-end="url(#mk-d7)"/>
+        <path d="M304 122H376" class="svg-line" marker-end="url(#mk-d7)"/>
+        <text x="340" y="112" text-anchor="middle" class="svg-s">융합</text>
+        <circle cx="420" cy="128" r="36" class="sf-d"/>
+        <text x="420" y="125" text-anchor="middle" class="svg-t" style="font-size:12px">엔도</text><text x="420" y="141" text-anchor="middle" class="svg-t" style="font-size:12px">리소좀</text>
+        <text x="420" y="182" text-anchor="middle" class="svg-s">pH 4.5~5.0</text><text x="420" y="198" text-anchor="middle" class="svg-s">물질 + 효소 → 분해</text>
+        <path d="M458 128H526" class="svg-line" marker-end="url(#mk-d7)"/>
+        <text x="492" y="118" text-anchor="middle" class="svg-s">분해 후</text>
+        <circle cx="556" cy="128" r="24" class="sf-c"/><text x="556" y="132" text-anchor="middle" class="svg-s" style="font-size:10.5px;fill:var(--ink)">리소좀</text>
+        <text x="556" y="170" text-anchor="middle" class="svg-s">재생</text>
+      </svg>
+      
+    </figure><p class="say"><b class="lb">주의</b><span>산성화는 효소를 켜려는 것이 아니라, 합쳐질 때 리소좀의 산성이 <b>묽어지지 않게</b> 하려는 것이다(11/11 정정).</span></p></template>
+<template id="t-ch5b-u7">
   <header class="unit-head"><span class="no">7</span><div>
     <h3>엔도솜의 성숙과 산성화</h3>
     <p class="lead">바깥 물질을 분해하려면 내포작용으로 들여와(엔도솜) 리소좀과 합쳐야 한다. 엔도솜은 가는 동안 점점 산성이 되어, 합쳐질 때 리소좀의 산성 환경을 깨뜨리지 않는다.</p>
@@ -2298,8 +2485,48 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>11/11 정정 (선생님 AS)</b>11/10에는 "리소좀 효소는 엔도리소좀이 되어야만 활성이 있고, 엔도솜이 산성화되는 건 효소를 활성화하기 위해서"라고 설명했는데, 다음 날 바로잡았습니다. ① 리소좀 안도 이미 강한 산성이라 <b>효소는 리소좀에서도 활성이 있다</b>. ② 엔도솜이 산성화되는 이유는 활성화가 아니라 <b>활성 유지</b> — 중성(pH 7.2~7.4)인 엔도솜이 그대로 합쳐지면 리소좀의 H⁺가 희석되기 때문. ③ 엔도리소좀을 만드는 이유는 엔도솜이 데려온 물질과 리소좀의 효소를 <b>만나게</b> 하려는 것. 그래서 <b>27쪽</b> 슬라이드의 "엔도솜 pH가 낮아지는 것이 리소좀 가수분해효소의 <b>전구체를 활성화</b>"한다는 문장과 32쪽 필기 "엔도솜(산성) 붙으면 활성"은 정정 전 설명이니 그대로 외우지 마세요. 선생님도 쉬는 시간에 전구체를 활성화한다는 책과 아니라는 책이 있어 "내포작용할 때 제가 한 번 더" 확인하겠다고 했습니다.</div>
   </div>
   <div class="quiz" data-quiz="u7"></div>
-</section></template>
-<template id="t-ch5b-u8"><section class="unit">
+</template>
+<template id="d-ch5b-u8"><ul><li>배송 순서: 소포체에서 합성 → 골지체에서 <b>M6P 표지</b> → TGN의 M6P 수용체가 인식 → <b>클라트린 소낭</b> → 리소좀.</li><li><b>I-세포병</b>: M6P 표지가 없어 효소가 세포 밖으로 나가 버린다. 리소좀에 노폐물이 쌓인다.</li><li><b>pH 안전장치</b>: 효소는 산성에서만 일한다. 리소좀이 터져 중성인 세포질로 나와도 세포가 녹지 않는다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 266" role="img" aria-label="M6P 경로: 1 소포체에서 효소 합성, 2 골지체에서 M6P 부착, 3 TGN에서 M6P 수용체가 인식해 클라트린 소낭에 담음, 4 소낭이 효소를 리소좀으로 보내 리소좀에 저장, 5 리소좀이 후기 엔도솜과 융합해 엔도리소좀이 되면 물질과 효소가 만나 분해, 6 수용체는 골지체로 재활용(자세한 과정은 나중에). 아래: I-세포병은 M6P가 붙지 않아 효소가 분비 경로로 세포 밖과 혈액으로 새어 나가고, 리소좀은 효소가 비어 노폐물이 쌓인다">
+        <defs><marker id="mk-d8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <rect x="8" y="34" width="104" height="62" rx="10" class="sf-n"/>
+        <text x="60" y="60" text-anchor="middle" class="svg-t">① 소포체</text><text x="60" y="79" text-anchor="middle" class="svg-s">효소 합성</text>
+        <rect x="140" y="34" width="110" height="62" rx="10" class="sf-a"/>
+        <text x="195" y="60" text-anchor="middle" class="svg-t">② 골지체</text><text x="195" y="79" text-anchor="middle" class="svg-s">M6P 부착</text>
+        <rect x="278" y="34" width="114" height="62" rx="10" class="sf-a"/>
+        <text x="335" y="60" text-anchor="middle" class="svg-t">③ TGN</text><text x="335" y="79" text-anchor="middle" class="svg-s">M6P 수용체 결합</text>
+        <text x="446" y="30" text-anchor="middle" class="svg-s">클라트린 소낭</text>
+        <circle cx="446" cy="65" r="20" class="sf-c"/><text x="446" y="69" text-anchor="middle" class="svg-s" style="font-size:10px;fill:var(--ink)">소낭</text>
+        <rect x="496" y="34" width="136" height="62" rx="10" class="sf-c"/>
+        <text x="564" y="56" text-anchor="middle" class="svg-t">④ 리소좀</text><text x="564" y="74" text-anchor="middle" class="svg-s">효소 저장</text><text x="564" y="89" text-anchor="middle" class="svg-s">이미 산성 · 활성</text>
+        <path d="M112 65H138" class="svg-line" marker-end="url(#mk-d8)"/>
+        <path d="M250 65H276" class="svg-line" marker-end="url(#mk-d8)"/>
+        <path d="M392 65H424" class="svg-line" marker-end="url(#mk-d8)"/>
+        <path d="M466 65H494" class="svg-line" marker-end="url(#mk-d8)"/>
+        <circle cx="430" cy="152" r="18" class="sf-e"/>
+        <text x="404" y="156" text-anchor="end" class="svg-s">후기 엔도솜</text>
+        <rect x="496" y="124" width="136" height="52" rx="10" class="sf-d"/>
+        <text x="564" y="145" text-anchor="middle" class="svg-t">⑤ 엔도리소좀</text><text x="564" y="164" text-anchor="middle" class="svg-s">물질 + 효소 → 분해</text>
+        <path d="M564 96V122" class="svg-line" marker-end="url(#mk-d8)"/>
+        <path d="M448 152H494" class="svg-line" marker-end="url(#mk-d8)"/>
+        <text x="471" y="144" text-anchor="middle" class="svg-s">융합</text>
+        <path d="M432 80C418 112 366 116 350 100" style="fill:none;stroke:var(--svg-line);stroke-width:1.6;stroke-dasharray:5 4" marker-end="url(#mk-d8)"/>
+        <text x="380" y="128" text-anchor="middle" class="svg-s">⑥ 수용체는 골지체로 (나중에)</text>
+        <path d="M195 96V192" style="fill:none;stroke:var(--svg-d);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#mk-d8)"/>
+        <text x="204" y="140" class="svg-s" style="fill:var(--bad)">M6P가</text><text x="204" y="156" class="svg-s" style="fill:var(--bad)">안 붙으면</text>
+        <rect x="100" y="196" width="282" height="62" rx="10" style="fill:var(--bad-soft);stroke:var(--svg-d);stroke-dasharray:5 4"/>
+        <text x="241" y="216" text-anchor="middle" class="svg-t">I-세포병</text>
+        <text x="241" y="234" text-anchor="middle" class="svg-s">수용체가 못 알아봐 효소가 분비 경로로</text>
+        <text x="241" y="250" text-anchor="middle" class="svg-s">세포 밖(혈액·세포외액)으로 새어 나감</text>
+        <path d="M382 227H408" class="svg-line" marker-end="url(#mk-d8)"/>
+        <rect x="410" y="196" width="222" height="62" rx="10" style="fill:var(--card);stroke:var(--svg-d)"/>
+        <text x="521" y="216" text-anchor="middle" class="svg-t">리소좀은 효소가 텅 빔</text>
+        <text x="521" y="234" text-anchor="middle" class="svg-s">노폐물 축적 → 거대 봉입체</text>
+        <text x="521" y="250" text-anchor="middle" class="svg-s">골격 이상 · 성장 지연 · 신경 손상</text>
+      </svg>
+      
+    </figure><p class="say"><b class="lb">강조</b><span>I-세포병은 "꽤 중요한 병입니다."</span></p></template>
+<template id="t-ch5b-u8">
   <header class="unit-head"><span class="no">8</span><div>
     <h3>리소좀 효소의 배송 — M6P 경로, I-세포병, pH 안전장치</h3>
     <p class="lead">리소좀 안 60여 종의 산성 가수분해효소는 소포체에서 만들어져 꼬리표(M6P)를 달고 배송된다. 꼬리표 하나가 빠지면 생기는 병이 I-세포병이다.</p>
@@ -2373,8 +2600,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>5차시와 연결</b>5차시 1번 소단원에서 "리소좀 막이 터지면 산과 효소가 퍼져 세포가 위험하다"고 배웠습니다. pH 안전장치는 그 위험을 줄이는 2차 방어선입니다 — 막(1차)이 뚫려도 중성 pH(2차)가 효소를 약하게 만든다.</div>
   </div>
   <div class="quiz" data-quiz="u8"></div>
-</section></template>
-<template id="t-ch5b-u9"><section class="unit">
+</template>
+<template id="d-ch5b-u9"><ul><li>4단계: <b>피복과 출아</b> → <b>다이나민</b>이 목을 끊음 → 미세소관을 따라 <b>이동</b> → 막 <b>융합</b>.</li></ul><div class="dt"><table><thead><tr><th>피복</th><th>방향</th><th>경로</th></tr></thead><tbody><tr><td><b>COPII</b></td><td>직진</td><td>소포체 → 골지체</td></tr><tr><td><b>COPI</b></td><td>후진</td><td>골지체 → 소포체, 트랜스 → 시스</td></tr><tr><td><b>클라트린</b></td><td>내포작용</td><td>세포막 → 엔도솜, TGN → 엔도솜과 리소좀</td></tr></tbody></table></div><ul><li>COPI는 잘못 넘어온 단백질을 원래 자리로 되돌린다.</li></ul><p class="say"><b class="lb">강조</b><span>"COP2는 무조건 직진, COP1은 무조건 후진." 클라트린도 "아셔야 됩니다."</span></p></template>
+<template id="t-ch5b-u9">
   <header class="unit-head"><span class="no">9</span><div>
     <h3>수송소낭 ① 형성 4단계와 피복 단백질 3종</h3>
     <p class="lead">소기관들을 잇는 택배 상자가 소낭이다. 어디서 떼어 낼지 표시(피복)하고, 목을 자르고, 길을 따라 가서, 맞는 문에 합쳐진다. 피복의 종류가 곧 주소다.</p>
@@ -2448,8 +2676,47 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>11/11: 잘못된 그림 지우기</b>COPII와 COPI가 <b>반대로</b> 그려진 것은 <b>33쪽 오른쪽 손그림</b>입니다(COPII가 골지 → 소포체, COPI가 소포체 → 골지 화살표에 붙어 있음). 선생님이 "33페이지에 있는 그 그림이 완전히 반대로" 되어 있다며 지우라고 했습니다. <b>34쪽 그림</b>도 "잘못된 그림을 가져왔습니다, 이 그림도 날리시고요"라고 했는데, 이 그림의 COPII(3. ER → GA)와 COPI(2. GA → ER)는 <b>맞게</b> 그려져 있고, 틀린 곳은 COPI의 1번(GA → GA)이 골지체 안에서 시스 → 트랜스로 가는 것처럼 그려진 부분입니다(COPI는 트랜스 → 시스). 34쪽을 "반대로 외우기"로 고치면 안 됩니다. "텍스트를 믿어 주십시오." 정리: COPII = 소포체 → 골지(직진), COPI = 골지 → 소포체 · 트랜스 → 시스(후진), 클라트린 = 내포작용(엔도솜을 감싸는 것도 클라트린).</div>
   </div>
   <div class="quiz" data-quiz="u9"></div>
-</section></template>
-<template id="t-ch5b-u10"><section class="unit">
+</template>
+<template id="d-ch5b-u10"><ul><li><b>Rab</b>: 소낭 표면의 GTP 스위치. Rab-GTP가 되면 올바른 표적막에 붙잡힌다(<b>테더링</b>).</li><li><b>v-SNARE</b>(소낭)와 <b>t-SNARE</b>(표적막)가 밧줄처럼 꼬이고, 그 에너지로 두 막이 합쳐진다.</li><li>그 뒤 GTP가 가수분해되어 Rab-GDP로 떨어지고 다시 쓰인다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 234" role="img" aria-label="도착과 융합 네 장면: 1 소낭 표면의 Rab-GTP가 표적막을 인식해 붙잡는다. 2 소낭의 v-SNARE와 표적막의 t-SNARE가 서로 꼬여 trans-SNARE 복합체를 만든다. 3 그 에너지로 두 막이 융합해 내용물이 나가고, Rab은 GTP를 가수분해해 Rab-GDP로 떨어진다. 4 같은 막 위에 남은 SNARE 복합체를 NSF가 ATP를 써서 풀어 재활용한다">
+        <defs><marker id="mk-d10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <g text-anchor="middle" class="svg-t" style="font-size:12px"><text x="85" y="20">① 테더링</text><text x="245" y="20">② SNARE가 꼬임</text><text x="405" y="20">③ 융합 · 방출</text><text x="565" y="20">④ 풀어서 재활용</text></g>
+        <rect x="0" y="162" width="388" height="16" style="fill:var(--line-2)"/><rect x="422" y="162" width="218" height="16" style="fill:var(--line-2)"/>
+        <path d="M0 162H388M0 178H388M422 162H640M422 178H640" style="stroke:var(--svg-line);stroke-width:1.2"/>
+        <text x="8" y="40" class="svg-s">세포질</text>
+        <text x="8" y="200" class="svg-s">표적 내부</text>
+        <circle cx="85" cy="80" r="28" class="sf-n"/>
+        <g class="svg-b"><circle cx="76" cy="74" r="3"/><circle cx="92" cy="84" r="3"/><circle cx="80" cy="92" r="3"/></g>
+        <circle cx="111" cy="62" r="7" class="sf-a"/>
+        <text x="124" y="50" class="svg-s">Rab-GTP</text>
+        <path d="M117 66C140 90 140 130 132 160" style="fill:none;stroke:var(--svg-line);stroke-width:1.4;stroke-dasharray:3 3"/>
+        <text x="142" y="122" class="svg-s">인식</text>
+        <path d="M85 108V128" style="stroke:var(--svg-b);stroke-width:3.4;stroke-linecap:round"/>
+        <path d="M96 162V142" style="stroke:var(--svg-d);stroke-width:3.4;stroke-linecap:round"/>
+        <circle cx="245" cy="112" r="28" class="sf-n"/>
+        <g class="svg-b"><circle cx="236" cy="106" r="3"/><circle cx="252" cy="116" r="3"/><circle cx="240" cy="124" r="3"/></g>
+        <circle cx="271" cy="94" r="7" class="sf-a"/>
+        <path d="M241 140L250 146L241 152L250 158" style="fill:none;stroke:var(--svg-b);stroke-width:3;stroke-linejoin:round"/>
+        <path d="M250 140L241 146L250 152L241 158" style="fill:none;stroke:var(--svg-d);stroke-width:3;stroke-linejoin:round"/>
+        <text x="282" y="150" class="svg-s">trans-SNARE</text>
+        <path d="M388 162C384 120 426 120 422 162" style="fill:var(--card);stroke:var(--svg-line);stroke-width:1.6"/>
+        <g class="svg-b"><circle cx="398" cy="192" r="3"/><circle cx="412" cy="200" r="3"/><circle cx="404" cy="212" r="3"/></g>
+        <path d="M405 172V188" class="svg-line" marker-end="url(#mk-d10)"/>
+        <path d="M380 150L388 156L380 162" style="fill:none;stroke:var(--svg-b);stroke-width:3"/><path d="M372 150L380 156L372 162" style="fill:none;stroke:var(--svg-d);stroke-width:3"/>
+        <circle cx="452" cy="104" r="7" class="sf-n"/>
+        <path d="M436 124L446 112" class="svg-line" marker-end="url(#mk-d10)"/>
+        <text x="464" y="98" class="svg-s">Rab-GDP</text><text x="464" y="114" class="svg-s">(GTP 가수분해)</text>
+        <path d="M556 162L564 152L556 142" style="fill:none;stroke:var(--svg-b);stroke-width:3"/><path d="M572 162L564 152L572 142" style="fill:none;stroke:var(--svg-d);stroke-width:3"/>
+        <rect x="543" y="112" width="44" height="22" rx="8" class="sf-c"/><text x="565" y="127" text-anchor="middle" class="svg-t" style="font-size:11px">NSF</text>
+        <text x="565" y="98" text-anchor="middle" class="svg-s">ATP → ADP</text>
+        <text x="565" y="206" text-anchor="middle" class="svg-s">cis-SNARE 해체 (참고)</text>
+        <path d="M24 224H40" style="stroke:var(--svg-b);stroke-width:3.4;stroke-linecap:round"/><text x="46" y="228" class="svg-s">v-SNARE (소낭)</text>
+        <path d="M154 224H170" style="stroke:var(--svg-d);stroke-width:3.4;stroke-linecap:round"/><text x="176" y="228" class="svg-s">t-SNARE (표적막)</text>
+        <circle cx="290" cy="224" r="6" class="sf-a"/><text x="300" y="228" class="svg-s">Rab-GTP</text>
+      </svg>
+      
+    </figure><p class="say"><b class="lb">강조</b><span>v-SNARE와 t-SNARE는 "아주 중요한 내용입니다."</span></p></template>
+<template id="t-ch5b-u10">
   <header class="unit-head"><span class="no">10</span><div>
     <h3>수송소낭 ② 도착과 융합 — Rab GTPase와 SNARE</h3>
     <p class="lead">맞는 집을 알아보는 GPS(Rab)와, 문을 열어 합치는 밧줄(SNARE). 엉뚱한 막과 합쳐지는 사고를 막는 안전장치다.</p>
@@ -2513,7 +2780,7 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖 · 미정</b>v-SNARE = R-SNARE(아르기닌), t-SNARE = Q-SNARE(글루타민) 줄과 예시 단백질(VAMP, Syntaxin, SNAP-25)은 "두 번째 줄도 지우십시오, 몰라도 됩니다". 융합 뒤 같은 막에 남은 <b>cis-SNARE 복합체를 NSF가 ATP 가수분해로 풀어 재활용</b>하는 단계(40~41쪽)는 "무슨 역까지 알아야 될까… 고민해 보겠습니다"라고 해서 범위가 확정되지 않았습니다. 이름(N-ethylmaleimide-sensitive factor)은 회색. 41쪽 메모에는 NSF가 "trans complex를 해체"한다고 적혀 있지만, 40쪽 본문대로 NSF가 푸는 것은 융합 뒤 한 막 위에 남은 <b>cis</b>-SNARE 복합체입니다.</div>
   </div>
   <div class="quiz" data-quiz="u10"></div>
-</section></template>
+</template>
 <template id="s-ch6"><details class="scope" open>
   <summary><svg class="i chev"><use href="#i-chev"/></svg>시험 범위 체크<small>강의 언급 + 필기 기준</small></summary>
   <div>
@@ -2527,7 +2794,8 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">슬라이드·필기본과 수업 내용을 대조해 정리했습니다. 강의 설명이 교과서와 어긋나는 곳은 "자료 표기 주의"로 따로 적었습니다.</p>
   </div>
 </details></template>
-<template id="t-ch6-u1"><section class="unit">
+<template id="d-ch6-u1"><ul><li>엔도솜은 분해할 물질을 리소좀으로 데려가려고 생긴다.</li><li>리소좀 효소는 <b>리소좀 안에서 이미 활성</b>이다. 안이 원래 강한 산성이라서.</li><li>엔도솜이 산성이 되는 까닭은 활성화가 아니라 <b>활성 유지</b>다. 중성인 채로 합쳐지면 H⁺가 희석된다.</li><li>엔도리소좀은 물질과 효소를 <b>만나게</b> 하려고 만든다.</li></ul><p class="say"><b class="lb">주의</b><span>11/10 설명을 선생님이 바로잡은 내용이다. 정정된 쪽으로 기억하기.</span></p></template>
+<template id="t-ch6-u1">
   <header class="unit-head"><span class="no">1</span><div>
     <h3>5차시 정정 — 엔도솜과 리소좀 다시 보기</h3>
     <p class="lead">수업 시작하자마자 선생님이 "어제 살짝 잘못 말한 부분, AS 하겠습니다"라며 두 가지를 바로잡았다. 엔도솜은 왜 생기는지, 그리고 엔도솜은 왜 산성이 되는지.</p>
@@ -2597,8 +2865,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>시험 범위 아님</b>V형과 F형 H⁺-ATPase: <b>V형</b>은 ATP를 써서 H⁺를 한 방향으로 퍼 넣는 펌프(엔도솜·리소좀). <b>F형</b>은 미토콘드리아 내막의 ATP 합성효소처럼, 쌓인 H⁺가 흘러 들어오는 힘으로 터빈을 돌려 ATP를 만든다(화학삼투, 양방향 가능). "고3 면접 대비에서 엄청 중요해서 소개하는 것, 지금 시험 범위는 아닙니다."</div>
   </div>
   <div class="quiz" data-quiz="u1"></div>
-</section></template>
-<template id="t-ch6-u2"><section class="unit">
+</template>
+<template id="d-ch6-u2"><ul><li>모터 단백질은 <b>ATP를 가수분해</b>하며 소낭을 끌어서, 되돌아가지 않고 <b>한 방향</b>으로 간다.</li><li>GTP는 작은 단백질(<b>Ran, Rab</b>)에 붙여 스위치로 쓴다. GTP면 켜짐, GDP면 꺼짐.</li><li><b>COPII</b>는 직진, <b>COPI</b>는 후진, <b>클라트린</b>은 내포작용.</li><li>융합은 v-SNARE와 t-SNARE가 꼬이는 에너지로 일어난다.</li></ul></template>
+<template id="t-ch6-u2">
   <header class="unit-head"><span class="no">2</span><div>
     <h3>5차시 복습 — 소낭 수송과 G단백질 스위치</h3>
     <p class="lead">칠판으로 소낭이 생겨서 도착하기까지를 다시 그렸다. 새로 붙은 설명은 둘: 소낭이 길을 따라 한 방향으로 가는 원리(ATP), 그리고 GTP를 작은 단백질에 붙여 쓰는 이유.</p>
@@ -2633,8 +2902,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>교과서 기준으로는 ATP도 GTP도 효소 없이는 거의 저절로 가수분해되지 않고, 가수분해로 나오는 에너지도 비슷합니다. 차이는 "안정성"보다 <b>쓰임새</b> — ATP는 세포의 공용 에너지 화폐, GTP는 G단백질이 결합 상태로 켜짐·꺼짐을 표시하는 스위치. 시험에서는 "GTP 결합 = 활성, GDP 결합 = 불활성"이 핵심입니다.</div>
   </div>
   <div class="quiz" data-quiz="u2"></div>
-</section></template>
-<template id="t-ch6-u3"><section class="unit">
+</template>
+<template id="d-ch6-u3"><ul><li>세포막 = 지질(인지질 > 콜레스테롤 > 당지질) + 막단백질 + 당사슬.</li><li>지질의 뼈대는 <b>글리세롤</b>과 <b>스핑고신</b> 둘. 인산기가 붙으면 인지질, 당이 붙으면 당지질.</li></ul><div class="dt"><table><thead><tr><th>지방산 꼬리</th><th>모양</th><th>유동성</th></tr></thead><tbody><tr><td>포화</td><td>곧다</td><td>낮음</td></tr><tr><td>불포화 cis</td><td><b>꺾인다</b></td><td>높음</td></tr><tr><td>불포화 trans</td><td>곧다(인공)</td><td>낮음</td></tr></tbody></table></div></template>
+<template id="t-ch6-u3">
   <header class="unit-head"><span class="no">3</span><div>
     <h3>세포막의 구성과 지방산 꼬리</h3>
     <p class="lead">세포막은 지질, 막단백질, 당사슬로 이루어진다. 지질은 뼈대(글리세롤 또는 스핑고신)와 꼬리(지방산)로 나눠 보고, 꼬리의 생김새가 막의 유동성을 정한다.</p>
@@ -2704,8 +2974,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </figure>
   </div>
   <div class="quiz" data-quiz="u3"></div>
-</section></template>
-<template id="t-ch6-u4"><section class="unit">
+</template>
+<template id="d-ch6-u4"><div class="dt"><table><thead><tr><th></th><th>글리세롤</th><th>스핑고신</th></tr></thead><tbody><tr><th>자체 꼬리</th><td>없음</td><td>1개</td></tr><tr><th>붙는 지방산</th><td>2개</td><td>1개</td></tr><tr><th>결합</th><td><b>에스터</b></td><td><b>아마이드</b></td></tr><tr><th>만드는 인지질</th><td>글리세로인지질</td><td>스핑고미엘린</td></tr></tbody></table></div><ul><li>어느 쪽이든 결국 꼬리가 2개라 이중층을 만들 수 있다.</li><li>스핑고신 + 지방산 = <b>세라마이드</b>. 스핑고지질의 전구체다.</li></ul></template>
+<template id="t-ch6-u4">
   <header class="unit-head"><span class="no">4</span><div>
     <h3>두 가지 뼈대 — 글리세롤과 스핑고신</h3>
     <p class="lead">꼬리(지방산)를 다는 몸통이 둘이다. 글리세롤은 꼬리가 없어서 두 개를 달아 주고, 스핑고신은 꼬리 하나를 이미 갖고 있어서 하나만 더 단다.</p>
@@ -2760,8 +3031,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </table></div>
   </div>
   <div class="quiz" data-quiz="u4"></div>
-</section></template>
-<template id="t-ch6-u5"><section class="unit">
+</template>
+<template id="d-ch6-u5"><ul><li>막지질은 <b>매끈면 소포체 막의 세포질 쪽</b> 층에서 만든다.</li><li>글리세로지질: G3P + 지방산 2개 → <b>PA</b> → 인산기를 떼면 <b>DAG</b> → 머리가 붙으면 <b>PC, PE</b>.</li><li>스핑고지질: 스핑고신 + 지방산 1개 → <b>세라마이드</b> → 골지체에서 머리가 붙으면 스핑고미엘린, 당이 붙으면 당지질.</li></ul><p class="say"><b class="lb">강조</b><span>DAG는 인산기가 없으니 <b>인지질이 아니다</b>.</span></p></template>
+<template id="t-ch6-u5">
   <header class="unit-head"><span class="no">5</span><div>
     <h3>막지질의 합성 — 장소와 경로</h3>
     <p class="lead">막지질은 거의 다 매끈면 소포체 막의 세포질 쪽 층에서 만든다. 글리세로인지질은 DAG에 머리를 달아 그 자리에서 끝나고, 스핑고지질은 세라마이드까지 만든 뒤 골지체로 가서 머리나 당을 받는다.</p>
@@ -2841,8 +3113,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>① 강의에서 UDP를 "당 신생합성"에 쓴다고 했는데, 교과서에서 UDP-포도당은 주로 글리코겐처럼 당 사슬을 만들 때 쓰입니다(참고 수준). ② 강의는 스핑고미엘린도 "CDP로 머리를 붙인다"고 했지만, 교과서에서는 골지체에서 PC의 포스포콜린 머리를 세라마이드로 넘겨받아 만든다고 설명합니다. 시험 포인트는 "세라마이드 + 포스포콜린 머리(골지체) = 스핑고미엘린"입니다.</div>
   </div>
   <div class="quiz" data-quiz="u5"></div>
-</section></template>
-<template id="t-ch6-u6"><section class="unit">
+</template>
+<template id="d-ch6-u6"><div class="dt"><table><thead><tr><th>모양</th><th>머리와 꼬리</th><th>예</th></tr></thead><tbody><tr><td>원통</td><td>비슷하다</td><td>PC, SM, PS(기본형)</td></tr><tr><td>원뿔</td><td>머리가 작다</td><td>PE, PA</td></tr><tr><td>극단적 원뿔</td><td>머리가 거의 없다</td><td>DAG</td></tr><tr><td>역원뿔</td><td>머리가 크다</td><td>PI, PS(유효형)</td></tr></tbody></table></div><ul><li>원통만 있으면 평평하고, 원뿔을 섞으면 막이 휜다.</li><li><b>PS</b>는 머리의 음전하끼리 밀어내서 차지하는 면적이 넓어지면 역원뿔처럼 행동한다(유효형).</li></ul><p class="say exam"><b class="lb">외우기</b><span>모양과 예시. "얘네들은 외워 주십시오." PS는 기본형과 유효형 둘 다.</span></p></template>
+<template id="t-ch6-u6">
   <header class="unit-head"><span class="no">6</span><div>
     <h3>인지질의 종류와 모양 — 막을 휘게 하는 법</h3>
     <p class="lead">"이걸 가르치고 싶어서 지질을 한 겁니다." 머리와 꼬리의 부피 비율이 인지질의 모양을 정하고, 모양이 다른 인지질을 섞어서 막을 평평하게도, 휘게도 만든다.</p>
@@ -2902,8 +3175,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>① 강의는 PS 머리의 음전하를 "세린의 OH에서 H가 떨어져서"라고 설명했지만, 교과서 기준으로 세린의 –OH는 인산과 결합하는 데 쓰이고, 음전하는 <b>세린의 카복실기(COO⁻)와 인산기</b>에서 옵니다(13쪽 오른쪽 아래 구조식이 생체 pH의 세린). 시험에서는 "머리의 음전하 → PS끼리 반발 → 유효 면적↑ → 역원뿔형"의 흐름이 핵심입니다. ② 강의·슬라이드 22쪽은 이노시톨을 "육각형의 큰 당", PI를 "인지질이면서 당지질"이라고 했습니다. 엄밀히 이노시톨은 당알코올(시클리톨)이라 교과서는 PI를 보통 인지질로만 분류합니다. 시험에서는 강의 표기대로 기억하면 됩니다.</div>
   </div>
   <div class="quiz" data-quiz="u6"></div>
-</section></template>
-<template id="t-ch6-u7"><section class="unit">
+</template>
+<template id="d-ch6-u7"><ul><li>양은 <b>PC > PE > SM > PS</b> 순서.</li></ul><div class="dt"><table><thead><tr><th>바깥층</th><th>안쪽층</th></tr></thead><tbody><tr><td>PC, SM, 당지질(주로 중성)</td><td>PE, PS, PI(음전하이거나 곡률 형성)</td></tr></tbody></table></div><ul><li><b>PS</b>는 늘 안쪽에 격리된다. 바깥에 나오면 <b>eat-me 신호</b>라서 대식세포가 잡아먹는다.</li><li><b>지질 뗏목</b>: 스핑고지질, 콜레스테롤, 당지질이 뭉친 단단한 구역. 수용체와 신호 전달 단백질을 싣고 다닌다.</li></ul><p class="say exam"><b class="lb">기출</b><span>PS는 세포 사멸 표지판이라 안쪽에 격리된다.</span></p></template>
+<template id="t-ch6-u7">
   <header class="unit-head"><span class="no">7</span><div>
     <h3>4대 인지질 · 막의 비대칭성 · 지질 뗏목</h3>
     <p class="lead">세포막의 바깥층과 안쪽층은 성분이 다르다. 그래서 막에는 안팎이라는 방향이 있고, 안쪽에 숨겨 둔 인지질이 바깥에 나오면 그 자체가 신호가 된다.</p>
@@ -2975,8 +3249,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>17쪽(소포체와 세포막의 지질 조성 비교, 영문 그림)은 필기로 통째로 지워져 있습니다. "궁금하면 읽어 보라" 수준.</div>
   </div>
   <div class="quiz" data-quiz="u7"></div>
-</section></template>
-<template id="t-ch6-u8"><section class="unit">
+</template>
+<template id="d-ch6-u8"><ul><li><b>양친매성</b>: 친수성 머리와 소수성 꼬리를 함께 가져서 물속에서 스스로 모인다.</li></ul><div class="dt"><table><thead><tr><th></th><th>마이셀</th><th>리포솜</th></tr></thead><tbody><tr><th>막</th><td>단일층</td><td>이중층</td></tr><tr><th>꼬리</th><td>1개</td><td>2개</td></tr><tr><th>담는 것</th><td>소수성 물질만</td><td>수용성과 지용성 모두</td></tr></tbody></table></div><ul><li><b>랑뮈에 수조 실험</b>: 적혈구 막 지질을 한 층으로 펼치니 표면적의 <b>2배</b> → 세포막은 이중층. 적혈구는 소기관이 없어서 정확하다.</li></ul><p class="say"><b class="lb">강조</b><span>랑뮈에 수조 실험은 알아 두기. 사람 이름은 시험에 안 나온다.</span></p></template>
+<template id="t-ch6-u8">
   <header class="unit-head"><span class="no">8</span><div>
     <h3>양친매성 — 마이셀, 리포솜, 그리고 이중층의 발견</h3>
     <p class="lead">물을 좋아하는 머리와 물을 싫어하는 꼬리를 함께 가진 분자는 물속에서 스스로 모인다. 꼬리가 하나면 공(마이셀), 둘이면 주머니(이중층·리포솜)가 된다.</p>
@@ -3037,8 +3312,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"물론 사람 이름은 시험에 들지 않습니다." 대신 "<b>랑뮈에 수조 실험 알아 주시고요</b>."</div>
   </div>
   <div class="quiz" data-quiz="u8"></div>
-</section></template>
-<template id="t-ch6-u9"><section class="unit">
+</template>
+<template id="d-ch6-u9"><ul><li><b>당지질</b>: 세포 <b>바깥 면</b>의 안테나. 세포 인식과 신호 전달, ABO 혈액형, 막 안정화를 맡는다.</li><li>세라마이드가 골지체로 가서 당을 받는다. 세레브로사이드는 당 1개, 강글리오사이드는 <b>시알산</b>을 포함한다.</li><li>당사슬은 <b>100% 바깥층</b>에만 있다 → 당질층 → 면역세포가 자기와 비자기를 구별한다.</li><li><b>콜레스테롤</b>은 유동성 완충제. 더우면 너무 묽어지는 것을, 추우면 굳는 것을 막는다.</li></ul></template>
+<template id="t-ch6-u9">
   <header class="unit-head"><span class="no">9</span><div>
     <h3>당지질과 콜레스테롤</h3>
     <p class="lead">당지질은 세포 바깥 면에 달린 안테나 겸 이름표이고, 콜레스테롤은 온도가 변해도 막의 묽기를 일정하게 지키는 완충제다.</p>
@@ -3116,7 +3392,7 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </ul>
   </div>
   <div class="quiz" data-quiz="u9"></div>
-</section></template>
+</template>
 <template id="s-ch6b"><details class="scope" open>
   <summary><svg class="i chev"><use href="#i-chev"/></svg>시험 범위 체크<small>강의 언급 + 필기 기준</small></summary>
   <div>
@@ -3133,7 +3409,34 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">슬라이드·필기본과 수업 내용을 대조해 정리했습니다. 강의와 슬라이드(또는 교과서)의 설명이 다른 곳은 "자료 표기 주의"로 따로 적었습니다.</p>
   </div>
 </details></template>
-<template id="t-ch6b-u1"><section class="unit">
+<template id="d-ch6b-u1"><ul><li>하는 일: 수송체, 통로, 연결체, 수용체, 효소.</li><li><b>내재성</b>: 막에 일부라도 박혀 있다(막관통, 한 층에만, 지질에 공유결합).</li><li><b>표재성</b>: 박히지 않고 다른 막단백질에 붙어 있다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 226" role="img" aria-label="막단백질이 막에 붙는 네 가지 방식: 내재성 단백질은 A 막을 관통하거나, B 이중층의 한 층에만 박히거나, C 지질에 매달린다. 표재성 단백질은 D 막에 박히지 않고 다른 막단백질에 붙어 있다">
+        <path d="M60 30H430M60 26V30M430 26V30" style="fill:none;stroke:var(--svg-line);stroke-width:1.2"/>
+        <text x="245" y="20" text-anchor="middle" class="svg-s">내재성 — 막에 일부라도 박힘</text>
+        <path d="M470 30H600M470 26V30M600 26V30" style="fill:none;stroke:var(--svg-line);stroke-width:1.2"/>
+        <text x="535" y="20" text-anchor="middle" class="svg-s">표재성 — 단백질에 붙음</text>
+        <rect x="0" y="92" width="640" height="46" style="fill:var(--line-2)"/>
+        <path d="M6 88H640M6 142H640" style="stroke:var(--svg-a);stroke-width:9;stroke-linecap:round;stroke-dasharray:0 12"/>
+        <text x="8" y="66" class="svg-s">세포 밖</text>
+        <text x="8" y="196" class="svg-s">세포질</text>
+        <rect x="104" y="54" width="28" height="122" rx="12" class="sf-a"/>
+        <path d="M108 70h20M108 86h20M108 102h20M108 118h20M108 134h20M108 150h20M108 166h20" style="stroke:var(--svg-b);stroke-width:1.2"/>
+        <text x="118" y="210" text-anchor="middle" class="svg-t" style="font-size:12px">A 막관통</text>
+        <rect x="214" y="133" width="72" height="22" rx="11" class="sf-a"/>
+        <path d="M226 136v16M238 136v16M250 136v16M262 136v16M274 136v16" style="stroke:var(--svg-b);stroke-width:1.2"/>
+        <text x="250" y="210" text-anchor="middle" class="svg-t" style="font-size:12px">B 단일층 결합</text>
+        <path d="M382 128V166" style="stroke:var(--svg-c);stroke-width:3;stroke-linecap:round"/>
+        <circle cx="382" cy="178" r="16" class="sf-c"/>
+        <text x="406" y="124" class="svg-s">지질</text>
+        <text x="382" y="210" text-anchor="middle" class="svg-t" style="font-size:12px">C 지질과 연결</text>
+        <rect x="508" y="54" width="28" height="122" rx="12" class="sf-a"/>
+        <path d="M512 70h20M512 86h20M512 102h20M512 118h20M512 134h20M512 150h20M512 166h20" style="stroke:var(--svg-b);stroke-width:1.2"/>
+        <circle cx="548" cy="186" r="17" class="sf-e"/>
+        <text x="535" y="216" text-anchor="middle" class="svg-t" style="font-size:12px">D 다른 단백질에 부착</text>
+      </svg>
+      
+    </figure><p class="say"><b class="lb">주의</b><span>지질과 연결된 단백질은 수업 기준으로 <b>내재성</b>이다.</span></p></template>
+<template id="t-ch6b-u1">
   <header class="unit-head"><span class="no">1</span><div>
     <h3>막단백질의 기능과 분류 — 내재성과 표재성</h3>
     <p class="lead">세포막의 일은 대부분 단백질이 한다. 무슨 일을 하는지(기능)와, 막에 얼마나 박혀 있는지(내재성·표재성)로 나눠 본다.</p>
@@ -3185,8 +3488,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>분류 주의</b>"지질과 연결된 단백질을 표재성으로 보는 책도 있는데, 이 교재는 내재성으로 봤으니 그렇게 보겠습니다 — 그렇게 중요해 보이진 않죠." 시험은 수업 기준(C = 내재성)으로 보고, 책마다 다르다는 논쟁은 넘어가면 됩니다.</div>
   </div>
   <div class="quiz" data-quiz="u1"></div>
-</section></template>
-<template id="t-ch6b-u2"><section class="unit">
+</template>
+<template id="d-ch6b-u2"><ul><li>사슬의 골격은 극성이라 기름층을 지나기 어렵다. <b>α나선</b>을 이루면 수소 결합이 극성을 가린다.</li><li>지질과 닿는 바깥은 <b>소수성</b>, 안쪽은 <b>친수성</b> → 물질이 지나는 막공이 생긴다.</li><li>예외 <b>β원통</b>: β병풍이 둥글게 말린 통. 예: 세균 외막의 포린.</li><li>막단백질은 양친매성인 <b>계면활성제</b>로 떼어 낸다(SDS, 트리톤 X-100). 구조와 기능을 지키려면 약한 세제를 쓴다.</li></ul></template>
+<template id="t-ch6b-u2">
   <header class="unit-head"><span class="no">2</span><div>
     <h3>막관통 구조 — α나선, β원통, 그리고 계면활성제</h3>
     <p class="lead">극성인 단백질 사슬이 기름층을 어떻게 통과할까? 사슬끼리 수소 결합으로 극성을 가리고, 곁사슬을 바깥은 소수성, 안쪽은 친수성으로 배치한다.</p>
@@ -3246,8 +3550,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>정도만</b>8쪽(상피세포의 막단백질 구역): 세포 연접은 "개념은 모르셔도 될 것 같고, <b>물리적으로 특정 막단백질들의 구역을 제한할 수 있다</b> 정도만" 알면 된다고 했습니다.</div>
   </div>
   <div class="quiz" data-quiz="u2"></div>
-</section></template>
-<template id="t-ch6b-u3"><section class="unit">
+</template>
+<template id="d-ch6b-u3"><ul><li>성분: ① 지질, 막단백질, 당사슬 ② 지질 <b>이중층</b></li><li>구조: ③ <b>비대칭성</b> ④ <b>유동 모자이크</b></li><li>환경: ⑤ 온도에 따른 <b>상변이</b></li><li>기능: ⑥ <b>선택적 장벽</b>(구획화) ⑦ <b>선택적 투과성</b></li><li>구획을 나누면 안을 일정하게 지킬 수 있다(<b>항상성</b>).</li></ul></template>
+<template id="t-ch6b-u3">
   <header class="unit-head"><span class="no">3</span><div>
     <h3>세포막의 특성 7가지와 선택적 장벽</h3>
     <p class="lead">지금까지 배운 막의 성질을 일곱 개로 묶는다. 결국 세포막은 구획을 만들어 안을 일정하게 지키면서, 필요한 것만 드나들게 하는 경계다.</p>
@@ -3280,8 +3585,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>①②는 11/11 수업 내용의 복습입니다(구성 비율, 고터와 그렌델의 랑뮈에 수조 실험 — 소기관이 없는 적혈구라서 막 면적을 정확히 계산할 수 있었다). 당사슬은 "당마다 구조가 굉장히 다르고 정교해서" 면역에 쓰인다고 덧붙였습니다.</div>
   </div>
   <div class="quiz" data-quiz="u3"></div>
-</section></template>
-<template id="t-ch6b-u4"><section class="unit">
+</template>
+<template id="d-ch6b-u4"><ul><li><b>유동 모자이크 모델</b>: 유동적인 인지질 이중층에 단백질이 모자이크처럼 박혀 움직인다.</li><li>증명: 사람과 생쥐 세포를 융합했더니 형광으로 표지한 막단백질이 서로 섞였다.</li><li><b>FRAP</b>: 레이저로 형광을 없앤 자리가 <b>다시 밝아지는 속도</b>로 유동성을 잰다. 37 ℃가 15 ℃보다 빠르다.</li><li>지질은 옆으로 자주 움직이지만, 위아래로 뒤집히는 일(플립플롭)은 드물다.</li></ul></template>
+<template id="t-ch6b-u4">
   <header class="unit-head"><span class="no">4</span><div>
     <h3>유동 모자이크 모델과 FRAP</h3>
     <p class="lead">세포막은 단백질이 고정된 판이 아니라, 기름 같은 지질층 속에 단백질이 모자이크처럼 박혀 떠다니는 구조다. 이것을 보여 주고(증명), 모델로 세우고(정립), 숫자로 쟀다(정량).</p>
@@ -3336,8 +3642,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </ul>
   </div>
   <div class="quiz" data-quiz="u4"></div>
-</section></template>
-<template id="t-ch6b-u5"><section class="unit">
+</template>
+<template id="d-ch6b-u5"><div class="dt"><table><thead><tr><th></th><th>꼬리를 바꾼다</th><th>콜레스테롤은</th></tr></thead><tbody><tr><th>추울 때</th><td>불포화(MUFA, PUFA)를 늘린다</td><td>굳는 것을 방해한다</td></tr><tr><th>더울 때</th><td>포화(SFA)를 늘린다</td><td>붙잡아서 덜 묽게 한다</td></tr></tbody></table></div><ul><li>이중결합: SFA는 없음, MUFA는 1개, PUFA는 여러 개.</li><li>온도가 <b>Tm</b>(상전이 온도) 근처를 지나면 유동성이 급격히 커진다.</li></ul></template>
+<template id="t-ch6b-u5">
   <header class="unit-head"><span class="no">5</span><div>
     <h3>온도에 따른 상변이 — 지방산 꼬리와 콜레스테롤</h3>
     <p class="lead">추우면 막이 결정처럼 굳고, 더우면 너무 묽어진다. 세포는 지방산 꼬리의 종류를 바꾸고, 콜레스테롤로 완충해 적당한 유동성을 지킨다.</p>
@@ -3362,8 +3669,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"영어로 되어 있어서 낯설지만 사실 간단합니다." 이중결합이 하나면 모노(mono) → MUFA, 여러 개면 폴리(poly) → PUFA. 여러 번 꺾인 모양을 "나이키 모양"이라고 했습니다.</div>
   </div>
   <div class="quiz" data-quiz="u5"></div>
-</section></template>
-<template id="t-ch6b-u6"><section class="unit">
+</template>
+<template id="d-ch6b-u6"><div class="dt"><table><thead><tr><th></th><th>단순 확산</th><th>촉진 확산</th></tr></thead><tbody><tr><th>지나는 것</th><td>작고 전하 없는 소수성 분자</td><td>전하가 있거나, 극성이거나, 큰 분자</td></tr><tr><th>필요한 것</th><td>막을 직접 통과</td><td><b>운반체 단백질</b></td></tr><tr><th>농도를 높이면</th><td>계속 빨라진다</td><td><b>포화</b>되어 더 안 빨라진다</td></tr></tbody></table></div><ul><li>포화되는 까닭: 운반체가 모두 차면 더 나를 자리가 없다.</li></ul></template>
+<template id="t-ch6b-u6">
   <header class="unit-head"><span class="no">6</span><div>
     <h3>선택적 투과성 — 단순 확산과 촉진 확산</h3>
     <p class="lead">지질 이중층의 가운데는 기름층이라 작고 전하 없는 분자만 그냥 지나간다. 나머지는 단백질의 도움이 필요하고, 단백질은 수가 정해져 있어 언젠가 꽉 찬다.</p>
@@ -3401,8 +3709,35 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>슬라이드는 <b>통로 단백질을 이용한 확산을 단순 확산</b>에, 운반체 단백질만 촉진 확산에 넣었습니다(21쪽, 그림 3-5 출처 교재 방식). 그런데 강의에서는 "촉진 확산은 운반체 <b>혹은 통로</b> 단백질을 이용"이라고 말했습니다. 교재마다 두 분류가 공존하니, 다음 시간 수송 단원에서 선생님이 어느 쪽으로 정리하는지 확인하세요. 포화 그래프는 운반체 기준이라 어느 분류에서도 같습니다.</div>
   </div>
   <div class="quiz" data-quiz="u6"></div>
-</section></template>
-<template id="t-ch6b-u7"><section class="unit">
+</template>
+<template id="d-ch6b-u7"><ul><li>바깥층: PC, SM, 당지질, 수용체, <b>당사슬 100%</b>.</li><li>안쪽층: PS, PI, PE, <b>ATP를 쓰는 부위</b>. 음전하인 PS와 PI가 신호 전달 단백질을 끌어당긴다.</li><li><b>세포예정사</b>: Ca²⁺ 유입 → <b>스크램블레이스</b>가 두 층을 섞음 → <b>PS가 바깥에 노출</b> → 대식세포가 먹음.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 224" role="img" aria-label="세포예정사 과정: 1 평소에는 포스파티딜세린이 막의 안쪽 층에만 있다. 2 세포 안으로 칼슘 이온이 들어온다. 3 칼슘이 스크램블레이스를 깨워 두 층의 지질이 뒤섞이고 포스파티딜세린이 바깥 층에 드러난다. 4 바깥에 드러난 포스파티딜세린을 보고 대식세포가 와서 세포를 먹어 치운다">
+        <defs><marker id="mk-f5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <g text-anchor="middle" class="svg-t" style="font-size:12px"><text x="85" y="22">① 평소: PS는 안쪽</text><text x="245" y="22">② Ca²⁺ 유입</text><text x="405" y="22">③ 스크램블레이스 각성</text><text x="565" y="22">④ 대식세포가 청소</text></g>
+        <path d="M150 112H176" class="svg-line" marker-end="url(#mk-f5)"/><path d="M310 112H336" class="svg-line" marker-end="url(#mk-f5)"/><path d="M470 112H496" class="svg-line" marker-end="url(#mk-f5)"/>
+        <g style="fill:var(--line-2)"><rect x="25" y="98" width="120" height="28"/><rect x="185" y="98" width="120" height="28"/><rect x="345" y="98" width="120" height="28"/><rect x="505" y="98" width="120" height="28"/></g>
+        <g style="stroke:var(--svg-a);stroke-width:9;stroke-linecap:round;stroke-dasharray:0 12"><path d="M30 94H142M190 94H302M350 94H462M510 94H622"/><path d="M30 130H142M190 130H302"/><path d="M350 130H462M510 130H622"/></g>
+        <g class="sf-d"><circle cx="54" cy="130" r="5"/><circle cx="90" cy="130" r="5"/><circle cx="126" cy="130" r="5"/><circle cx="214" cy="130" r="5"/><circle cx="250" cy="130" r="5"/><circle cx="286" cy="130" r="5"/>
+          <circle cx="374" cy="94" r="5"/><circle cx="410" cy="130" r="5"/><circle cx="446" cy="94" r="5"/><circle cx="534" cy="94" r="5"/><circle cx="570" cy="130" r="5"/><circle cx="606" cy="94" r="5"/></g>
+        <text x="16" y="74" class="svg-s">세포 밖</text>
+        <text x="16" y="160" class="svg-s">세포질</text>
+        <g class="svg-c"><circle cx="210" cy="156" r="4"/><circle cx="232" cy="170" r="4"/><circle cx="256" cy="152" r="4"/><circle cx="276" cy="168" r="4"/><circle cx="244" cy="184" r="4"/></g>
+        <text x="245" y="204" text-anchor="middle" class="svg-s">세포 안 Ca²⁺↑</text>
+        <rect x="396" y="88" width="18" height="48" rx="7" class="sf-e"/>
+        <path d="M388 84C372 100 372 122 388 140" class="svg-line" marker-end="url(#mk-f5)"/>
+        <path d="M424 140C440 124 440 102 424 86" class="svg-line" marker-end="url(#mk-f5)"/>
+        <text x="405" y="176" text-anchor="middle" class="svg-s">두 층이 뒤섞임</text>
+        <text x="405" y="192" text-anchor="middle" class="svg-s">→ PS가 바깥에 노출</text>
+        <path d="M528 40C540 24 590 24 600 40C616 44 616 64 600 70C580 80 548 80 532 70C516 62 516 46 528 40Z" class="sf-c"/>
+        <text x="566" y="58" text-anchor="middle" class="svg-s" style="fill:var(--ink)">대식세포</text>
+        <path d="M566 76V86" class="svg-line" marker-end="url(#mk-f5)"/>
+        <text x="565" y="176" text-anchor="middle" class="svg-s">PS = "나를 먹어 줘"</text>
+        <text x="565" y="192" text-anchor="middle" class="svg-s">(eat-me 신호)</text>
+        <circle cx="34" cy="210" r="5" class="sf-d"/><text x="44" y="214" class="svg-s">PS (포스파티딜세린)</text>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch6b-u7">
   <header class="unit-head"><span class="no">7</span><div>
     <h3>세포막의 비대칭성 — 왜 그렇게 배치하나, 그리고 세포예정사</h3>
     <p class="lead">지질도, 단백질도, 당사슬도 막의 안과 밖에 놓이는 자리가 정해져 있다. 하는 일에 맞춘 배치다. 이 배치가 무너지는 순간이 곧 "나를 치워 달라"는 신호가 된다.</p>
@@ -3466,8 +3801,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </ul>
   </div>
   <div class="quiz" data-quiz="u7"></div>
-</section></template>
-<template id="t-ch6b-u8"><section class="unit">
+</template>
+<template id="d-ch6b-u8"><div class="dt"><table><thead><tr><th></th><th>방향</th><th>ATP</th></tr></thead><tbody><tr><th><b>플리페이스</b></th><td>바깥 → 안</td><td>필요</td></tr><tr><th><b>플로페이스</b></th><td>안 → 바깥</td><td>필요</td></tr><tr><th><b>스크램블레이스</b></th><td>양쪽으로 무작위</td><td>필요 없음</td></tr></tbody></table></div><ul><li>친수성 머리가 꼬리층을 지나야 해서, 지질이 스스로 뒤집히기는 매우 어렵다.</li><li>플리와 플로는 비대칭을 만들고 지킨다. 스크램블은 섞어서 무너뜨린다.</li><li>소포체는 대칭, 골지체에서 비대칭이 시작되고, <b>세포막이 가장 비대칭</b>이다.</li></ul></template>
+<template id="t-ch6b-u8">
   <header class="unit-head"><span class="no">8</span><div>
     <h3>비대칭성을 만드는 효소 — 플리페이스 · 플로페이스 · 스크램블레이스</h3>
     <p class="lead">지질은 옆으로는 자유롭게 다니지만, 스스로 반대층으로 넘어가기는 매우 어렵다. 그래서 세포는 ATP를 써서 원하는 지질을 원하는 층으로 옮기고, 필요할 땐 일부러 섞는다.</p>
@@ -3526,8 +3862,32 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     </ul>
   </div>
   <div class="quiz" data-quiz="u8"></div>
-</section></template>
-<template id="t-ch6b-u9"><section class="unit">
+</template>
+<template id="d-ch6b-u9"><ul><li><b>내강 쪽이 곧 세포 바깥쪽</b>이 된다. 소낭이 세포막과 합쳐지면 안쪽 면이 밖을 향하기 때문이다.</li><li>그래서 당은 골지체의 <b>내강 쪽</b>에 붙여야 세포막 바깥에 온다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 230" role="img" aria-label="방향 유지: 1 골지체 막에서 당사슬은 내강 쪽에 붙는다. 2 골지체에서 떨어져 나온 수송 소낭에서 당사슬은 소낭 안쪽을 향한다. 3 소낭이 세포막과 융합하면 소낭의 안쪽 면이 세포막의 바깥 면이 되어 당사슬이 세포 밖을 향한다">
+        <defs><marker id="mk-f7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker>
+          <polygon id="hx-f7" points="5,0 2.5,4.3 -2.5,4.3 -5,0 -2.5,-4.3 2.5,-4.3"/></defs>
+        <g text-anchor="middle" class="svg-t" style="font-size:12px"><text x="110" y="22">① 골지체: 당은 내강 쪽</text><text x="320" y="22">② 소낭: 당은 소낭 안쪽</text><text x="530" y="22">③ 세포막과 융합: 당은 바깥</text></g>
+        <rect x="30" y="58" width="160" height="96" rx="40" style="fill:var(--info-soft);stroke:var(--svg-line);stroke-width:5"/>
+        <text x="110" y="110" text-anchor="middle" class="svg-s" style="fill:var(--ink)">골지 내강</text>
+        <text x="110" y="182" text-anchor="middle" class="svg-s">바깥 = 세포질</text>
+        <g class="sf-c"><use href="#hx-f7" x="60" y="72"/><use href="#hx-f7" x="96" y="68"/><use href="#hx-f7" x="132" y="68"/><use href="#hx-f7" x="164" y="76"/><use href="#hx-f7" x="70" y="138"/><use href="#hx-f7" x="110" y="142"/><use href="#hx-f7" x="150" y="138"/></g>
+        <path d="M200 106H254" class="svg-line" marker-end="url(#mk-f7)"/>
+        <circle cx="320" cy="106" r="44" style="fill:var(--info-soft);stroke:var(--svg-line);stroke-width:5"/>
+        <g class="sf-c"><use href="#hx-f7" x="320" y="72"/><use href="#hx-f7" x="350" y="88"/><use href="#hx-f7" x="352" y="122"/><use href="#hx-f7" x="320" y="140"/><use href="#hx-f7" x="288" y="122"/><use href="#hx-f7" x="290" y="88"/></g>
+        <text x="320" y="110" text-anchor="middle" class="svg-s" style="fill:var(--ink)">소낭 안</text>
+        <text x="320" y="182" text-anchor="middle" class="svg-s">출아해도 방향 그대로</text>
+        <path d="M386 106H440" class="svg-line" marker-end="url(#mk-f7)"/>
+        <path d="M446 96H500C504 96 504 124 530 124S556 96 560 96H630" style="fill:none;stroke:var(--svg-line);stroke-width:5"/>
+        <g class="sf-c"><use href="#hx-f7" x="462" y="84"/><use href="#hx-f7" x="486" y="84"/><use href="#hx-f7" x="516" y="108"/><use href="#hx-f7" x="544" y="108"/><use href="#hx-f7" x="576" y="84"/><use href="#hx-f7" x="604" y="84"/></g>
+        <text x="538" y="62" text-anchor="middle" class="svg-s">세포 밖</text>
+        <text x="538" y="156" text-anchor="middle" class="svg-s">세포질</text>
+        <text x="538" y="182" text-anchor="middle" class="svg-s">소낭 안쪽 면 = 세포막 바깥 면</text>
+        <polygon points="25,213 22.5,217.3 17.5,217.3 15,213 17.5,208.7 22.5,208.7" class="sf-c"/><text x="32" y="217" class="svg-s">당사슬 (막단백질의 바깥 부위도 같은 규칙)</text>
+      </svg>
+      
+    </figure><ul><li>콜레스테롤은 머리가 작아서 효소 없이 스스로 뒤집힌다.</li><li>막단백질은 RER에서 번역과 동시에 막에 박힌 채로 소낭을 타고 간다.</li></ul><p class="say"><b class="lb">강조</b><span>"이 방향성이 굉장히 중요합니다."</span></p></template>
+<template id="t-ch6b-u9">
   <header class="unit-head"><span class="no">9</span><div>
     <h3>막 구성 물질의 합성과 막 삽입 — 방향(위상)이 유지된다</h3>
     <p class="lead">소포체·골지체의 내강 쪽에 있던 것은 소낭을 거쳐 세포막에 합쳐지면 세포 밖을 향한다. 그래서 당사슬과 막단백질의 바깥 부위는 처음부터 내강 쪽에서 만들어진다.</p>
@@ -3579,7 +3939,7 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"다 이전 단원들이랑 이어져 있습니다. 그래서 처음부터 차근차근 다 공부를 하셔야 됩니다." 매끈면 소포체(11/10), 세라마이드·스크램블레이스(11/11), 공동번역 전좌·N-결합 당화(11/10)가 모두 여기서 다시 쓰입니다.</div>
   </div>
   <div class="quiz" data-quiz="u9"></div>
-</section></template>
+</template>
 <template id="s-ch7"><details class="scope" open>
   <summary><svg class="i chev"><use href="#i-chev"/></svg>시험 범위 체크<small>강의 언급 + 필기 기준</small></summary>
   <div>
@@ -3593,7 +3953,8 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">슬라이드·필기본과 수업 내용을 대조해 정리했습니다. 강의와 슬라이드(또는 교과서)의 설명이 다른 곳은 "자료 표기 주의"로 따로 적었습니다.</p>
   </div>
 </details></template>
-<template id="t-ch7-u1"><section class="unit">
+<template id="d-ch7-u1"><ul><li>이중층을 바로 지나는 것은 O₂, CO₂ 같은 <b>작은 비극성 분자</b>. <b>이온은 아무리 작아도 못 지나간다.</b></li><li>나머지는 <b>통로</b>(구멍)나 <b>수송체</b>(붙잡아 넘김)가 골라서 통과시킨다.</li></ul><div class="dt"><table><thead><tr><th></th><th>수동 수송</th><th>능동 수송</th></tr></thead><tbody><tr><th>방향</th><td>구배를 따라</td><td>구배를 <b>거슬러</b></td></tr><tr><th>에너지</th><td>필요 없음</td><td>ATP, 빛, 다른 물질의 구배</td></tr><tr><th>담당</th><td>단순 확산, 통로, 수동 수송체</td><td><b>펌프만</b></td></tr></tbody></table></div></template>
+<template id="t-ch7-u1">
   <header class="unit-head"><span class="no">1</span><div>
     <h3>무엇이 막을 통과하나 — 지질 이중층과 막수송 단백질</h3>
     <p class="lead">지질 이중층은 기름막이라 작고 비극성인 분자만 쉽게 지나간다. 나머지는 막수송 단백질이 골라서 통과시키고, 에너지를 쓰면 농도 구배를 거슬러 보낼 수도 있다.</p>
@@ -3671,8 +4032,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>시험 범위 아님</b><b>삼투(osmosis)</b>: 용질 농도가 낮은(물이 많은) 쪽에서 용질 농도가 높은(물이 적은) 쪽으로 물이 이동하는 것. 아쿠아포린이 물의 이동을 빠르게 한다(8쪽). 필기에 "시험에 나오지 않는다", 강의도 "알고만 계세요".</div>
   </div>
   <div class="quiz" data-quiz="u1"></div>
-</section></template>
-<template id="t-ch7-u2"><section class="unit">
+</template>
+<template id="d-ch7-u2"><div class="dt"><table><thead><tr><th>밖에 많다</th><th>안에 많다</th></tr></thead><tbody><tr><td>Na⁺, Cl⁻, Ca²⁺</td><td>K⁺</td></tr></tbody></table></div><ul><li>Ca²⁺는 안쪽이 극도로 낮아서 조금만 들어와도 신호가 된다.</li><li><b>휴지막전위</b>: 자극이 없을 때의 막전위. 안쪽이 <b>음(−)</b>이다.</li><li>막 바로 주변의 이온이 불균형해서 생긴다. 세포 전체는 거의 중성이다.</li></ul><p class="say exam"><b class="lb">외우기</b><span>숫자 말고 <b>어디가 더 많은지</b>. Na⁺, K⁺, Ca²⁺, Cl⁻는 "아셔야 됩니다."</span></p></template>
+<template id="t-ch7-u2">
   <header class="unit-head"><span class="no">2</span><div>
     <h3>이온 분포와 막전위 — 어느 쪽에 더 많은가</h3>
     <p class="lead">세포 안과 밖은 이온 조성이 크게 다르다. 숫자는 외우지 않아도 되지만, 어느 쪽에 더 많은지는 반드시 알아야 한다. 이 불균형이 막전위를 만든다.</p>
@@ -3735,8 +4097,52 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>강의는 휴지막전위를 "순이동이 없는 평형"이라고 설명했고, 슬라이드는 "정류 상태"라고 적었습니다. 정확히는 펌프가 계속 일하면서 유지되는 <b>정상 상태(steady state)</b>로, 막을 가로지르는 <b>전하의 순이동이 0</b>이라는 뜻입니다. K⁺는 평형에 가깝지만(8번 소단원), 모든 이온이 각자 평형에 있는 것은 아닙니다.</div>
   </div>
   <div class="quiz" data-quiz="u2"></div>
-</section></template>
-<template id="t-ch7-u3"><section class="unit">
+</template>
+<template id="d-ch7-u3"><ul><li>이온을 미는 힘 = <b>농도 구배 + 막전위</b>.</li><li><b>Na⁺</b>: 두 힘이 모두 안쪽을 향한다 → 통로만 열리면 쏟아져 들어온다.</li><li><b>K⁺</b>: 농도는 밖으로, 전기는 안으로 → 통로가 열려도 순이동이 거의 없다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="왼쪽 Na+: 세포 밖에 많고 안쪽이 음전하라서, 농도 구배와 전기적 힘이 모두 안쪽을 향해 순 추진력이 큰 굵은 화살표가 된다. 오른쪽 K+: 세포 안에 많아 농도 구배는 밖을 향하지만, 음전하인 안쪽이 끌어당기는 전기적 힘은 안쪽을 향해 두 힘이 거의 상쇄되고, 순 추진력은 밖으로 향하는 가는 화살표로 작다">
+        <defs>
+          <marker id="m73y" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-c)"/></marker>
+          <marker id="m73b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-e)"/></marker>
+          <marker id="m73r" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-d)"/></marker>
+          <marker id="m73s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-d)"/></marker>
+        </defs>
+        <rect x="6" y="6" width="306" height="238" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+        <rect x="328" y="6" width="306" height="238" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+        <text x="20" y="30" class="svg-t">Na⁺ — 두 힘이 같은 방향</text>
+        <text x="20" y="48" class="svg-s">농도도, 전기도 안쪽으로 → 강하게 유입</text>
+        <text x="342" y="30" class="svg-t">K⁺ — 두 힘이 반대 방향</text>
+        <text x="342" y="48" class="svg-s">농도는 밖으로, 전기는 안으로 → 순이동 작음</text>
+        <rect x="6" y="122" width="306" height="28" style="fill:var(--line-2)"/>
+        <rect x="328" y="122" width="306" height="28" style="fill:var(--line-2)"/>
+        <path d="M12 119H306M12 153H306M334 119H628M334 153H628" style="stroke:var(--svg-a);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 10"/>
+        <text x="20" y="70" class="svg-s">세포 밖</text><text x="20" y="232" class="svg-s">세포 안</text>
+        <text x="342" y="70" class="svg-s">세포 밖</text><text x="342" y="232" class="svg-s">세포 안</text>
+        <text x="96" y="112" class="svg-s" style="fill:var(--bad)">+ + + + + +</text>
+        <text x="96" y="172" class="svg-s" style="fill:var(--info)">− − − − − −</text>
+        <text x="418" y="112" class="svg-s" style="fill:var(--bad)">+ + + + + +</text>
+        <text x="418" y="172" class="svg-s" style="fill:var(--info)">− − − − − −</text>
+        <g class="sf-e">
+          <circle cx="34" cy="88" r="5"/><circle cx="52" cy="98" r="5"/><circle cx="70" cy="84" r="5"/><circle cx="88" cy="96" r="5"/><circle cx="106" cy="86" r="5"/>
+          <circle cx="124" cy="98" r="5"/><circle cx="142" cy="84" r="5"/><circle cx="160" cy="94" r="5"/><circle cx="62" cy="76" r="5"/><circle cx="132" cy="74" r="5"/>
+          <circle cx="70" cy="196" r="5"/><circle cx="130" cy="206" r="5"/>
+          <circle cx="380" cy="90" r="5"/><circle cx="450" cy="98" r="5"/>
+          <circle cx="356" cy="190" r="5"/><circle cx="374" cy="202" r="5"/><circle cx="392" cy="186" r="5"/><circle cx="410" cy="198" r="5"/><circle cx="428" cy="188" r="5"/>
+          <circle cx="446" cy="204" r="5"/><circle cx="464" cy="190" r="5"/><circle cx="482" cy="202" r="5"/><circle cx="398" cy="210" r="5"/><circle cx="470" cy="212" r="5"/>
+        </g>
+        <g text-anchor="middle" class="svg-s">
+          <text x="200" y="78">농도</text><text x="236" y="78">전기</text><text x="282" y="78">순 추진력</text>
+          <text x="522" y="78">농도</text><text x="558" y="78">전기</text><text x="602" y="78">순 추진력</text>
+        </g>
+        <path d="M200 86V196" style="fill:none;stroke:var(--svg-c);stroke-width:2" marker-end="url(#m73y)"/>
+        <path d="M236 86V196" style="fill:none;stroke:var(--svg-e);stroke-width:2" marker-end="url(#m73b)"/>
+        <path d="M282 86V184" style="fill:none;stroke:var(--svg-d);stroke-width:7" marker-end="url(#m73r)"/>
+        <path d="M522 196V86" style="fill:none;stroke:var(--svg-c);stroke-width:2" marker-end="url(#m73y)"/>
+        <path d="M558 86V196" style="fill:none;stroke:var(--svg-e);stroke-width:2" marker-end="url(#m73b)"/>
+        <path d="M602 160V116" style="fill:none;stroke:var(--svg-d);stroke-width:1.6" marker-end="url(#m73s)"/>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch7-u3">
   <header class="unit-head"><span class="no">3</span><div>
     <h3>전기화학적 구배 — 농도와 전압, 두 힘의 합</h3>
     <p class="lead">이온은 화학적인 알갱이이면서 전하를 띤다. 그래서 농도 구배만이 아니라 막전위도 이온을 밀고 당긴다. 두 힘이 같은 방향이면 강해지고, 반대면 약해진다.</p>
@@ -3796,8 +4202,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"지금 얘는 전압과 농도 구배가 서로 반대 방향이지. 그래서 지금 화살표가 얇게 그려졌죠. 추진력이 훨씬 약합니다." 이 'K⁺는 열려 있어도 별로 안 나간다'는 내용이 8번 소단원의 K⁺ 누출 통로와 휴지막전위로 그대로 이어집니다.</div>
   </div>
   <div class="quiz" data-quiz="u3"></div>
-</section></template>
-<template id="t-ch7-u4"><section class="unit">
+</template>
+<template id="d-ch7-u4"><ul><li>수송체는 대개 <b>한 종류</b>의 용질만 나른다.</li><li><b>수동 수송체</b>: 방향은 구배가 정한다. 수송체는 <b>무엇을 나를지만</b> 고르고, 이동을 빠르게 할 뿐이다.</li><li>포도당 수송체에는 <b>D형</b>만 붙고 L형은 못 붙는다.</li><li>수송체가 포화되면 속도가 더 오르지 않는다.</li></ul></template>
+<template id="t-ch7-u4">
   <header class="unit-head"><span class="no">4</span><div>
     <h3>수송체와 수동 수송체 — 방향은 못 정하고, 물질만 고른다</h3>
     <p class="lead">수송체는 대개 한 종류의 용질만 나른다. 그중 수동 수송체는 전기화학적 구배를 따라서만 움직이므로 방향을 바꾸지 못하고, 이동을 빠르게 할 뿐이다.</p>
@@ -3858,8 +4265,37 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"수동 수송체는요. 이 수송 방향을 결정하지는 못합니다. 얘는 그냥 빠를 뿐이에요. 하지만 어떤 물질을 수송할지는 결정되어 있습니다." "효소에서도 수송체에서도 마찬가지입니다. 입체적으로 얘네가 특이적으로 특정 물질과만 작동할 수 있다."</div>
   </div>
   <div class="quiz" data-quiz="u4"></div>
-</section></template>
-<template id="t-ch7-u5"><section class="unit">
+</template>
+<template id="d-ch7-u5"><ul><li>펌프는 셋: <b>구배 구동, ATP 구동, 광 구동</b>.</li><li><b>Na⁺-K⁺ 펌프</b>: ATP로 <b>스스로 인산화</b>되어 구조가 바뀐다. <b>Na⁺ 3개를 밖으로, K⁺ 2개를 안으로.</b></li><li>한 단계라도 멈추면 전체가 멈춘다.</li><li><b>Ca²⁺ 펌프</b>: 거의 같은 방식으로 Ca²⁺ 한 종류만 퍼내, 세포질의 Ca²⁺를 아주 낮게 유지한다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 232" role="img" aria-label="Na+-K+ 펌프의 한 바퀴: 1 세포질 쪽에서 Na+ 3개가 결합한다. 2 펌프가 ATP를 가수분해해 스스로 인산화된다. 3 구조가 바뀌어 바깥쪽으로 열리며 Na+을 내보낸다. 4 바깥의 K+ 2개가 결합한다. 5 펌프가 스스로 탈인산화된다. 6 원래 구조로 돌아가 세포질 쪽으로 K+을 내놓는다. 각 단계는 앞 단계에 의존하므로 한 단계라도 멈추면 전체 회로가 멈춘다">
+        <defs><marker id="m75" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <text x="320" y="22" text-anchor="middle" class="svg-t">ATP 1개 → Na⁺ 3개 밖으로, K⁺ 2개 안으로</text>
+        <rect x="14" y="40" width="180" height="54" rx="12" class="sf-e"/>
+        <rect x="230" y="40" width="180" height="54" rx="12" class="sf-e"/>
+        <rect x="446" y="40" width="180" height="54" rx="12" class="sf-e"/>
+        <rect x="446" y="160" width="180" height="54" rx="12" class="sf-c"/>
+        <rect x="230" y="160" width="180" height="54" rx="12" class="sf-c"/>
+        <rect x="14" y="160" width="180" height="54" rx="12" class="sf-c"/>
+        <g text-anchor="middle">
+          <text x="104" y="63" class="svg-t" style="font-size:12px">① Na⁺ 3개 결합</text><text x="104" y="81" class="svg-s">세포질 쪽으로 열린 상태</text>
+          <text x="320" y="63" class="svg-t" style="font-size:12px">② ATP로 자기 인산화</text><text x="320" y="81" class="svg-s">ATP → ADP, 인산이 펌프에</text>
+          <text x="536" y="63" class="svg-t" style="font-size:12px">③ 구조 변화 → Na⁺ 방출</text><text x="536" y="81" class="svg-s">바깥쪽으로 열림</text>
+          <text x="536" y="183" class="svg-t" style="font-size:12px">④ K⁺ 2개 결합</text><text x="536" y="201" class="svg-s">바깥쪽에서 붙음</text>
+          <text x="320" y="183" class="svg-t" style="font-size:12px">⑤ 탈인산화</text><text x="320" y="201" class="svg-s">인산이 떨어짐</text>
+          <text x="104" y="183" class="svg-t" style="font-size:12px">⑥ 원래 구조 → K⁺ 방출</text><text x="104" y="201" class="svg-s">세포질 쪽으로 열림</text>
+          <text x="320" y="124" class="svg-s">각 단계가 앞 단계에 의존 —</text>
+          <text x="320" y="140" class="svg-s" style="fill:var(--bad)">한 단계라도 멈추면 전체 회로가 멈춤</text>
+        </g>
+        <path d="M196 67H226" class="svg-line" marker-end="url(#m75)"/>
+        <path d="M412 67H442" class="svg-line" marker-end="url(#m75)"/>
+        <path d="M536 96V156" class="svg-line" marker-end="url(#m75)"/>
+        <path d="M444 187H414" class="svg-line" marker-end="url(#m75)"/>
+        <path d="M228 187H198" class="svg-line" marker-end="url(#m75)"/>
+        <path d="M104 158V98" class="svg-line" marker-end="url(#m75)"/>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch7-u5">
   <header class="unit-head"><span class="no">5</span><div>
     <h3>펌프의 세 종류와 ATP 구동 펌프 — Na⁺-K⁺ 펌프 · Ca²⁺ 펌프</h3>
     <p class="lead">펌프는 에너지를 투입해 농도 구배를 거슬러 나른다. 에너지원에 따라 세 종류다. 가장 대표적인 Na⁺-K⁺ 펌프는 ATP로 자기 자신을 인산화했다가 떼어 내며 한 바퀴를 돈다.</p>
@@ -3922,8 +4358,58 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>강의는 Ca²⁺ 펌프가 Ca²⁺를 "바깥쪽으로 퍼낸다"고 했고, 15쪽 그림은 <b>근소포체</b>의 Ca²⁺ 펌프로 세포질의 Ca²⁺를 <b>근소포체 내강</b>으로 넣는 모습입니다. 표 12-2에 둘 다 있습니다 — 원형질막 Ca²⁺ 펌프(세포 밖으로)와 근소포체·소포체 Ca²⁺ 펌프(소기관 안으로). 어느 쪽이든 핵심은 "세포기질의 Ca²⁺를 낮게 유지"입니다(11/10 근소포체 Ca²⁺ 저장과 연결).</div>
   </div>
   <div class="quiz" data-quiz="u5"></div>
-</section></template>
-<template id="t-ch7-u6"><section class="unit">
+</template>
+<template id="d-ch7-u6"><ul><li><b>구배 구동 펌프</b>: 한 물질이 구배를 따라 흐르는 힘으로 다른 물질을 거슬러 옮긴다. 같은 방향이면 <b>동방향</b>, 반대면 <b>역방향</b> 수송체.</li><li>장 상피세포: Na⁺와 함께 포도당을 들여온다(동방향) → 반대쪽에서 단일 수송체로 내보낸다. Na⁺는 Na⁺ 펌프가 퍼낸다.</li><li>동물은 주로 Na⁺ 구배를, 식물과 진균과 박테리아는 <b>H⁺ 구배</b>를 쓴다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 286" role="img" aria-label="왼쪽: 수송체 세 종류. 단일 수송체는 한 물질만 구배를 따라 나르고, 동방향 수송체는 두 물질을 같은 방향으로, 역방향 수송체는 두 물질을 반대 방향으로 나른다. 오른쪽: 장 상피세포. 장 내강 쪽 막의 Na+ 구동 포도당 동방향 수송체가 Na+과 함께 포도당을 세포 안으로 들여와 세포 안 포도당 농도가 높아지고, 기저면의 수동 포도당 단일 수송체가 포도당을 혈액 쪽으로 내보낸다. 기저면의 Na+-K+ 펌프는 ATP를 써서 Na+을 밖으로 퍼내고 K+을 들여온다. 위쪽 양 끝의 밀착 연접이 두 면을 나눈다">
+        <defs>
+          <marker id="m76r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-d)"/></marker>
+          <marker id="m76b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-e)"/></marker>
+          <marker id="m76y" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-c)"/></marker>
+        </defs>
+        <rect x="6" y="6" width="240" height="274" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+        <text x="20" y="30" class="svg-t">수송체의 종류</text>
+        <rect x="6" y="116" width="240" height="40" style="fill:var(--line-2)"/>
+        <rect x="38" y="102" width="26" height="68" rx="9" class="sf-a"/>
+        <rect x="112" y="102" width="26" height="68" rx="9" class="sf-a"/>
+        <rect x="186" y="102" width="26" height="68" rx="9" class="sf-a"/>
+        <path d="M51 64V204" style="fill:none;stroke:var(--svg-d);stroke-width:2" marker-end="url(#m76r)"/>
+        <path d="M119 64V204" style="fill:none;stroke:var(--svg-d);stroke-width:2" marker-end="url(#m76r)"/>
+        <path d="M131 64V204" style="fill:none;stroke:var(--svg-e);stroke-width:2" marker-end="url(#m76b)"/>
+        <path d="M193 64V204" style="fill:none;stroke:var(--svg-e);stroke-width:2" marker-end="url(#m76b)"/>
+        <path d="M205 204V64" style="fill:none;stroke:var(--svg-d);stroke-width:2" marker-end="url(#m76r)"/>
+        <g text-anchor="middle">
+          <text x="51" y="228" class="svg-t" style="font-size:12px">단일</text><text x="51" y="244" class="svg-s">수동 · 1종</text>
+          <text x="125" y="228" class="svg-t" style="font-size:12px">동방향</text><text x="125" y="244" class="svg-s">같은 쪽</text>
+          <text x="199" y="228" class="svg-t" style="font-size:12px">역방향</text><text x="199" y="244" class="svg-s">반대 쪽</text>
+        </g>
+        <circle cx="30" cy="266" r="5" style="fill:var(--svg-d)"/><text x="40" y="270" class="svg-s">옮길 물질</text>
+        <circle cx="118" cy="266" r="5" style="fill:var(--svg-e)"/><text x="128" y="270" class="svg-s">함께 가는 이온</text>
+        <text x="262" y="30" class="svg-t">장 상피세포</text>
+        <text x="530" y="30" text-anchor="middle" class="svg-s">장 내강 — 포도당 낮음</text>
+        <path d="M330 62V250H570V62" style="fill:var(--bg);stroke:var(--svg-line);stroke-width:1.6"/>
+        <path d="M330 62L342 46L354 62L366 46L378 62L390 46L402 62L414 46L426 62L438 46L450 62L462 46L474 62L486 46L498 62L510 46L522 62L534 46L546 62L558 46L570 62" style="fill:var(--bg);stroke:var(--svg-line);stroke-width:1.6"/>
+        <rect x="324" y="62" width="12" height="20" style="fill:var(--svg-line)"/>
+        <rect x="564" y="62" width="12" height="20" style="fill:var(--svg-line)"/>
+        <text x="318" y="78" text-anchor="end" class="svg-s">밀착 연접</text>
+        <text x="450" y="150" text-anchor="middle" class="svg-t" style="font-size:12px">세포 안 — 포도당 높음</text>
+        <text x="450" y="166" text-anchor="middle" class="svg-s">Na⁺은 낮게 유지</text>
+        <rect x="400" y="44" width="22" height="40" rx="8" class="sf-a"/>
+        <path d="M405 20V104" style="fill:none;stroke:var(--svg-e);stroke-width:2" marker-end="url(#m76b)"/>
+        <path d="M417 20V104" style="fill:none;stroke:var(--svg-d);stroke-width:2" marker-end="url(#m76r)"/>
+        <text x="430" y="104" class="svg-s">Na⁺ + 포도당 (동방향)</text>
+        <rect x="370" y="232" width="22" height="36" rx="8" class="sf-e"/>
+        <path d="M381 196V280" style="fill:none;stroke:var(--svg-d);stroke-width:2" marker-end="url(#m76r)"/>
+        <text x="372" y="190" text-anchor="middle" class="svg-s">포도당 (단일·수동)</text>
+        <rect x="500" y="232" width="24" height="36" rx="8" class="sf-c"/>
+        <path d="M506 196V280" style="fill:none;stroke:var(--svg-e);stroke-width:2" marker-end="url(#m76b)"/>
+        <path d="M518 280V196" style="fill:none;stroke:var(--svg-c);stroke-width:2" marker-end="url(#m76y)"/>
+        <text x="512" y="190" text-anchor="middle" class="svg-s">Na⁺ 밖 · K⁺ 안</text>
+        <text x="532" y="262" class="svg-s">ATP</text>
+        <text x="450" y="282" text-anchor="middle" class="svg-s">세포외액 · 혈액</text>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch7-u6">
   <header class="unit-head"><span class="no">6</span><div>
     <h3>구배 구동 펌프와 H⁺ 펌프 — 남의 구배를 빌려 쓰기</h3>
     <p class="lead">한 물질이 구배를 따라 흘러내려가는 힘으로 다른 물질을 구배 거꾸로 끌어올린다. 동물은 주로 Na⁺ 구배를, 식물·균류·세균은 H⁺ 구배를 빌려 쓴다.</p>
@@ -4023,8 +4509,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <p style="font-size:13.5px;color:var(--muted);margin:-6px 0 0">표는 "이것들 한번 읽어보시고요. 한 번만 읽어보세요" 정도로 넘어갔습니다. Na⁺-H⁺ 교환체는 역방향 수송체의 예입니다.</p>
   </div>
   <div class="quiz" data-quiz="u6"></div>
-</section></template>
-<template id="t-ch7-u7"><section class="unit">
+</template>
+<template id="d-ch7-u7"><ul><li>두 성질: 특정 이온만 통과시키는 <b>선택성</b>, 열리고 닫히는 <b>개폐</b>.</li><li>수송체보다 훨씬 빠르지만 <b>무조건 구배를 따라</b> 흐른다.</li></ul><div class="dt"><table><thead><tr><th>통로</th><th>여는 것</th></tr></thead><tbody><tr><td>전위 의존적</td><td>막전위의 변화</td></tr><tr><td>리간드 의존적</td><td>리간드 결합(신경전달물질 등)</td></tr><tr><td>기계적 자극 의존적</td><td>물리적 힘(청각 털세포)</td></tr></tbody></table></div><ul><li>통로는 여닫을 때만 구조가 바뀌고, 수송체는 용질이 붙을 때마다 바뀐다.</li></ul></template>
+<template id="t-ch7-u7">
   <header class="unit-head"><span class="no">7</span><div>
     <h3>이온 통로 — 고르고, 열고 닫는다</h3>
     <p class="lead">이온 통로는 특정 이온만 골라 통과시키고, 자극에 따라 열렸다 닫혔다를 반복한다. 열리면 수송체보다 훨씬 빠르지만, 언제나 구배를 따라서만 흐른다.</p>
@@ -4097,8 +4584,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"그 잔기들이 얘네를 검사를 합니다… 그렇기 때문에 우리가 아미노산을 열심히 봤던 겁니다. 결국 다 우리가 아미노산을 이해해야지 조금 더 자세히 알 수 있다." "농도 gradient에는 역행할 수 없지만, 막 투과성을 순간적으로 굉장히 빠르게 높여 줄 수 있습니다." — "그러면 무조건 순행인가요?" "순행입니다."</div>
   </div>
   <div class="quiz" data-quiz="u7"></div>
-</section></template>
-<template id="t-ch7-u8"><section class="unit">
+</template>
+<template id="d-ch7-u8"><ul><li><b>K⁺ 누출 통로</b>는 신호가 없어도 열리고 닫힌다 → 휴지 상태의 막은 K⁺가 가장 잘 지난다.</li><li>K⁺가 조금 나간다 → 안쪽이 음이 된다 → 전기적 힘이 K⁺를 붙잡는다 → 두 힘이 같아져 순이동이 0.</li><li><b>네른스트 식: V = 62 log₁₀ (바깥 농도 / 안 농도) mV</b></li><li>농도비 10배마다 62 mV. 바깥이 진하면 +, 안이 진하면 −.</li></ul><p class="say"><b class="lb">강조</b><span>농도를 주면 막전위를 구할 수 있어야 한다. "잘 알아두십시오."</span></p></template>
+<template id="t-ch7-u8">
   <header class="unit-head"><span class="no">8</span><div>
     <h3>K⁺ 누출 통로와 네른스트 식 — 휴지막전위는 어떻게 생기나</h3>
     <p class="lead">휴지 상태의 막은 주로 K⁺만 통과시킨다. K⁺가 조금 빠져나가면 안쪽이 음이 되고, 그 음전하가 더 이상의 유출을 막아 평형에 이른다. 그 평형 전위를 계산하는 식이 네른스트 식이다.</p>
@@ -4172,8 +4660,36 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"제일 중요한 통로 중에 하나가 바로 요놈입니다. 칼륨 이온 누출 통로라는 건데요." 네른스트 식은 "이 교과서에서는 굉장히 간단하게 이렇게 정리를 해 놨습니다. 잘 알아두십시오… 예를 들어서 이 농도를 줬어. 이 농도를 줬어. 막전위는 얼마일까? 하면 구하실 수 있겠죠." 로그 계산이 나올 수 있습니다.</div>
   </div>
   <div class="quiz" data-quiz="u8"></div>
-</section></template>
-<template id="t-ch7-u9"><section class="unit">
+</template>
+<template id="d-ch7-u9"><ul><li>가는 유리관으로 막 조각을 잡아 <b>통로 하나</b>에 흐르는 전류를 잰다.</li><li><b>All-or-none</b>: 완전히 열리거나 완전히 닫힌다. 0 아니면 1.</li><li>약물이나 막전위가 바꾸는 것은 전류의 크기가 아니라 <b>얼마나 자주, 오래 열리나</b>이다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 240" role="img" aria-label="왼쪽: 패치클램프. 끝이 아주 가는 유리 미세전극을 막 조각에 밀착시켜 그 안의 통로 하나로 흐르는 전류를 잰다. 세포에 붙인 채 기록하거나, 조각을 떼어 내 다른 용액에 담가 비교할 수 있다. 오른쪽: 단일 통로 전류 기록. 위 기록은 평소 상태로, 전류가 0인 닫힘과 일정한 크기의 열림을 무작위로 오간다. 아래 기록은 약물 처리 후로, 열렸을 때의 전류 크기는 같지만 더 오래 열려 있다">
+        <rect x="6" y="6" width="246" height="228" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+        <rect x="264" y="6" width="370" height="228" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+        <text x="20" y="30" class="svg-t">패치클램프</text>
+        <polygon points="100,44 160,44 140,118 120,118" style="fill:var(--info-soft);stroke:var(--svg-e);stroke-width:1.6"/>
+        <path d="M130 52V110" style="stroke:var(--svg-line);stroke-width:1.2"/>
+        <rect x="20" y="120" width="218" height="26" style="fill:var(--line-2)"/>
+        <path d="M24 117H236M24 149H236" style="stroke:var(--svg-a);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 10"/>
+        <rect x="124" y="114" width="12" height="38" rx="4" class="sf-c"/>
+        <text x="166" y="70" class="svg-s">유리 미세전극</text>
+        <text x="130" y="172" text-anchor="middle" class="svg-s">막 조각 속 통로 하나</text>
+        <text x="20" y="200" class="svg-s">세포에 붙인 채 기록하거나</text>
+        <text x="20" y="218" class="svg-s">떼어 내 다른 용액에 담가 비교</text>
+        <text x="278" y="30" class="svg-t">단일 통로 전류</text>
+        <text x="300" y="48" class="svg-s">열리면 완전히, 닫히면 완전히 (all-or-none)</text>
+        <path d="M300 96H330V68H352V96H392V68H446V96H486V68H498V96H544V68H586V96H620" style="fill:none;stroke:var(--svg-e);stroke-width:2"/>
+        <text x="294" y="100" text-anchor="end" class="svg-s">0</text>
+        <text x="294" y="72" text-anchor="end" class="svg-s">열림</text>
+        <text x="300" y="120" class="svg-s">평소: 무작위로 열고 닫힘</text>
+        <path d="M300 186H312V158H380V186H396V158H496V186H512V158H600V186H620" style="fill:none;stroke:var(--svg-d);stroke-width:2"/>
+        <text x="294" y="190" text-anchor="end" class="svg-s">0</text>
+        <text x="294" y="162" text-anchor="end" class="svg-s">열림</text>
+        <text x="300" y="210" class="svg-s">약물 처리: 크기는 같고, 더 오래 열림</text>
+        <text x="620" y="228" text-anchor="end" class="svg-s">시간 →</text>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch7-u9">
   <header class="unit-head"><span class="no">9</span><div>
     <h3>패치클램프 기록 — 통로 하나의 열림과 닫힘을 본다</h3>
     <p class="lead">아주 가는 유리관으로 막의 작은 조각을 잡아, 그 안의 이온 통로 하나로 흐르는 전류를 잰다. 통로는 반쯤 열리는 법 없이, 완전히 열리거나 완전히 닫힌다.</p>
@@ -4222,8 +4738,52 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"이온 통로는 한 번 열리면요. 완전히 열리고요. 한 번 닫히면 완전히 닫힙니다. 그래서 제로 혹은 1입니다." 선생님도 직접 해 봤다고 했습니다 — 아프리카발톱개구리(<i>Xenopus</i>)의 알(난모세포)에 통로를 발현시켜 기록하는 실험.</div>
   </div>
   <div class="quiz" data-quiz="u9"></div>
-</section></template>
-<template id="t-ch7-u10"><section class="unit">
+</template>
+<template id="d-ch7-u10"><ul><li>역치를 넘는 탈분극 → <b>Na⁺ 통로가 열림</b> → Na⁺ 유입 → +40 mV까지 치솟는다.</li><li>Na⁺ 통로가 <b>불활성</b>이 되고 느린 <b>K⁺ 통로가 열림</b> → K⁺ 유출 → 휴지 상태로 돌아온다.</li><li><b>폐쇄</b>는 자극이 오면 열릴 수 있고, <b>불활성</b>은 자극이 와도 못 열린다.</li><li>지나온 자리가 불활성이라 활동전위는 <b>한 방향</b>으로만 간다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="왼쪽: 활동전위 그래프. 휴지막전위 -60 mV에서 탈분극되어 역치 -40 mV를 넘으면 Na+ 유입으로 +40 mV까지 치솟고, K+ 유출로 하강해 잠깐 휴지막전위보다 더 음이 되는 과분극을 거친 뒤 휴지 상태로 돌아온다. 오른쪽: 전위 의존 Na+ 통로의 세 상태. 폐쇄 상태는 자극이 오면 열릴 수 있고, 개방 상태에서는 Na+가 유입되며, 불활성 상태에서는 다른 부분이 통로를 막아 다시 열리지 못한다. 재분극되면 다시 폐쇄 상태가 된다">
+        <defs>
+          <marker id="m710" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker>
+          <marker id="m710b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-e)"/></marker>
+        </defs>
+        <text x="20" y="22" class="svg-s">막전위 (mV)</text>
+        <path d="M70 30V214H420" class="svg-line"/>
+        <path d="M70 140H420" style="stroke:var(--line);stroke-dasharray:4 4"/>
+        <g text-anchor="end" class="svg-s">
+          <text x="64" y="46">+40</text><text x="64" y="104">0</text><text x="64" y="144">−40</text><text x="64" y="164">−60</text>
+          <text x="416" y="134">역치</text><text x="416" y="232">시간 (ms)</text>
+        </g>
+        <path d="M80 160H140C155 160 162 152 170 140C178 120 188 50 200 42C212 50 225 120 238 160C244 172 252 176 262 174C285 170 300 163 330 160H410" style="fill:none;stroke:var(--svg-d);stroke-width:2.4"/>
+        <g class="svg-s">
+          <text x="84" y="182">① 휴지</text>
+          <text x="96" y="128">② 탈분극</text>
+          <text x="214" y="40">③ 상승 — Na⁺ 유입</text>
+          <text x="242" y="104">④ 하강 — K⁺ 유출</text>
+          <text x="266" y="198">⑤ 과분극</text>
+        </g>
+        <rect x="436" y="10" width="198" height="230" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+        <text x="450" y="34" class="svg-t">전위 의존 Na⁺ 통로</text>
+        <rect x="437" y="78" width="196" height="40" style="fill:var(--line-2)"/>
+        <rect x="456" y="70" width="10" height="56" rx="4" class="sf-e"/><rect x="474" y="70" width="10" height="56" rx="4" class="sf-e"/>
+        <rect x="521" y="70" width="10" height="56" rx="4" class="sf-e"/><rect x="539" y="70" width="10" height="56" rx="4" class="sf-e"/>
+        <rect x="586" y="70" width="10" height="56" rx="4" class="sf-e"/><rect x="604" y="70" width="10" height="56" rx="4" class="sf-e"/>
+        <path d="M458 68H482" style="stroke:var(--svg-d);stroke-width:4;stroke-linecap:round"/>
+        <path d="M523 66L515 54" style="stroke:var(--svg-d);stroke-width:4;stroke-linecap:round"/>
+        <path d="M588 66L580 54" style="stroke:var(--svg-d);stroke-width:4;stroke-linecap:round"/>
+        <path d="M535 50V140" style="fill:none;stroke:var(--svg-e);stroke-width:2" marker-end="url(#m710b)"/>
+        <circle cx="600" cy="126" r="6" style="fill:var(--svg-c)"/>
+        <path d="M605 123L611 118" style="stroke:var(--svg-c);stroke-width:1.6"/>
+        <path d="M488 98H517" class="svg-line" marker-end="url(#m710)"/>
+        <path d="M553 98H582" class="svg-line" marker-end="url(#m710)"/>
+        <g text-anchor="middle">
+          <text x="470" y="152" class="svg-t" style="font-size:12px">폐쇄</text><text x="535" y="152" class="svg-t" style="font-size:12px">개방</text><text x="600" y="152" class="svg-t" style="font-size:12px">불활성</text>
+          <text x="470" y="168" class="svg-s">열릴 수 있음</text><text x="535" y="168" class="svg-s">Na⁺ 유입</text><text x="600" y="168" class="svg-s">다시 못 엶</text>
+          <text x="535" y="226" class="svg-s">재분극되면 다시 폐쇄</text>
+        </g>
+        <path d="M600 182Q535 210 474 184" class="svg-line" marker-end="url(#m710)"/>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch7-u10">
   <header class="unit-head"><span class="no">10</span><div>
     <h3>뉴런과 활동전위 — Na⁺ 통로가 열고, K⁺ 통로가 닫는다</h3>
     <p class="lead">역치 이상의 자극이 오면 전위 의존 Na⁺ 통로가 열려 막전위가 순식간에 양으로 치솟는다. Na⁺ 통로가 불활성화되고 느린 K⁺ 통로가 열리면서 막은 다시 휴지 상태로 돌아온다.</p>
@@ -4307,8 +4867,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"닫혀 있다가 열렸다가 불활성 됐다가 이 세 단계를 반복을 합니다." "불응기랑 폐쇄는 뭐가 다르냐면요. 폐쇄는 아예 여기부터 막힌 거고요…" 뉴런의 구조는 "기본적인 것만 알고 계시면 됩니다. 너무 깊이 안 들어갑니다. 우리는 그 기작만 알고 있으면 돼요."</div>
   </div>
   <div class="quiz" data-quiz="u10"></div>
-</section></template>
-<template id="t-ch7-u11"><section class="unit">
+</template>
+<template id="d-ch7-u11"><ul><li>활동전위 도착 → <b>Ca²⁺ 통로</b>가 열림 → Ca²⁺ 유입 → 소낭이 막과 융합 → 신경전달물질 방출.</li></ul><div class="dt"><table><thead><tr><th></th><th>흥분성</th><th>억제성</th></tr></thead><tbody><tr><th>물질</th><td><b>아세틸콜린, 글루탐산</b></td><td><b>GABA, 글라이신</b></td></tr><tr><th>열리는 통로</th><td>양이온 통로(Na⁺ 유입)</td><td>Cl⁻ 통로</td></tr><tr><th>결과</th><td>탈분극, 활동전위가 잘 생긴다</td><td>탈분극이 어려워진다</td></tr></tbody></table></div><ul><li>화학 신호로 바꾸는 까닭: 신호를 <b>결합, 해석, 기록</b>할 수 있어서.</li><li><b>광유전학</b>: 빛으로 열리는 통로로돕신을 넣어 원하는 뉴런만 켠다.</li></ul><p class="say exam"><b class="lb">외우기</b><span>흥분성과 억제성 물질. "이거 외우셔야 됩니다."</span></p></template>
+<template id="t-ch7-u11">
   <header class="unit-head"><span class="no">11</span><div>
     <h3>시냅스와 광유전학 — 전기를 화학으로, 다시 전기로</h3>
     <p class="lead">신경말단에 도착한 전기 신호는 Ca²⁺ 유입을 거쳐 신경전달물질이라는 화학 신호로 바뀐다. 시냅스 후 세포의 리간드 의존 통로가 이것을 다시 전기 신호로 바꾼다.</p>
@@ -4428,7 +4989,7 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>자료 표기 주의</b>강의는 5번 소단원의 <b>광 구동 펌프</b>를 설명하면서 광유전학을 함께 언급했지만, 43쪽의 통로로돕신은 <b>통로</b>라서 빛으로 열릴 뿐 이온은 구배를 따라 흐릅니다(수동). 빛 에너지로 구배를 거슬러 나르는 것은 박테리오로돕신 같은 <b>펌프</b>입니다.</div>
   </div>
   <div class="quiz" data-quiz="u11"></div>
-</section></template>
+</template>
 <template id="s-ch11"><details class="scope" open>
   <summary><svg class="i chev"><use href="#i-chev"/></svg>시험 범위 체크<small>수업 언급 + 필기 기준</small></summary>
   <div>
@@ -4444,7 +5005,60 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">슬라이드 · 필기본과 수업 내용을 대조해 정리했습니다. 수업과 슬라이드의 설명이 다른 곳은 "자료 표기 주의"로 따로 적었습니다.</p>
   </div>
 </details></template>
-<template id="t-ch11-u1"><section class="unit">
+<template id="d-ch11-u1"><ul><li><b>세포내섭취</b> = 세포내도입 = 엔도사이토시스. 바깥 물질을 막으로 감싸 들여온다.</li><li><b>세포외배출</b>: 소낭을 세포막과 융합시켜 내보낸다. 소낭 막은 세포막의 일부가 된다.</li><li>골지체는 시스터나 자체가 성숙하고, 효소는 COPI를 타고 뒤로 간다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 296" role="img" aria-label="세포내막계 소낭 수송 지도. 소포체에서 골지체 시스면으로는 COPII 소낭이 정방향으로 가고, 골지체에서 소포체로, 또 골지체 안의 트랜스에서 시스로는 COPI 소낭이 역방향으로 간다. 세포막에서 조기 엔도솜으로, 골지체 트랜스면(TGN)에서 리소좀으로는 클라트린 소낭이 간다. 조기 엔도솜은 V형 H+ 펌프로 산성화되며 후기 엔도솜이 되고 리소좀과 융합한다. TGN에서 나온 분비 소낭은 세포막과 융합해 세포외배출을 한다">
+        <defs>
+          <marker id="m111b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-e)"/></marker>
+          <marker id="m111r" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-d)"/></marker>
+          <marker id="m111y" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-c)"/></marker>
+          <marker id="m111g" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-b)"/></marker>
+          <marker id="m111l" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker>
+        </defs>
+        <ellipse cx="70" cy="150" rx="46" ry="70" class="sf-n"/>
+        <ellipse cx="70" cy="150" rx="39" ry="62" style="fill:none;stroke:var(--svg-line);stroke-width:1.2"/>
+        <text x="70" y="154" text-anchor="middle" class="svg-t" style="font-size:12px">핵</text>
+        <path d="M126 72Q150 150 126 228" style="fill:none;stroke:var(--muted);stroke-opacity:.5;stroke-width:6;stroke-linecap:round"/>
+        <path d="M146 66Q172 150 146 234" style="fill:none;stroke:var(--muted);stroke-opacity:.5;stroke-width:6;stroke-linecap:round"/>
+        <path d="M166 72Q192 150 166 228" style="fill:none;stroke:var(--muted);stroke-opacity:.5;stroke-width:6;stroke-linecap:round"/>
+        <text x="152" y="256" text-anchor="middle" class="svg-t" style="font-size:12px">소포체</text>
+        <path d="M262 104Q250 160 262 216" style="fill:none;stroke:var(--muted);stroke-opacity:.5;stroke-width:7;stroke-linecap:round"/>
+        <path d="M280 100Q268 160 280 220" style="fill:none;stroke:var(--muted);stroke-opacity:.5;stroke-width:7;stroke-linecap:round"/>
+        <path d="M298 104Q286 160 298 216" style="fill:none;stroke:var(--muted);stroke-opacity:.5;stroke-width:7;stroke-linecap:round"/>
+        <path d="M316 110Q304 160 316 210" style="fill:none;stroke:var(--muted);stroke-opacity:.5;stroke-width:7;stroke-linecap:round"/>
+        <g text-anchor="middle" class="svg-s"><text x="256" y="236">CGN</text><text x="322" y="236">TGN</text></g>
+        <text x="290" y="256" text-anchor="middle" class="svg-t" style="font-size:12px">골지체</text>
+        <path d="M194 130H248" style="fill:none;stroke:var(--svg-e);stroke-width:2" marker-end="url(#m111b)"/>
+        <circle cx="221" cy="130" r="6" class="sf-e"/>
+        <path d="M248 176H196" style="fill:none;stroke:var(--svg-d);stroke-width:2" marker-end="url(#m111r)"/>
+        <circle cx="221" cy="176" r="6" class="sf-d"/>
+        <path d="M318 96Q290 76 264 96" style="fill:none;stroke:var(--svg-d);stroke-width:2" marker-end="url(#m111r)"/>
+        <path d="M324 124Q356 84 384 72" style="fill:none;stroke:var(--svg-c);stroke-width:2" marker-end="url(#m111y)"/>
+        <path d="M324 196Q430 236 602 238" style="fill:none;stroke:var(--svg-b);stroke-width:2" marker-end="url(#m111g)"/>
+        <circle cx="447" cy="226" r="7" class="sf-a"/><circle cx="521" cy="235" r="7" class="sf-a"/>
+        <path d="M612 20V276" style="stroke:var(--svg-line);stroke-width:3"/>
+        <text x="610" y="290" text-anchor="middle" class="svg-s">세포막</text>
+        <path d="M606 96H570" style="fill:none;stroke:var(--svg-c);stroke-width:2" marker-end="url(#m111y)"/>
+        <circle cx="592" cy="96" r="6" class="sf-c"/>
+        <circle cx="548" cy="96" r="16" class="sf-e"/>
+        <circle cx="476" cy="80" r="18" style="fill:var(--info-soft);stroke:var(--svg-e);stroke-width:2.2"/>
+        <circle cx="404" cy="66" r="17" class="sf-d"/>
+        <g style="fill:var(--svg-d)"><circle cx="398" cy="62" r="2"/><circle cx="408" cy="70" r="2"/><circle cx="404" cy="58" r="2"/><circle cx="398" cy="72" r="2"/></g>
+        <path d="M530 92H500" class="svg-line" marker-end="url(#m111l)"/>
+        <path d="M456 75H426" class="svg-line" marker-end="url(#m111l)"/>
+        <g text-anchor="middle" class="svg-s">
+          <text x="548" y="128">조기 엔도솜</text><text x="476" y="114">후기 엔도솜</text><text x="404" y="100">리소좀</text>
+          <text x="476" y="38">V-형 H⁺ 펌프로 점점 산성화</text>
+        </g>
+        <g class="svg-s">
+          <path d="M14 282H34" style="stroke:var(--svg-e);stroke-width:3"/><text x="38" y="286">COPII 정방향</text>
+          <path d="M120 282H140" style="stroke:var(--svg-d);stroke-width:3"/><text x="144" y="286">COPI 역방향</text>
+          <path d="M222 282H242" style="stroke:var(--svg-c);stroke-width:3"/><text x="246" y="286">클라트린</text>
+          <path d="M306 282H326" style="stroke:var(--svg-b);stroke-width:3"/><text x="330" y="286">세포외배출</text>
+        </g>
+      </svg>
+      <figcaption>색이 피복의 종류다: 파랑 COPII(소포체 → 골지), 빨강 COPI(골지 → 소포체, 골지 안 트랜스 → 시스), 노랑 클라트린(세포막 → 엔도솜, TGN → 리소좀), 초록 분비 소낭(세포외배출).</figcaption>
+    </figure></template>
+<template id="t-ch11-u1">
   <header class="unit-head"><span class="no">1</span><div>
     <h3>소낭 수송 — 세포내섭취와 세포외배출, 그리고 세포내막계 지도</h3>
     <p class="lead">지난 시간엔 단백질(통로 · 수송체)을 지나는 수송을 봤다. 이번엔 막으로 싼 주머니, 소낭으로 옮기는 수송이다. 대부분 11/10에 배운 내용의 복습이다.</p>
@@ -4529,8 +5143,45 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"금방 나갑니다. 왜냐하면 복습입니다… 소포체 할 때 다 배웠었거든요." 자세한 내용은 <a href="ch5b.html">11/10 페이지</a>(소포체 · 골지체 · 엔도솜 · 소낭)와 <a href="ch6.html">11/11 페이지</a>(엔도솜 · 리소좀 정정)를 함께 보세요.</div>
   </div>
   <div class="quiz" data-quiz="u1"></div>
-</section></template>
-<template id="t-ch11-u2"><section class="unit">
+</template>
+<template id="d-ch11-u2"><ul><li>코트가 하는 일: 소낭 형성 유도, 화물 선택, 목적지 지정.</li><li>한살이: 수용체가 화물을 붙잡음 → <b>클라트린</b> 코팅 → <b>다이나민</b>이 목을 끊음 → 클라트린이 벗겨짐 → 표적막이 <b>Rab</b>을 알아봄 → <b>SNARE</b>가 꼬여 융합.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 194" role="img" aria-label="소낭의 한살이 여섯 단계. 1 막의 화물 수용체가 입체 구조가 맞는 화물만 붙잡는다. 2 클라트린이 안쪽에 코팅되며 막이 오목하게 출아한다. 3 다이나민이 소낭의 목을 조여 끊는다. 4 완성된 소낭에서 클라트린 피복이 벗겨진다. 5 소낭의 Rab을 표적막의 테더링 단백질이 알아보고 끌어당긴다. 6 소낭의 v-SNARE와 표적막의 t-SNARE가 꼬이는 힘으로 두 막이 융합한다">
+        <text x="6" y="16" class="svg-s">①~④ 위: 세포 밖 · 아래: 세포질</text>
+        <path d="M6 64H102" style="stroke:var(--svg-line);stroke-width:3"/>
+        <path d="M34 64V52M34 52L28 44M34 52L40 44M54 64V52M54 52L48 44M54 52L60 44M74 64V52M74 52L68 44M74 52L80 44" style="fill:none;stroke:var(--svg-e);stroke-width:2"/>
+        <g style="fill:var(--svg-d)"><circle cx="34" cy="40" r="4"/><circle cx="54" cy="40" r="4"/><circle cx="74" cy="40" r="4"/></g>
+        <path d="M110 64H138Q138 104 158 104Q178 104 178 64H206" style="fill:none;stroke:var(--svg-line);stroke-width:3"/>
+        <path d="M134 68Q134 112 158 112Q182 112 182 68" style="fill:none;stroke:var(--svg-c);stroke-width:5;stroke-dasharray:4 3"/>
+        <g style="fill:var(--svg-d)"><circle cx="150" cy="80" r="4"/><circle cx="166" cy="84" r="4"/></g>
+        <path d="M214 64H252Q256 72 256 80" style="fill:none;stroke:var(--svg-line);stroke-width:3"/>
+        <path d="M268 80Q268 72 272 64H310" style="fill:none;stroke:var(--svg-line);stroke-width:3"/>
+        <circle cx="262" cy="104" r="22" style="fill:none;stroke:var(--svg-c);stroke-width:5;stroke-dasharray:4 3"/>
+        <circle cx="262" cy="104" r="17" style="fill:var(--card);stroke:var(--svg-line);stroke-width:2.4"/>
+        <rect x="251" y="78" width="22" height="7" rx="3" style="fill:var(--svg-b)"/>
+        <circle cx="366" cy="100" r="17" style="fill:var(--card);stroke:var(--svg-line);stroke-width:2.4"/>
+        <path d="M336 82q6-7 12 0M384 78q6-7 12 0M388 116q6 7 12 0M332 118q6 7 12 0" style="fill:none;stroke:var(--svg-c);stroke-width:3"/>
+        <circle cx="362" cy="98" r="3.5" style="fill:var(--svg-d)"/><circle cx="371" cy="104" r="3.5" style="fill:var(--svg-d)"/>
+        <path d="M422 132H518" style="stroke:var(--svg-line);stroke-width:3"/>
+        <circle cx="468" cy="84" r="17" style="fill:var(--card);stroke:var(--svg-line);stroke-width:2.4"/>
+        <circle cx="484" cy="98" r="5" style="fill:var(--svg-b)"/>
+        <path d="M502 132Q510 112 489 101" style="fill:none;stroke:var(--svg-e);stroke-width:2"/>
+        <path d="M526 132H556Q558 112 574 110Q590 112 592 132H622" style="fill:none;stroke:var(--svg-line);stroke-width:3"/>
+        <path d="M556 114A20 20 0 1 1 592 114" style="fill:none;stroke:var(--svg-line);stroke-width:2.4"/>
+        <path d="M566 106q4 6 0 12q-4 6 0 12" style="fill:none;stroke:var(--svg-e);stroke-width:2"/>
+        <path d="M582 106q-4 6 0 12q4 6 0 12" style="fill:none;stroke:var(--svg-d);stroke-width:2"/>
+        <g class="svg-s" text-anchor="middle"><text x="106" y="100">→</text><text x="210" y="100">→</text><text x="314" y="100">→</text><text x="418" y="100">→</text><text x="522" y="100">→</text></g>
+        <g text-anchor="middle">
+          <text x="54" y="158" class="svg-t" style="font-size:12px">① 화물 포집</text><text x="54" y="174" class="svg-s">수용체가 골라 잡음</text>
+          <text x="158" y="158" class="svg-t" style="font-size:12px">② 클라트린 코팅</text><text x="158" y="174" class="svg-s">출아 시작</text>
+          <text x="262" y="158" class="svg-t" style="font-size:12px">③ 다이나민</text><text x="262" y="174" class="svg-s">목을 끊음</text>
+          <text x="366" y="158" class="svg-t" style="font-size:12px">④ 탈피복</text><text x="366" y="174" class="svg-s">클라트린이 벗겨짐</text>
+          <text x="470" y="158" class="svg-t" style="font-size:12px">⑤ Rab · 테더링</text><text x="470" y="174" class="svg-s">표적막이 끌어당김</text>
+          <text x="574" y="158" class="svg-t" style="font-size:12px">⑥ SNARE 꼬임</text><text x="574" y="174" class="svg-s">두 막 융합</text>
+        </g>
+      </svg>
+      <figcaption>노란 점선 = 클라트린 코트, 초록 막대 = 다이나민, 초록 점 = Rab, 파랑 · 빨강 꼬임 = v-SNARE · t-SNARE.</figcaption>
+    </figure><ul><li>Rab-GTP와 Rab-GDP는 같은 단백질의 다른 상태다.</li></ul></template>
+<template id="t-ch11-u2">
   <header class="unit-head"><span class="no">2</span><div>
     <h3>피복 소낭 세 가지와 소낭의 한살이</h3>
     <p class="lead">소낭은 표면을 단백질 외피(코트)로 덮어야 만들어진다. 어떤 코트를 쓰느냐로 출발지와 목적지가 갈린다. 만들어진 소낭은 Rab과 SNARE로 목적지를 찾아 융합한다.</p>
@@ -4599,8 +5250,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>클라트린에 붙는 <b>어댑터 단백질(어댑틴)</b>은 "무시하셔도 됩니다"(4쪽 필기로 삭제) — "클라트린이라는 게 중요하고요." <b>NSF</b>("ATP 막 사용하고 복잡한데 그건 안 하기로")와 융합 뒤 SNARE가 다시 풀려 재활용되는 과정도 "아직 몰라도 되고 그냥 합쳐진다까지만".</div>
   </div>
   <div class="quiz" data-quiz="u2"></div>
-</section></template>
-<template id="t-ch11-u3"><section class="unit">
+</template>
+<template id="d-ch11-u3"><div class="dt"><table><thead><tr><th>방식</th><th>들여오는 것</th></tr></thead><tbody><tr><td>식세포작용</td><td>큰 입자를 통째로(참고)</td></tr><tr><td><b>음세포작용</b></td><td>세포외액의 용질을 가리지 않고</td></tr><tr><td><b>수용체 매개</b></td><td>수용체에 맞는 것만. 음세포작용의 일종</td></tr></tbody></table></div><ul><li>들어온 뒤: 엔도솜 → H⁺ 펌프로 산성화 → 후기 엔도솜 → 리소좀과 합쳐져 분해.</li><li>리소좀 효소는 <b>산성에서만</b> 활성이다. 터져서 세포질로 나와도 일을 못 한다.</li></ul></template>
+<template id="t-ch11-u3">
   <header class="unit-head"><span class="no">3</span><div>
     <h3>세포내섭취 세 가지와 리소좀</h3>
     <p class="lead">세포가 바깥 것을 들여오는 방법은 무엇을, 얼마나 골라서 먹느냐로 셋으로 나뉜다. 들어온 것은 엔도솜을 거쳐 리소좀에서 분해된다.</p>
@@ -4656,8 +5308,44 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co note"><b><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>수업 뒤 질문</b>리소좀이 처음 어디서 생기는지는 책마다 다릅니다(초기에는 엔도솜에서 발달하고, 골지체에서 온 효소가 더해진다는 설명 등). 수업에서는 리소좀이 이미 있고, M6P 표지가 달린 효소가 리소좀으로 가며, 리소좀과 엔도솜이 합쳐진다고 <b>단순화해서</b> 배웁니다.</div>
   </div>
   <div class="quiz" data-quiz="u3"></div>
-</section></template>
-<template id="t-ch11-u4"><section class="unit">
+</template>
+<template id="d-ch11-u4"><ul><li><b>LDL</b>: 콜레스테롤을 나르는 입자. 바깥은 <b>인지질 한 층</b>과 단백질, 안에 <b>콜레스테롤</b>.</li><li>① 수용체와 결합 ② 클라트린 소낭(다이나민이 자름) ③ 피복이 벗겨지고 엔도솜 ④ <b>수용체는 재활용</b> ⑤ 리소좀에서 분해, <b>콜레스테롤 방출</b>.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 236" role="img" aria-label="왼쪽: LDL 입자. 바깥은 인지질 한 층이고 단백질이 박혀 있으며 안쪽에 콜레스테롤이 들어 있다. 오른쪽: LDL 흡수 다섯 단계. 1 LDL이 수용체와 결합, 2 클라트린 피복 소낭 형성(다이나민이 목을 자름), 3 탈피복 후 엔도솜과 융합, 4 수용체는 세포막으로 돌아가 재활용, 5 리소좀에서 분해되어 콜레스테롤이 방출된다">
+        <defs><marker id="m114" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <circle cx="102" cy="120" r="72" style="fill:var(--warn-soft);fill-opacity:.35;stroke:none"/>
+        <circle cx="102" cy="120" r="66" style="fill:none;stroke:var(--svg-b);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 11"/>
+        <circle cx="102" cy="120" r="56" style="fill:none;stroke:var(--svg-line);stroke-width:1;stroke-dasharray:3 3"/>
+        <g style="fill:var(--svg-c)">
+          <circle cx="88" cy="104" r="4"/><circle cx="108" cy="98" r="4"/><circle cx="124" cy="112" r="4"/><circle cx="96" cy="124" r="4"/><circle cx="116" cy="134" r="4"/>
+          <circle cx="82" cy="140" r="4"/><circle cx="102" cy="150" r="4"/><circle cx="128" cy="146" r="4"/><circle cx="78" cy="118" r="4"/><circle cx="104" cy="114" r="4"/>
+        </g>
+        <path d="M88 52Q102 40 116 52L112 62Q102 56 92 62Z" class="sf-e"/>
+        <g class="svg-s"><text x="186" y="60">단백질</text><text x="186" y="76">(수용체가 알아봄)</text><text x="186" y="130">인지질 한 층</text><text x="186" y="186">콜레스테롤</text></g>
+        <path d="M184 56H122" style="stroke:var(--line-2);stroke-width:1"/>
+        <path d="M184 126H170" style="stroke:var(--line-2);stroke-width:1"/>
+        <path d="M184 182L128 148" style="stroke:var(--line-2);stroke-width:1"/>
+        <rect x="290" y="22" width="104" height="54" rx="10" class="sf-e"/>
+        <rect x="412" y="22" width="104" height="54" rx="10" class="sf-c"/>
+        <rect x="534" y="22" width="100" height="54" rx="10" class="sf-a"/>
+        <rect x="534" y="156" width="100" height="54" rx="10" class="sf-d"/>
+        <rect x="380" y="156" width="124" height="54" rx="10" class="sf-n"/>
+        <g text-anchor="middle">
+          <text x="342" y="45" class="svg-t" style="font-size:12px">① 결합</text><text x="342" y="63" class="svg-s">LDL ─ 수용체</text>
+          <text x="464" y="45" class="svg-t" style="font-size:12px">② 클라트린 소낭</text><text x="464" y="63" class="svg-s">다이나민이 자름</text>
+          <text x="584" y="45" class="svg-t" style="font-size:12px">③ 탈피복</text><text x="584" y="63" class="svg-s">엔도솜과 융합</text>
+          <text x="584" y="179" class="svg-t" style="font-size:12px">⑤ 리소좀 분해</text><text x="584" y="197" class="svg-s">콜레스테롤 방출</text>
+          <text x="442" y="179" class="svg-t" style="font-size:12px">④ 수용체 재활용</text><text x="442" y="197" class="svg-s">세포막으로 돌아감</text>
+        </g>
+        <path d="M396 49H408" class="svg-line" marker-end="url(#m114)"/>
+        <path d="M518 49H530" class="svg-line" marker-end="url(#m114)"/>
+        <path d="M584 78V152" class="svg-line" marker-end="url(#m114)"/>
+        <path d="M560 78Q500 118 470 152" class="svg-line" marker-end="url(#m114)"/>
+        <path d="M380 183Q330 150 338 80" class="svg-line" marker-end="url(#m114)"/>
+        <text x="496" y="116" text-anchor="end" class="svg-s">수용체만 분리</text>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch11-u4">
   <header class="unit-head"><span class="no">4</span><div>
     <h3>LDL과 콜레스테롤 — 수용체 매개 세포내섭취의 예</h3>
     <p class="lead">콜레스테롤은 혈액 속을 LDL이라는 입자에 담겨 돌아다닌다. 세포는 LDL 수용체로 이것을 붙잡아 클라트린 소낭으로 들여오고, 수용체는 다시 쓴다.</p>
@@ -4716,8 +5404,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>16쪽(Goldstein & Brown 연구: 정상 세포와 유전성 고콜레스테롤혈증 세포의 HMG 환원효소 · LDL 흡수 비교)은 "이거는 안 봐도 됩니다. 참고".</div>
   </div>
   <div class="quiz" data-quiz="u4"></div>
-</section></template>
-<template id="t-ch11-u5"><section class="unit">
+</template>
+<template id="d-ch11-u5"><ul><li>신호분자는 대부분 막을 못 지나 <b>세포표면 수용체</b>에 붙는다. 아주 작은 소수성 분자만 세포내 수용체에 붙는다.</li><li>같은 아세틸콜린이라도 <b>수용체가 다르면</b> 반응이 다르다.</li><li>이미 있는 단백질을 켜고 끄면 <b>빠르고</b>, 유전자 발현을 바꾸면 <b>느리다</b>.</li><li>경로가 하는 일: 전달, 증폭, 통합, 분배, 되먹임.</li></ul><p class="say"><b class="lb">강조</b><span>"다 외우실 필요 없습니다. 그냥 이해하시면 돼요."</span></p></template>
+<template id="t-ch11-u5">
   <header class="unit-head"><span class="no">5</span><div>
     <h3>세포 신호전달의 일반 원리 — 외우지 말고 이해하기</h3>
     <p class="lead">한 세포 안의 구획을 다 봤으니, 이제 세포와 세포 사이로 넓힌다. 신호를 주는 쪽과 받는 쪽(수용체)이 있고, 받은 신호는 세포 안에서 릴레이된다.</p>
@@ -4757,8 +5446,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>신호전달의 형태(내분비 · 국소분비 · 신경 · 접촉 의존) — "이거는 당연히 몰라도 됩니다. 그냥 있어 보이려고 넣었고요." 5쪽 표 16-1(신호분자의 예)은 필기 "몰라도 된다", 11쪽 표 16-2(수용체에 작용하는 물질)도 "당연히 몰라도 됩니다". 세포가 받는 다양한 신호(생존 · 분열 · 분화 · 죽음)도 "그렇게 중요하지 않습니다".</div>
   </div>
   <div class="quiz" data-quiz="u5"></div>
-</section></template>
-<template id="t-ch11-u6"><section class="unit">
+</template>
+<template id="d-ch11-u6"><ul><li>세포표면 수용체는 셋: <b>이온 통로 연계, G 단백질 연계(GPCR), 효소 연계(RTK)</b>.</li></ul><div class="dt"><table><thead><tr><th></th><th>작은 GTPase</th><th>G 단백질</th></tr></thead><tbody><tr><th>구조</th><td>단백질 하나</td><td>α, β, γ 삼량체</td></tr><tr><th>예</th><td>Ran, Rab</td><td>Gαs, Gαq</td></tr><tr><th>켜는 것</th><td><b>GEF</b>(충전기)</td><td>활성화된 <b>GPCR</b></td></tr><tr><th>끄는 것</th><td><b>GAP</b>(방전기)</td><td>Gα 자신</td></tr></tbody></table></div><ul><li>둘 다 <b>GTP면 ON, GDP면 OFF</b>.</li></ul><p class="say exam"><b class="lb">기출</b><span>Ran 순환(필기). GTP 결합 단백질은 "이번 시간의 핵심"이라고 했다.</span></p></template>
+<template id="t-ch11-u6">
   <header class="unit-head"><span class="no">6</span><div>
     <h3>세 가지 세포표면 수용체와 분자 스위치</h3>
     <p class="lead">신호를 받은 단백질은 꺼진 상태에서 켜진 상태로 바뀌어야 다음 단계로 신호를 넘긴다. 켰다 끄는 방법은 두 가지 — 인산기를 붙였다 떼거나, GTP를 붙였다 GDP로 바꾸거나.</p>
@@ -4819,8 +5509,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b><b>Rho</b> — "로우는 아직은 모르셨습니다"(회색 처리, Ran · Rab · Ras 세 개만). <b>Gαi</b> — "I는 안 배울 겁니다. G 알파 S랑 G 알파 Q만 배우면 됩니다." 이온 통로 연계 수용체의 표 16-2도 "당연히 몰라도 됩니다". <b>Ras</b> — 12/1에는 "마지막에 RTK 하면서 배울 거거든요"라고 했지만, 12/2에 "그 PPT는 RTK만 아시면 됩니다"로 정리되어 다루지 않았습니다(12/2 추가).</div>
   </div>
   <div class="quiz" data-quiz="u6"></div>
-</section></template>
-<template id="t-ch11-u7"><section class="unit">
+</template>
+<template id="d-ch11-u7"><ul><li>① <b>스스로 꺼지는 타이머</b>: 자기가 GTP를 가수분해한다. 인산화 스위치는 탈인산화효소가 따로 있어야 꺼진다.</li><li>② <b>비가역성</b>: 큰 자유 에너지가 나와 한 방향으로만 돈다. 운동 단백질이 ATP로 걷는 것과 같은 원리.</li><li>③ <b>ATP와 역할 분담</b>: ATP는 에너지원과 공유 결합 인산화, GTP는 <b>비공유 결합</b> 스위치.</li><li>공통 순서: GDP(OFF) → GTP로 교환(ON) → 가수분해 → 다시 OFF.</li></ul><p class="say"><b class="lb">강조</b><span>왜 GTP를 쓰는지 "반드시 배워야 됩니다."</span></p></template>
+<template id="t-ch11-u7">
   <header class="unit-head"><span class="no">7</span><div>
     <h3>왜 GTP인가 — 스위치의 의의 세 가지와 공통 원리</h3>
     <p class="lead">Ran, Rab, G 단백질이 모두 GTP를 쓴다. 인산화 스위치도 있는데 굳이 GTP 스위치를 쓰는 까닭이 세 가지 있다.</p>
@@ -4858,8 +5549,43 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>표의 단백질 크기(kDa) — "이 숫자 같은 건 당연히 안 되고요. 그냥 작은 단백질이다 정도".</div>
   </div>
   <div class="quiz" data-quiz="u7"></div>
-</section></template>
-<template id="t-ch11-u8"><section class="unit">
+</template>
+<template id="d-ch11-u8"><ul><li>알파나선이 막을 <b>7번</b> 관통한다(7TM). 바깥에는 리간드 주머니, 안쪽에는 G 단백질 자리.</li><li>리간드 결합 → 나선 배열이 바뀜 → G 단백질 결합 → GPCR이 <b>GDP를 GTP로 바꿔 줌</b> → <b>Gα-GTP와 Gβγ로 분리</b> → 효과기 작동.</li><li>Gα가 GTP를 가수분해하면 Gβγ와 다시 합쳐져 꺼진다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 214" role="img" aria-label="GPCR에 의한 G 단백질 활성화 네 단계. 1 휴지 상태: 7회 막관통 수용체 옆에 GDP가 붙은 알파 베타 감마 삼량체 G 단백질이 있다. 2 리간드가 결합하면 나선 배열이 바뀌고 G 단백질이 수용체의 세포질 쪽에 결합한다. 3 수용체가 GEF로 작용해 알파에서 GDP가 빠지고 GTP가 붙으며, 알파-GTP가 베타감마에서 분리된다. 4 알파-GTP가 효과기 단백질을 작동시키고, GTP가 가수분해되면 알파-GDP가 베타감마와 다시 결합한다">
+        <defs><marker id="m118" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <g style="fill:var(--card);stroke:var(--line)">
+          <rect x="4" y="4" width="152" height="206" rx="12"/><rect x="164" y="4" width="152" height="206" rx="12"/>
+          <rect x="324" y="4" width="152" height="206" rx="12"/><rect x="484" y="4" width="152" height="206" rx="12"/>
+        </g>
+        <g style="fill:var(--line-2)"><rect x="4" y="66" width="152" height="34"/><rect x="164" y="66" width="152" height="34"/><rect x="324" y="66" width="152" height="34"/><rect x="484" y="66" width="152" height="34"/></g>
+        <g text-anchor="middle" class="svg-t" style="font-size:12.5px"><text x="80" y="24">① 휴지 상태</text><text x="240" y="24">② 리간드 결합</text><text x="400" y="24">③ GDP → GTP</text><text x="560" y="24">④ 효과기 · 종료</text></g>
+        <text x="10" y="46" class="svg-s">세포 밖</text><text x="10" y="128" class="svg-s">세포질</text>
+        <g style="fill:var(--svg-e)">
+          <rect x="18" y="58" width="6" height="50" rx="3"/><rect x="26" y="58" width="6" height="50" rx="3"/><rect x="34" y="58" width="6" height="50" rx="3"/><rect x="42" y="58" width="6" height="50" rx="3"/><rect x="50" y="58" width="6" height="50" rx="3"/><rect x="58" y="58" width="6" height="50" rx="3"/><rect x="66" y="58" width="6" height="50" rx="3"/>
+          <rect x="178" y="58" width="6" height="50" rx="3"/><rect x="186" y="58" width="6" height="50" rx="3"/><rect x="194" y="58" width="6" height="50" rx="3"/><rect x="202" y="58" width="6" height="50" rx="3"/><rect x="210" y="58" width="6" height="50" rx="3"/><rect x="222" y="60" width="6" height="50" rx="3" transform="rotate(12 225 85)"/><rect x="232" y="60" width="6" height="50" rx="3" transform="rotate(12 235 85)"/>
+          <rect x="338" y="58" width="6" height="50" rx="3"/><rect x="346" y="58" width="6" height="50" rx="3"/><rect x="354" y="58" width="6" height="50" rx="3"/><rect x="362" y="58" width="6" height="50" rx="3"/><rect x="370" y="58" width="6" height="50" rx="3"/><rect x="382" y="60" width="6" height="50" rx="3" transform="rotate(12 385 85)"/><rect x="392" y="60" width="6" height="50" rx="3" transform="rotate(12 395 85)"/>
+          <rect x="498" y="58" width="6" height="50" rx="3"/><rect x="506" y="58" width="6" height="50" rx="3"/><rect x="514" y="58" width="6" height="50" rx="3"/><rect x="522" y="58" width="6" height="50" rx="3"/><rect x="530" y="58" width="6" height="50" rx="3"/><rect x="538" y="58" width="6" height="50" rx="3"/><rect x="546" y="58" width="6" height="50" rx="3"/>
+        </g>
+        <g style="fill:var(--svg-c)"><polygon points="200,54 208,40 216,54"/><polygon points="360,54 368,40 376,54"/></g>
+        <circle cx="104" cy="128" r="13" class="sf-d"/><ellipse cx="129" cy="124" rx="11" ry="9" class="sf-c"/><circle cx="145" cy="114" r="6" class="sf-a"/>
+        <circle cx="210" cy="128" r="13" class="sf-d"/><ellipse cx="235" cy="124" rx="11" ry="9" class="sf-c"/><circle cx="251" cy="114" r="6" class="sf-a"/>
+        <ellipse cx="380" cy="122" rx="11" ry="9" class="sf-c"/><circle cx="396" cy="112" r="6" class="sf-a"/><circle cx="444" cy="132" r="13" class="sf-d"/>
+        <rect x="596" y="62" width="26" height="44" rx="6" class="sf-n"/><text x="609" y="56" text-anchor="middle" class="svg-s">효과기</text>
+        <circle cx="609" cy="122" r="13" class="sf-d"/><ellipse cx="505" cy="124" rx="11" ry="9" class="sf-c"/><circle cx="521" cy="114" r="6" class="sf-a"/>
+        <g text-anchor="middle" class="svg-t" style="font-size:12px"><text x="104" y="132">α</text><text x="129" y="128">β</text><text x="210" y="132">α</text><text x="235" y="128">β</text><text x="380" y="126">β</text><text x="444" y="136">α</text><text x="609" y="126">α</text><text x="505" y="128">β</text></g>
+        <g text-anchor="middle" class="svg-s"><text x="145" y="102">γ</text><text x="104" y="156">GDP</text><text x="210" y="156">GDP</text><text x="444" y="160">GTP</text><text x="609" y="150">GTP</text></g>
+        <path d="M402 128H426" class="svg-line" marker-end="url(#m118)"/>
+        <path d="M596 136Q560 160 520 136" style="fill:none;stroke:var(--svg-line);stroke-width:1.5;stroke-dasharray:4 3" marker-end="url(#m118)"/>
+        <g text-anchor="middle" class="svg-s">
+          <text x="80" y="180">α에 GDP = OFF</text><text x="80" y="196">αβγ 삼량체</text>
+          <text x="240" y="180">나선 배열 변화</text><text x="240" y="196">G 단백질이 결합</text>
+          <text x="400" y="180">GPCR = GEF</text><text x="400" y="196">α-GTP가 βγ와 분리</text>
+          <text x="560" y="168">α-GTP → 하위 효과기</text><text x="560" y="184">끝나면 GTP → GDP</text><text x="560" y="200">βγ와 다시 삼량체</text>
+        </g>
+      </svg>
+      
+    </figure><p class="say"><b class="lb">강조</b><span>7번 관통. "이게 굉장히 중요합니다."</span></p></template>
+<template id="t-ch11-u8">
   <header class="unit-head"><span class="no">8</span><div>
     <h3>GPCR — 7번 막을 관통하는 수용체와 G 단백질의 활성화</h3>
     <p class="lead">GPCR은 바깥에서는 리간드를 받고, 안쪽에서는 G 단백질을 붙잡아 충전해 준다. 수용체이면서 동시에 G 단백질의 GEF다.</p>
@@ -4928,8 +5654,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>어느 나선이 움직이는지(TM5 · TM6) — "모르셔도 되고요… 어쨌든 나선이 바깥쪽으로 이동합니다." 신호가 길어질 때 끊는 <b>GRK와 β-어레스틴</b>(탈감작) — "사실 이것도 중요한데 우리는 지금 다루지 않겠습니다… 종료해야 될 때는 가수분해된다 정도만".</div>
   </div>
   <div class="quiz" data-quiz="u8"></div>
-</section></template>
-<template id="t-ch11-u9"><section class="unit">
+</template>
+<template id="d-ch11-u9"><ul><li>G 단백질은 막에 붙어 있어서, 멀리 있는 표적에는 <b>2차 전달자</b>를 보낸다.</li></ul><div class="dt"><table><thead><tr><th></th><th>cAMP</th><th>Ca²⁺</th></tr></thead><tbody><tr><th>정체</th><td>유기 분자</td><td>무기 이온</td></tr><tr><th>늘어나는 법</th><td><b>AC</b>가 ATP로 만든다</td><td>통로가 열려 들어온다</td></tr><tr><th>신호</th><td>넓고 지속적</td><td>국소적이고 빠름</td></tr><tr><th>표적</th><td><b>PKA</b></td><td><b>PKC</b></td></tr></tbody></table></div><ul><li>IP₃도 2차 전달자다. 늘어난 Ca²⁺는 SERCA 펌프가 치운다.</li></ul><p class="say exam"><b class="lb">외우기</b><span>cAMP는 A(PKA), Ca²⁺는 C(PKC). "PKA는 아셔야 됩니다."</span></p></template>
+<template id="t-ch11-u9">
   <header class="unit-head"><span class="no">9</span><div>
     <h3>2차 전달자 — cAMP와 Ca²⁺</h3>
     <p class="lead">G 단백질은 막에 붙어 있어서 멀리 있는 표적까지는 닿지 못한다. 그래서 세포질로 퍼지는 작은 분자, 2차 전달자에게 신호를 넘긴다.</p>
@@ -4958,8 +5685,48 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>cAMP를 분해하는 <b>PDE</b> — "필요 없습니다". Ca²⁺의 다른 표적인 <b>칼모듈린 · CaM 의존성 인산화효소 · 트로포닌 C</b> — "칼모듈린 여기 있는 거 모르셔도 되고요"(23쪽 그림은 "있어 보이려고 넣은 거"). 표의 리아노딘 수용체도 수업에서 다루지 않았습니다. 젖당 오페론에서의 cAMP 이야기 — "중요하지 않고요".</div>
   </div>
   <div class="quiz" data-quiz="u9"></div>
-</section></template>
-<template id="t-ch11-u10"><section class="unit">
+</template>
+<template id="d-ch11-u10"><ul><li><b>Gs</b>: 리간드와 GPCR → Gαs-GTP → <b>AC</b> → <b>cAMP</b> 증가 → <b>PKA</b>.</li><li><b>Gq</b>: 리간드와 GPCR → Gαq-GTP → <b>PLC</b> → PIP₂를 잘라 <b>IP₃와 DAG</b>.</li><li>IP₃는 세포질로 퍼져 소포체의 Ca²⁺ 통로를 연다. DAG는 막에 남아 PKC를 붙잡는다. <b>DAG + Ca²⁺ → PKC</b> 활성.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 304" role="img" aria-label="Gq 경로. 리간드가 GPCR에 붙으면 Gαq-GTP가 인지질 가수분해효소 C(PLC)를 활성화한다. PLC는 막의 PIP2를 잘라 IP3와 DAG를 만든다. DAG는 소수성이라 막에 남아 PKC를 붙잡고, IP3는 친수성이라 세포질로 퍼져 매끈면 소포체의 IP3 수용체(칼슘 통로)를 연다. 소포체에서 나온 칼슘 이온이 DAG에 붙어 있던 PKC에 결합해 PKC를 활성화하고, PKC가 단백질을 인산화한다">
+        <defs><marker id="m1110" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <rect x="8" y="70" width="624" height="34" style="fill:var(--line-2)"/>
+        <path d="M8 70H632M8 104H632" style="stroke:var(--svg-line);stroke-width:1.2"/>
+        <text x="14" y="22" class="svg-s">세포 밖</text><text x="14" y="296" class="svg-s">세포질</text>
+        <polygon points="49,60 57,46 65,60" style="fill:var(--svg-c)"/><text x="72" y="56" class="svg-s">리간드</text>
+        <g style="fill:var(--svg-e)"><rect x="30" y="64" width="6" height="48" rx="3"/><rect x="38" y="64" width="6" height="48" rx="3"/><rect x="46" y="64" width="6" height="48" rx="3"/><rect x="54" y="64" width="6" height="48" rx="3"/><rect x="62" y="64" width="6" height="48" rx="3"/><rect x="70" y="64" width="6" height="48" rx="3"/><rect x="78" y="64" width="6" height="48" rx="3"/></g>
+        <text x="57" y="130" text-anchor="middle" class="svg-t" style="font-size:12px">GPCR</text>
+        <circle cx="116" cy="134" r="16" class="sf-d"/><text x="116" y="138" text-anchor="middle" class="svg-t" style="font-size:12px">αq</text><text x="116" y="166" text-anchor="middle" class="svg-s">GTP</text>
+        <path d="M133 128L150 122" class="svg-line" marker-end="url(#m1110)"/>
+        <rect x="152" y="104" width="62" height="32" rx="8" class="sf-c"/><text x="183" y="125" text-anchor="middle" class="svg-t" style="font-size:12.5px">PLC</text>
+        <text x="183" y="152" text-anchor="middle" class="svg-s">인지질</text><text x="183" y="166" text-anchor="middle" class="svg-s">가수분해효소 C</text>
+        <path d="M216 120H234" class="svg-line" marker-end="url(#m1110)"/>
+        <path d="M246 76V104M256 76V104" style="stroke:var(--svg-line);stroke-width:2.6;stroke-linecap:round"/>
+        <polygon points="251,110 262,116 262,128 251,134 240,128 240,116" class="sf-a"/>
+        <g style="fill:var(--svg-d)"><circle cx="251" cy="107" r="3.5"/><circle cx="266" cy="131" r="3.5"/><circle cx="236" cy="131" r="3.5"/></g>
+        <text x="251" y="154" text-anchor="middle" class="svg-t" style="font-size:12px">PIP₂</text>
+        <path d="M270 92Q310 80 346 88" class="svg-line" marker-end="url(#m1110)"/>
+        <path d="M262 142Q276 196 298 206" class="svg-line" marker-end="url(#m1110)"/>
+        <path d="M356 76V102M366 76V102" style="stroke:var(--svg-line);stroke-width:2.6;stroke-linecap:round"/>
+        <circle cx="361" cy="105" r="3" style="fill:var(--svg-line)"/>
+        <text x="361" y="40" text-anchor="middle" class="svg-t" style="font-size:12px">DAG</text><text x="361" y="56" text-anchor="middle" class="svg-s">소수성 → 막에 남음</text>
+        <rect x="372" y="104" width="58" height="32" rx="8" class="sf-e"/><text x="401" y="125" text-anchor="middle" class="svg-t" style="font-size:12.5px">PKC</text>
+        <path d="M432 120H466" class="svg-line" marker-end="url(#m1110)"/>
+        <text x="472" y="117" class="svg-s">단백질 인산화</text><text x="472" y="132" class="svg-s">(후속 반응)</text>
+        <polygon points="312,198 323,204 323,216 312,222 301,216 301,204" class="sf-a"/>
+        <g style="fill:var(--svg-d)"><circle cx="312" cy="195" r="3.5"/><circle cx="327" cy="219" r="3.5"/><circle cx="297" cy="219" r="3.5"/></g>
+        <text x="312" y="242" text-anchor="middle" class="svg-t" style="font-size:12px">IP₃</text><text x="312" y="258" text-anchor="middle" class="svg-s">친수성 → 세포질로 확산</text>
+        <path d="M330 206Q400 200 440 232" class="svg-line" marker-end="url(#m1110)"/>
+        <rect x="420" y="242" width="210" height="54" rx="22" style="fill:var(--info-soft);stroke:var(--svg-b);stroke-width:1.6"/>
+        <text x="560" y="286" text-anchor="middle" class="svg-s">매끈면 소포체 (Ca²⁺ 저장)</text>
+        <g style="fill:var(--svg-d)"><rect x="444" y="234" width="6" height="16" rx="2"/><rect x="456" y="234" width="6" height="16" rx="2"/></g>
+        <text x="472" y="232" class="svg-s">IP₃ 수용체 (Ca²⁺ 통로)</text>
+        <g style="fill:var(--svg-c)"><circle cx="492" cy="262" r="3.5"/><circle cx="516" cy="270" r="3.5"/><circle cx="548" cy="260" r="3.5"/><circle cx="584" cy="266" r="3.5"/><circle cx="610" cy="258" r="3.5"/><circle cx="453" cy="214" r="3.5"/><circle cx="446" cy="192" r="3.5"/><circle cx="436" cy="170" r="3.5"/></g>
+        <path d="M453 230Q452 178 418 140" style="fill:none;stroke:var(--svg-c);stroke-width:1.8" marker-end="url(#m1110)"/>
+        <text x="470" y="186" class="svg-s">Ca²⁺ 방출 → PKC에 결합</text>
+      </svg>
+      
+    </figure><p class="say"><b class="lb">강조</b><span>"S랑 Q에 대해서 잘 알아주십시오." PLC는 <b>인지질</b> 가수분해효소 C다. 슬라이드의 '인산'은 잘못 쓴 것.</span></p></template>
+<template id="t-ch11-u10">
   <header class="unit-head"><span class="no">10</span><div>
     <h3>Gs 경로와 Gq 경로</h3>
     <p class="lead">어떤 Gα가 켜지느냐에 따라 다른 효소가 작동한다. Gαs는 cAMP를, Gαq는 IP₃ · DAG · Ca²⁺를 거쳐 각각 PKA와 PKC를 켠다.</p>
@@ -5047,7 +5814,7 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>Gs 예시 그림의 <b>에피네프린 · 글리코겐 분해</b> — "이런 거 몰라도 됩니다… 이 기작만 알고 계시면 됩니다." PKA의 소단위체 구조도 모르셔도 됩니다. <b>Gαi 경로</b>는 수업에서 다루지 않았습니다.</div>
   </div>
   <div class="quiz" data-quiz="u10"></div>
-</section></template>
+</template>
 <template id="s-ch11b"><details class="scope" open>
   <summary><svg class="i chev"><use href="#i-chev"/></svg>시험 범위 체크<small>수업 언급 + 슬라이드 기준</small></summary>
   <div>
@@ -5062,7 +5829,36 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">슬라이드와 수업 내용을 대조해 정리했습니다. 이번 PDF에는 필기가 없어 슬라이드 원문과 수업 내용만 썼습니다.</p>
   </div>
 </details></template>
-<template id="t-ch11b-u1"><section class="unit">
+<template id="d-ch11b-u1"><ul><li>세포표면 수용체의 세 번째 종류. 막을 <b>한 번</b> 관통한다(GPCR은 7번).</li><li><b>RTK</b> = Receptor Tyrosine Kinase. 수용체이면서 스스로 <b>타이로신 인산화효소</b>로 일한다.</li><li>세 부분: 바깥의 리간드 결합 부위, 막관통 부위, 안쪽의 인산화효소.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 250" role="img" aria-label="GPCR과 RTK의 구조 비교. 왼쪽 GPCR은 알파나선이 일곱 번 막을 관통한다. 오른쪽 RTK는 막을 한 번만 관통하며 세 부분으로 되어 있다: 세포 밖의 리간드 결합 부위, 세포막을 한 차례 가로지르는 단일 막관통 도메인, 세포 안의 타이로신 인산화효소 도메인. 인산화효소 도메인 아래쪽 꼬리에는 인산화될 타이로신이 여러 개 있다">
+        <rect x="8" y="96" width="624" height="38" style="fill:var(--line-2)"/>
+        <path d="M8 96H632M8 134H632" style="stroke:var(--svg-line);stroke-width:1.2"/>
+        <text x="14" y="22" class="svg-s">세포 밖</text><text x="14" y="242" class="svg-s">세포질</text>
+        <g style="fill:var(--svg-e)">
+          <rect x="70" y="88" width="7" height="54" rx="3"/><rect x="80" y="88" width="7" height="54" rx="3"/><rect x="90" y="88" width="7" height="54" rx="3"/><rect x="100" y="88" width="7" height="54" rx="3"/><rect x="110" y="88" width="7" height="54" rx="3"/><rect x="120" y="88" width="7" height="54" rx="3"/><rect x="130" y="88" width="7" height="54" rx="3"/>
+        </g>
+        <path d="M70 88Q66 70 80 72M137 142Q142 160 128 158" style="fill:none;stroke:var(--svg-e);stroke-width:3"/>
+        <text x="104" y="186" text-anchor="middle" class="svg-t">GPCR</text>
+        <text x="104" y="204" text-anchor="middle" class="svg-s">알파나선 7번 관통</text>
+        <path d="M218 20V230" style="stroke:var(--line);stroke-width:1;stroke-dasharray:4 4"/>
+        <path d="M338 40Q338 74 360 74Q382 74 382 40" style="fill:none;stroke:var(--svg-c);stroke-width:9;stroke-linecap:round"/>
+        <rect x="355" y="74" width="10" height="20" rx="3" style="fill:var(--svg-c)"/>
+        <rect x="353" y="92" width="14" height="46" rx="4" style="fill:var(--svg-e)"/>
+        <rect x="342" y="140" width="36" height="34" rx="10" style="fill:var(--svg-d)"/>
+        <path d="M360 174V214" style="stroke:var(--svg-d);stroke-width:7;stroke-linecap:round"/>
+        <g style="fill:var(--card);stroke:var(--svg-d);stroke-width:1.6"><circle cx="360" cy="184" r="5"/><circle cx="360" cy="198" r="5"/><circle cx="360" cy="212" r="5"/></g>
+        <path d="M392 52H446M372 115H446M384 157H446M370 198H446" style="stroke:var(--line-2);stroke-width:1;stroke:var(--muted);stroke-opacity:.5"/>
+        <g class="svg-s">
+          <text x="452" y="49" class="svg-t" style="font-size:12.5px">① 세포외 리간드 결합 부위</text><text x="452" y="66">신호분자가 결합</text>
+          <text x="452" y="112" class="svg-t" style="font-size:12.5px">② 단일 막관통 도메인</text><text x="452" y="129">막을 한 차례 가로지르며 구조 고정</text>
+          <text x="452" y="154" class="svg-t" style="font-size:12.5px">③ 타이로신 인산화효소 도메인</text><text x="452" y="171">세포 안쪽 촉매 부위</text>
+          <text x="452" y="202">○ = 인산화될 타이로신(Tyr)</text>
+        </g>
+        <text x="360" y="244" text-anchor="middle" class="svg-t">RTK</text>
+      </svg>
+      
+    </figure></template>
+<template id="t-ch11b-u1">
   <header class="unit-head"><span class="no">1</span><div>
     <h3>효소 연계 수용체와 RTK의 구조</h3>
     <p class="lead">세포표면 수용체의 세 번째 종류. 수용체 자체가 효소처럼 일한다. 막을 일곱 번 꿰뚫던 GPCR과 달리 막을 한 번만 지나간다.</p>
@@ -5123,8 +5919,49 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"GPCR은 몇 번 막 관통했지? 7번." 효소 연계 수용체는 한 번. 수업 그림의 예시는 EGF 수용체(6쪽)입니다.</div>
   </div>
   <div class="quiz" data-quiz="u1"></div>
-</section></template>
-<template id="t-ch11b-u2"><section class="unit">
+</template>
+<template id="d-ch11b-u2"><ul><li>평소에는 둘이 떨어져 있다(불활성).</li><li><b>이량체화</b>: 신호분자가 붙으면 둘이 짝을 이룬다.</li><li><b>교차 인산화</b>: 서로 상대편의 타이로신을 인산화한다.</li><li>인산화된 RTK가 세포 안의 신호전달 단백질을 활성화한다.</li></ul><figure class="fig">
+      <svg viewBox="0 0 640 236" role="img" aria-label="RTK 활성화 네 단계. 1 불활성: 수용체 단량체 두 개가 떨어져 있다. 2 신호분자가 결합하면 두 수용체가 가까워져 이량체가 된다. 3 인산화효소가 활성화되어 ATP의 인산기로 서로의 타이로신을 인산화한다(교차 인산화). 4 인산화된 타이로신에 세포내 신호전달 단백질이 결합해 활성화되고 하위 신호전달 경로가 켜진다">
+        <defs><marker id="m11b2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--svg-line)"/></marker></defs>
+        <g style="fill:var(--card);stroke:var(--line)"><rect x="4" y="4" width="152" height="228" rx="12"/><rect x="164" y="4" width="152" height="228" rx="12"/><rect x="324" y="4" width="152" height="228" rx="12"/><rect x="484" y="4" width="152" height="228" rx="12"/></g>
+        <g style="fill:var(--line-2)"><rect x="4" y="64" width="152" height="30"/><rect x="164" y="64" width="152" height="30"/><rect x="324" y="64" width="152" height="30"/><rect x="484" y="64" width="152" height="30"/></g>
+        <g text-anchor="middle" class="svg-t" style="font-size:12.5px"><text x="80" y="24">① 불활성</text><text x="240" y="24">② 이량체화</text><text x="400" y="24">③ 교차 인산화</text><text x="560" y="24">④ 하위로 전달</text></g>
+        <g id="rtkL" style="fill:none">
+          <path d="M34 36Q34 56 46 56Q58 56 58 36" style="stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="42" y="56" width="8" height="42" rx="3" style="fill:var(--svg-e)"/><rect x="36" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+          <path d="M102 36Q102 56 114 56Q126 56 126 36" style="stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="110" y="56" width="8" height="42" rx="3" style="fill:var(--svg-e)"/><rect x="104" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        </g>
+        <g style="fill:var(--card);stroke:var(--svg-d);stroke-width:1.4"><circle cx="46" cy="114" r="4"/><circle cx="46" cy="128" r="4"/><circle cx="46" cy="142" r="4"/><circle cx="114" cy="114" r="4"/><circle cx="114" cy="128" r="4"/><circle cx="114" cy="142" r="4"/></g>
+        <ellipse cx="240" cy="34" rx="22" ry="8" style="fill:var(--svg-d);opacity:.85"/>
+        <path d="M206 38Q206 58 218 58Q230 58 230 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="214" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="208" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <path d="M250 38Q250 58 262 58Q274 58 274 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="258" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="252" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <g style="fill:var(--card);stroke:var(--svg-d);stroke-width:1.4"><circle cx="218" cy="114" r="4"/><circle cx="218" cy="128" r="4"/><circle cx="218" cy="142" r="4"/><circle cx="262" cy="114" r="4"/><circle cx="262" cy="128" r="4"/><circle cx="262" cy="142" r="4"/></g>
+        <ellipse cx="400" cy="34" rx="22" ry="8" style="fill:var(--svg-d);opacity:.85"/>
+        <path d="M366 38Q366 58 378 58Q390 58 390 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="374" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="368" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <path d="M410 38Q410 58 422 58Q434 58 434 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="418" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="412" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <g style="fill:var(--svg-c)"><circle cx="360" cy="114" r="6"/><circle cx="360" cy="128" r="6"/><circle cx="360" cy="142" r="6"/><circle cx="440" cy="114" r="6"/><circle cx="440" cy="128" r="6"/><circle cx="440" cy="142" r="6"/></g>
+        <g text-anchor="middle" style="font-size:8px;font-weight:700;fill:var(--ink)"><text x="360" y="117">P</text><text x="360" y="131">P</text><text x="360" y="145">P</text><text x="440" y="117">P</text><text x="440" y="131">P</text><text x="440" y="145">P</text></g>
+        <path d="M388 112Q400 100 412 112" style="fill:none;stroke:var(--svg-line);stroke-width:1.5" marker-end="url(#m11b2)"/>
+        <path d="M412 146Q400 158 388 146" style="fill:none;stroke:var(--svg-line);stroke-width:1.5" marker-end="url(#m11b2)"/>
+        <text x="400" y="176" text-anchor="middle" class="svg-s">ATP → ADP</text>
+        <ellipse cx="560" cy="34" rx="22" ry="8" style="fill:var(--svg-d);opacity:.85"/>
+        <path d="M526 38Q526 58 538 58Q550 58 550 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="534" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="528" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <path d="M570 38Q570 58 582 58Q594 58 594 38" style="fill:none;stroke:var(--svg-c);stroke-width:6;stroke-linecap:round"/><rect x="578" y="58" width="8" height="40" rx="3" style="fill:var(--svg-e)"/><rect x="572" y="98" width="20" height="58" rx="7" style="fill:var(--svg-d)"/>
+        <ellipse cx="505" cy="114" rx="11" ry="9" class="sf-a"/>
+        <ellipse cx="615" cy="142" rx="11" ry="9" class="sf-a"/>
+        <path d="M493 106L489 102M492 114L487 114M493 122L489 126M627 134L631 130M628 142L633 142M627 150L631 154" style="fill:none;stroke:var(--svg-b);stroke-width:1.5;stroke-linecap:round"/>
+        <g style="fill:var(--svg-c)"><circle cx="520" cy="114" r="6"/><circle cx="520" cy="128" r="6"/><circle cx="520" cy="142" r="6"/><circle cx="600" cy="114" r="6"/><circle cx="600" cy="128" r="6"/><circle cx="600" cy="142" r="6"/></g>
+        <g text-anchor="middle" style="font-size:8px;font-weight:700;fill:var(--ink)"><text x="520" y="117">P</text><text x="520" y="131">P</text><text x="520" y="145">P</text><text x="600" y="117">P</text><text x="600" y="131">P</text><text x="600" y="145">P</text></g>
+        <path d="M560 160V184" class="svg-line" marker-end="url(#m11b2)"/>
+        <g text-anchor="middle" class="svg-s">
+          <text x="80" y="190">단량체 둘이</text><text x="80" y="206">떨어져 있음</text>
+          <text x="240" y="190">신호분자 결합</text><text x="240" y="206">→ 둘이 가까워짐</text>
+          <text x="400" y="196">서로의 타이로신을</text><text x="400" y="212">인산화</text>
+          <text x="560" y="202">P 자리에 단백질 결합</text><text x="560" y="218">→ 하위 신호 활성화</text>
+        </g>
+      </svg>
+      
+    </figure><p class="say exam"><b class="lb">출제 예고</b><span>0.7점. 설명을 주고 이름을 쓰게 한다. 답은 <b>RTK</b>. 글자 순서를 바꿔 쓰면 안 된다.</span></p></template>
+<template id="t-ch11b-u2">
   <header class="unit-head"><span class="no">2</span><div>
     <h3>RTK의 활성화 — 이량체화와 교차 인산화</h3>
     <p class="lead">떨어져 있던 두 수용체가 신호를 받으면 짝을 짓고, 서로의 타이로신에 인산기를 붙여 준다. 중요한 기작은 이 두 가지다.</p>
@@ -5193,8 +6030,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co warn"><b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>범위 밖</b>"그 PPT는 RTK만 아시면 됩니다. 다시 안 보셔도 돼요." 9쪽 Ras-GEF · Ras · MAP 인산화효소 연쇄, 10쪽 PI 3-인산화효소 · Akt · Bad · Bcl2 · Tor, 11쪽 다섯 경로 비교 그림, 12~15쪽 번외 세포내 수용체는 다루지 않았습니다. 12/1에 Ras는 "마지막에 RTK 하면서 배울 거거든요"라고 했지만, 12/2 수업에서는 Ras까지 가지 않았습니다.</div>
   </div>
   <div class="quiz" data-quiz="u2"></div>
-</section></template>
-<template id="t-ch11b-u3"><section class="unit">
+</template>
+<template id="d-ch11b-u3"><ul><li><b>장점</b>: 일을 그 안에서만 하게 한다(리소좀의 가수분해효소), 보호한다, 퍼텐셜 에너지를 만든다(막전위).</li><li><b>막</b>: 작고 소수성인 분자는 바로 지나가고, 나머지는 통로와 수송체가 옮긴다(선택적 투과성).</li><li><b>단점</b>: 너무 독립적이면 유기적으로 움직일 수 없다 → 소낭 수송 등으로 잇는다.</li></ul><p class="say"><b class="lb">강조</b><span>기말 범위의 중심은 구획화. 장점과 단점을 한 쌍으로 기억하기.</span></p></template>
+<template id="t-ch11b-u3">
   <header class="unit-head"><span class="no">3</span><div>
     <h3>학기 총정리 ① 구획화 — 장점 · 막 · 단점</h3>
     <p class="lead">진도를 마치고 선생님이 이번 학기를 정리해 준 내용이다. 기말고사 범위의 중심은 세포를 칸으로 나누는 일, 구획화였다.</p>
@@ -5259,8 +6097,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>"기말고사 범위에서는 본격적으로 구획화에 대해서 다뤘습니다." 장점(한정 · 보호 · 퍼텐셜)과 단점(너무 독립적 → 상호작용 필요)을 한 쌍으로 기억하세요.</div>
   </div>
   <div class="quiz" data-quiz="u3"></div>
-</section></template>
-<template id="t-ch11b-u4"><section class="unit">
+</template>
+<template id="d-ch11b-u4"><ul><li><b>방향성</b>: ATP 가수분해로 되돌아갈 수 없게 만든다. COPII는 순행, COPI는 역행.</li><li><b>입체 구조가 기능을 결정한다</b>: 리간드 결합, 알로스테릭 저해, GPCR의 구조 변화.</li><li><b>신호전달</b>: 세포가 바깥과 소통하는 법. 리간드가 붙으면 신호가 증폭되어 퍼진다.</li></ul><p class="say"><b class="lb">강조</b><span>기말 범위는 중간고사 뒤에 배운 것 전부다. "이번엔 다 들어가는 거죠."</span></p></template>
+<template id="t-ch11b-u4">
   <header class="unit-head"><span class="no">4</span><div>
     <h3>학기 총정리 ② 방향성과 입체 구조, 그리고 신호전달</h3>
     <p class="lead">구획 사이를 오가는 움직임에는 방향이 있어야 하고, 모든 생체 분자의 일은 결국 입체 구조가 정한다. 마지막 두 단원은 세포와 바깥의 소통이었다.</p>
@@ -5299,9 +6138,9 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <div class="co lecture"><b><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>강의 포인트</b>다음 학기 분자생물학을 위해 개념을 잘 세워 두라고 했습니다. "분자생물학은 요리하는 과목이고요. 세포생물학은 재료를 손질하는 과목입니다."</div>
   </div>
   <div class="quiz" data-quiz="u4"></div>
-</section></template>
+</template>
 <script>
-const LESSONS = [{"id": "ch4", "label": "11/3", "dow": "화", "title": "단백질의 기능 조절과 연구방법", "meta": "4차시 ③ · CH4 단백질의 구조와 기능", "quizKey": "cellbio-ch4-3-quiz-v1", "starKey": "cellbio-ch4-3-stars-v1", "href": "ch4.html"}, {"id": "ch5", "label": "11/4", "dow": "수", "title": "핵과 리보솜", "meta": "5차시 · 세포소기관 ① 핵 ② 라이보솜", "quizKey": "cellbio-ch5-quiz-v1", "starKey": "cellbio-ch5-stars-v1", "href": "ch5.html"}, {"id": "ch5b", "label": "11/10", "dow": "화", "title": "소포체 · 골지체 · 엔도솜 · 수송소낭", "meta": "5차시 이어서 · 세포소기관 ③~⑥", "quizKey": "cellbio-ch5b-quiz-v1", "starKey": "cellbio-ch5b-stars-v1", "href": "ch5b.html"}, {"id": "ch6", "label": "11/11", "dow": "수", "title": "세포막의 지질", "meta": "6차시 · 막구조 ① 지질 (+ 5차시 정정)", "quizKey": "cellbio-ch6-quiz-v1", "starKey": "cellbio-ch6-stars-v1", "href": "ch6.html"}, {"id": "ch6b", "label": "11/17", "dow": "화", "title": "막단백질과 세포막의 특성", "meta": "6차시 이어서 · 막구조 ② 막단백질 ③ 세포막의 특성", "quizKey": "cellbio-ch6b-quiz-v1", "starKey": "cellbio-ch6b-stars-v1", "href": "ch6b.html"}, {"id": "ch7", "label": "11/24", "dow": "화", "title": "세포막을 통과하는 수송", "meta": "7차시 · CH12 세포막을 통과하는 수송", "quizKey": "cellbio-ch7-quiz-v1", "starKey": "cellbio-ch7-stars-v1", "href": "ch7.html"}, {"id": "ch11", "label": "12/1", "dow": "화", "title": "소낭 수송과 GPCR 신호전달", "meta": "7차시 ② 세포내섭취와 세포외배출 · 11차시 세포의 신호전달 ① 일반원리 ② GPCR", "quizKey": "cellbio-ch11-quiz-v1", "starKey": "cellbio-ch11-stars-v1", "href": "ch11.html"}, {"id": "ch11b", "label": "12/2", "dow": "수", "title": "RTK와 학기 총정리", "meta": "11차시 ③ 효소 연계 수용체 · 마지막 진도 총정리", "quizKey": "cellbio-ch11b-quiz-v1", "starKey": "cellbio-ch11b-stars-v1", "href": "ch11b.html"}];
+const LESSONS = [{"id": "ch4", "label": "11/3", "dow": "화", "title": "단백질의 기능 조절과 연구방법", "meta": "4차시 ③ · CH4 단백질의 구조와 기능", "quizKey": "cellbio-ch4-3-quiz-v1", "starKey": "cellbio-ch4-3-stars-v1", "tags": ["", "", "", "", "", "", "", "", "기출", "", ""], "href": "ch4.html"}, {"id": "ch5", "label": "11/4", "dow": "수", "title": "핵과 리보솜", "meta": "5차시 · 세포소기관 ① 핵 ② 라이보솜", "quizKey": "cellbio-ch5-quiz-v1", "starKey": "cellbio-ch5-stars-v1", "tags": ["", "기출", "", "", "기출", "", "", "외우기"], "href": "ch5.html"}, {"id": "ch5b", "label": "11/10", "dow": "화", "title": "소포체 · 골지체 · 엔도솜 · 수송소낭", "meta": "5차시 이어서 · 세포소기관 ③~⑥", "quizKey": "cellbio-ch5b-quiz-v1", "starKey": "cellbio-ch5b-stars-v1", "tags": ["", "", "외우기", "", "외우기", "", "", "", "", ""], "href": "ch5b.html"}, {"id": "ch6", "label": "11/11", "dow": "수", "title": "세포막의 지질", "meta": "6차시 · 막구조 ① 지질 (+ 5차시 정정)", "quizKey": "cellbio-ch6-quiz-v1", "starKey": "cellbio-ch6-stars-v1", "tags": ["", "", "", "", "", "외우기", "기출", "", ""], "href": "ch6.html"}, {"id": "ch6b", "label": "11/17", "dow": "화", "title": "막단백질과 세포막의 특성", "meta": "6차시 이어서 · 막구조 ② 막단백질 ③ 세포막의 특성", "quizKey": "cellbio-ch6b-quiz-v1", "starKey": "cellbio-ch6b-stars-v1", "tags": ["", "", "", "", "", "", "", "", ""], "href": "ch6b.html"}, {"id": "ch7", "label": "11/24", "dow": "화", "title": "세포막을 통과하는 수송", "meta": "7차시 · CH12 세포막을 통과하는 수송", "quizKey": "cellbio-ch7-quiz-v1", "starKey": "cellbio-ch7-stars-v1", "tags": ["", "외우기", "", "", "", "", "", "", "", "", "외우기"], "href": "ch7.html"}, {"id": "ch11", "label": "12/1", "dow": "화", "title": "소낭 수송과 GPCR 신호전달", "meta": "7차시 ② 세포내섭취와 세포외배출 · 11차시 세포의 신호전달 ① 일반원리 ② GPCR", "quizKey": "cellbio-ch11-quiz-v1", "starKey": "cellbio-ch11-stars-v1", "tags": ["", "", "", "", "", "기출", "", "", "외우기", ""], "href": "ch11.html"}, {"id": "ch11b", "label": "12/2", "dow": "수", "title": "RTK와 학기 총정리", "meta": "11차시 ③ 효소 연계 수용체 · 마지막 진도 총정리", "quizKey": "cellbio-ch11b-quiz-v1", "starKey": "cellbio-ch11b-stars-v1", "tags": ["", "출제 예고", "", ""], "href": "ch11b.html"}];
 const DATA = {
 ch4: (() => {
 const UNITS = [
@@ -7411,14 +8250,14 @@ const MARK = ['①', '②', '③', '④', '⑤'];
 const plain = s => s.replace(/<\/?(ul|li)[^>]*>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 /* every unit in class order; id looks like "ch5b-u3" */
-const EPS = LESSONS.flatMap(L => DATA[L.id].UNITS.map((u, i) => ({ id: L.id + '-' + u.id, L, u: u.id, name: u.name, i, n: DATA[L.id].UNITS.length })));
+const EPS = LESSONS.flatMap(L => DATA[L.id].UNITS.map((u, i) => ({ id: L.id + '-' + u.id, L, u: u.id, name: u.name, tag: L.tags[i], i, n: DATA[L.id].UNITS.length })));
 const TOTAL = EPS.length, at = id => EPS.findIndex(e => e.id === id);
 
 /* run state: where you are, how far down, which units you finished. Quiz and star records are the lesson pages' own. */
 const KEY = 'cellbio-run-v1';
-let run = Object.assign({ at: null, y: 0, seen: {}, quiz: true }, readJSON(KEY));
+let run = Object.assign({ at: null, y: 0, seen: {}, openQuiz: false }, readJSON(KEY));
 const save = () => write(KEY, JSON.stringify(run));
-let cur = -1, endIO = null;
+let cur = -1, endIO = null, endT = 0;
 
 const quizOf = e => DATA[e.L.id].QUIZ[e.u];
 function score(e) {
@@ -7453,15 +8292,12 @@ function mark(box, e, i, k, animate) {
   why.hidden = false;
 }
 function quizStatus(box, e) {
-  const s = score(e), left = s.n - s.done;
-  box.querySelector('[data-qsc]').textContent = s.done ? s.ok + ' / ' + s.n + ' 정답' : s.n + '문항';
+  const s = score(e);
   box.querySelector('[data-retry]').hidden = !s.done;
-  const l = $('stage').querySelector('.left');
-  if (l) { l.textContent = run.quiz && left ? '이 화의 퀴즈가 ' + left + '문항 남았습니다. 안 풀고 넘어가도 됩니다.' : ''; l.hidden = !l.textContent; }
+  $('stage').querySelector('[data-qsum]').textContent = s.done ? s.ok + '/' + s.n + ' 정답' : '';
 }
 function renderQuiz(box, e) {
-  box.innerHTML = '<div class="quiz-h"><h4>' + ICON('pencil') + '개념 확인 퀴즈</h4><span class="lv">난이도 상</span><span class="sc" data-qsc></span></div>' +
-    quizOf(e).map((q, i) => '<div class="q" id="q' + (i + 1) + '" data-i="' + i + '"><div class="qn"><span>Q' + (i + 1) + '</span>' + starCtl(e.u + '-q' + (i + 1), 'Q' + (i + 1)) + '</div><div class="qt">' + q.q + '</div><ol class="opts">' +
+  box.innerHTML = quizOf(e).map((q, i) => '<div class="q" id="q' + (i + 1) + '" data-i="' + i + '"><div class="qn"><span>Q' + (i + 1) + '</span>' + starCtl(e.u + '-q' + (i + 1), 'Q' + (i + 1)) + '</div><div class="qt">' + q.q + '</div><ol class="opts">' +
       q.o.map((o, k) => '<li><button class="opt" type="button" data-k="' + k + '"><span class="m">' + MARK[k] + '</span><span>' + o + '</span></button></li>').join('') +
       '</ol><div class="why" hidden aria-live="polite"></div></div>').join('') +
     '<div class="quiz-f"><button class="btn" type="button" data-retry hidden>' + ICON('retry') + '다시 풀기</button></div>';
@@ -7479,34 +8315,29 @@ function bar() {
 function show(i, opt = {}) {
   cur = i;
   const e = EPS[i], L = e.L, nx = EPS[i + 1], stage = $('stage');
-  const node = $('t-' + e.id).content.cloneNode(true), unit = node.querySelector('.unit');
-  stage.classList.toggle('no-quiz', !run.quiz);
-  stage.innerHTML = '<div class="ep-body">' + (e.i === 0
-      ? '<div class="day-open"><div class="d">' + L.label + '<small>' + L.dow + '요일</small></div><h2>' + L.title + '</h2><p>' + L.meta + ' · ' + e.n + '화</p></div>' : '') +
-    '<div class="ep-top"><p><b>' + (i + 1) + '화</b> · ' + (e.i ? L.label + '<span class="hide-s"> ' + L.title + '</span> · ' : '') + (e.i + 1) + '/' + e.n + '</p>' +
-    '<label class="sw"><input type="checkbox" role="switch" id="qsw"' + (run.quiz ? ' checked' : '') + '>퀴즈 함께 풀기</label></div><div data-unit></div>' +
-    '<button type="button" class="go" id="go"><span>' + (nx
-      ? '<small>다음 화' + (nx.L !== L ? ' · ' + nx.L.label + ' ' + nx.L.dow + '요일 수업 시작' : '') + '</small><b>' + (i + 2) + '화. ' + nx.name + '</b>'
-      : '<small>마지막 화입니다</small><b>정주행 결과 보기</b>') + '</span>' + ICON('arrow') + '</button><p class="left"></p></div>';
+  if (opt.q) run.openQuiz = true;
+  stage.innerHTML = '<div class="ep-body">' +
+    (e.i === 0 ? '<div class="day-open"><b>' + L.label + ' ' + L.dow + '요일</b><span>' + L.title + '</span></div>' : '') +
+    '<article class="dg"><div class="dg-h"><div><p>' + (i + 1) + '화 · ' + L.label + ' 수업 ' + (e.i + 1) + '/' + e.n + '</p><h2 tabindex="-1">' + e.name + '</h2></div>' + starCtl(e.u, '이 화') + '</div>' +
+    '<div class="dg-b"></div>' +
+    '<details class="more" id="full"><summary>' + ICON('chev') + '자세히 보기</summary></details>' +
+    '<details class="more" id="qz"' + (run.openQuiz ? ' open' : '') + '><summary>' + ICON('chev') + '퀴즈 ' + quizOf(e).length + '문항<em data-qsum></em></summary><div class="quiz"></div></details></article>' +
+    '<div id="endmark"></div><button type="button" class="go" id="go"><span><small>' + (nx ? '다음 화' + (nx.L !== L ? ' · ' + nx.L.label + ' 수업 시작' : '') : '마지막 화입니다') + '</small><b>' +
+    (nx ? (i + 2) + '화. ' + nx.name : '정주행 결과 보기') + '</b></span>' + ICON('arrow') + '</button></div>';
 
-  const scope = e.i === 0 && $('s-' + L.id);
-  if (scope) { const s = scope.content.cloneNode(true); s.querySelector('details').open = false; stage.querySelector('.day-open').after(s); }
-  const h = unit.querySelector('h3'); h.tabIndex = -1;
-  const us = document.createElement('div'); us.className = 'u-stars'; us.innerHTML = '<span>중요도</span>' + starCtl(e.u, '이 화');
-  unit.querySelector('.unit-head').appendChild(us);
-  stage.querySelector('[data-unit]').replaceWith(node);
-
-  /* references to other units open the lesson page in a new tab, so the run keeps its place */
-  stage.querySelectorAll('a[href]').forEach(a => {
-    const r = a.getAttribute('href');
-    if (/^#u\d/.test(r)) a.href = L.href + r; else if (!LESSONS.some(x => r.split('#')[0] === x.href)) return;
-    a.target = '_blank'; a.rel = 'noopener';
+  stage.querySelector('.dg-b').appendChild($('d-' + e.id).content.cloneNode(true));
+  if (e.i === 0) { const s = $('s-' + L.id).content.cloneNode(true); s.querySelector('details').open = false; stage.querySelector('.day-open').after(s); }
+  const h = stage.querySelector('.dg-h h2');
+  dress(stage, L);
+  /* the full unit is only built when asked for */
+  $('full').addEventListener('toggle', () => {
+    const d = $('full'); if (!d || !d.open || d.dataset.in) return;
+    d.dataset.in = 1;
+    const t = $('t-' + e.id).content.cloneNode(true);
+    t.querySelector('.unit-head').remove(); t.querySelector('.quiz').remove();
+    d.appendChild(t); dress(d, L);
   });
-  stage.querySelectorAll('.fig svg[viewBox]').forEach(svg => {
-    const w = svg.viewBox.baseVal.width; if (w < 500) return;
-    const box = document.createElement('div'); box.className = 'fig-scroll';
-    svg.style.setProperty('--minw', Math.round(w * .9) + 'px'); svg.before(box); box.appendChild(svg);
-  });
+  $('qz').addEventListener('toggle', () => { const d = $('qz'); if (d && d.isConnected && run.openQuiz !== d.open) { run.openQuiz = d.open; save(); } });
   renderQuiz(stage.querySelector('.quiz'), e);
   paintStars(e);
 
@@ -7517,24 +8348,39 @@ function show(i, opt = {}) {
   bar();
 
   const q = opt.q && document.getElementById('q' + opt.q);
-  if (q && run.quiz) q.scrollIntoView({ block: 'start', behavior: 'instant' });
+  if (q) q.scrollIntoView({ block: 'start', behavior: 'instant' });
   else window.scrollTo({ top: opt.y || 0, behavior: 'instant' });
   if (!opt.y && !q) stage.firstElementChild.classList.add('enter');
   if (opt.focus) h.focus({ preventScroll: true });
   run.at = e.id; run.y = opt.y || 0; save();
 
-  /* reaching the end of an episode counts it as watched */
+  /* the end of the episode staying on screen for a moment counts as watched (flicking past does not) */
   if (endIO) endIO.disconnect();
+  clearTimeout(endT);
   endIO = new IntersectionObserver(es => {
-    if (es.some(x => x.isIntersecting)) { run.seen[e.id] = 1; save(); bar(); endIO.disconnect(); }
-  }, { threshold: .6 });
-  endIO.observe($('go'));
+    clearTimeout(endT);
+    if (es[es.length - 1].isIntersecting) endT = setTimeout(() => { run.seen[e.id] = 1; save(); bar(); endIO.disconnect(); }, 1200);
+  });
+  endIO.observe($('endmark'));
+}
+function dress(box, L) {
+  /* references to other units open the lesson page in a new tab, so the run keeps its place */
+  box.querySelectorAll('a[href]').forEach(a => {
+    const r = a.getAttribute('href');
+    if (/^#u\d/.test(r)) a.href = L.href + r; else if (!LESSONS.some(x => r.split('#')[0] === x.href)) return;
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  box.querySelectorAll('.fig svg[viewBox]').forEach(svg => {
+    const w = svg.viewBox.baseVal.width; if (w < 500 || svg.closest('.fig-scroll')) return;
+    const f = document.createElement('div'); f.className = 'fig-scroll';
+    svg.style.setProperty('--minw', Math.round(w * .9) + 'px'); svg.before(f); f.appendChild(svg);
+  });
 }
 
 /* ---------- after the last episode ---------- */
 function finish() {
   cur = TOTAL;
-  if (endIO) endIO.disconnect();
+  clearTimeout(endT); if (endIO) endIO.disconnect();
   const seen = bar(), un = EPS.findIndex(e => !run.seen[e.id]);
   let done = 0, ok = 0, all = 0; const wrong = [];
   const rows = LESSONS.map(L => {
@@ -7587,7 +8433,7 @@ document.addEventListener('keydown', ev => {
 
 $('stage').addEventListener('click', ev => {
   const jump = ev.target.closest('[data-go]');
-  if (jump) { if (jump.dataset.q && !run.quiz) { run.quiz = true; } return go(+jump.dataset.go, { q: jump.dataset.q, focus: 1 }); }
+  if (jump) return go(+jump.dataset.go, { q: jump.dataset.q, focus: 1 });
   if (ev.target.closest('#go')) { run.seen[EPS[cur].id] = 1; save(); return go(cur + 1, { focus: 1 }); }
   const e = EPS[cur]; if (!e) return;
   const sb = ev.target.closest('.sb');
@@ -7605,12 +8451,6 @@ $('stage').addEventListener('click', ev => {
   (st[e.u] = st[e.u] || {})[i] = k;
   write(e.L.quizKey, JSON.stringify(st)); mark(box, e, i, k, true); quizStatus(box, e);
 });
-$('stage').addEventListener('change', ev => {
-  if (ev.target.id !== 'qsw') return;
-  run.quiz = ev.target.checked; save();
-  $('stage').classList.toggle('no-quiz', !run.quiz);
-  quizStatus($('stage').querySelector('.quiz'), EPS[cur]);
-});
 
 /* ---------- list ---------- */
 const list = $('list');
@@ -7619,7 +8459,7 @@ function paintList() {
   EPS.forEach((e, i) => {
     if (e.L !== L) { L = e.L; h += '<h3>' + L.label + ' ' + L.dow + ' · ' + L.title + '</h3>'; }
     const s = score(e);
-    h += '<button type="button" class="ep' + (run.seen[e.id] ? ' seen' : '') + '" data-i="' + i + '"' + (i === cur ? ' aria-current="true"' : '') + '><span>' + (i + 1) + '</span><span>' + e.name + '</span><em>' + (s.done ? s.ok + '/' + s.n : '') + '</em><span class="ck"' + (run.seen[e.id] ? ' role="img" aria-label="봤음"' : '') + '></span></button>';
+    h += '<button type="button" class="ep' + (run.seen[e.id] ? ' seen' : '') + '" data-i="' + i + '"' + (i === cur ? ' aria-current="true"' : '') + '><span>' + (i + 1) + '</span><span>' + e.name + (e.tag ? '<span class="tg">' + e.tag + '</span>' : '') + '</span><em>' + (s.done ? s.ok + '/' + s.n : '') + '</em><span class="ck"' + (run.seen[e.id] ? ' role="img" aria-label="봤음"' : '') + '></span></button>';
   });
   $('eps').innerHTML = h;
   $('epsN').textContent = TOTAL + '화 중 ' + EPS.filter(e => run.seen[e.id]).length + '화 봄';

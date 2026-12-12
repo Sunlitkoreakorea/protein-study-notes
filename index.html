@@ -552,7 +552,7 @@ function renderRun() {
   a.href = RUN.href;
   a.innerHTML = '<div><h2>정주행</h2><p>' + (st.at === 'end' ? n + '화 중 ' + done + '화를 봤습니다.'
       : i >= 0 ? (i + 1) + '화. ' + RUN.eps[i][1] + '까지 왔습니다. ' + n + '화 중 ' + done + '화를 봤습니다.'
-      : LESSONS[0].label + '부터 ' + LESSONS[LESSONS.length - 1].label + '까지 전 범위 ' + n + '화를 처음부터 순서대로 봅니다.') + '</p>' +
+      : LESSONS[0].label + '부터 ' + LESSONS[LESSONS.length - 1].label + '까지 전 범위를 핵심만 요약한 ' + n + '화입니다.') + '</p>' +
     (done ? '<div class="rp"><i style="--p:' + (done / n) + '"></i></div>' : '') + '</div>' +
     '<span class="rg">' + (st.at === 'end' ? '결과 보기' : i >= 0 ? '이어보기' : '1화부터 시작') + ICON('arrow') + '</span>';
 }
