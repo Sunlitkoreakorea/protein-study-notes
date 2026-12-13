@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>표 암기 · 세포생물학</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d7a5a'/%3E%3Ccircle cx='12.5' cy='13' r='4.5' fill='white'/%3E%3Ccircle cx='21' cy='20.5' r='5' fill='white' fill-opacity='.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f5f0; --card:#ffffff; --ink:#17201b; --muted:#56675d; --line:#dde3dc; --line-2:#e9ede7;
+  --brand:#1d7a5a; --brand-ink:#0f4d39; --brand-soft:#e1f2ea;
+  --star:#c8372d; --star-soft:#fde8e5;
+  --warn:#7a5200; --warn-soft:#fcf1d8; --warn-line:#eed592;
+  --info:#1f5f99; --info-soft:#e7f0fa; --info-line:#c3d9ef;
+  --note:#6b3fa0; --note-soft:#f2eafa; --note-line:#dac8ee;
+  --ok:#17703a; --ok-soft:#e2f4e8; --bad:#b3261e; --bad-soft:#fbe7e5;
+  --quiz-bg:#f7f9f4;
+  --gold:#b07c08; --gold-soft:#fcf3dc;
+  --svg-a:#a8d6c3; --svg-b:#5fa98a; --svg-c:#e9b44c; --svg-d:#d9695f; --svg-e:#6d9bd1; --svg-line:#6c7b72;
+  --shadow:0 1px 2px rgba(20,40,30,.05),0 20px 44px -26px rgba(20,40,30,.22);
+  --sel:rgba(29,122,90,.2);
+  --m-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E");
+  --m-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --m-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1412; --card:#171e1b; --ink:#e7ede9; --muted:#9fb2a7; --line:#29342f; --line-2:#212a26;
+    --brand:#52c79c; --brand-ink:#aeeed6; --brand-soft:#16302a;
+    --star:#ff8d7e; --star-soft:#3a1e1b;
+    --warn:#f0c76a; --warn-soft:#2f260f; --warn-line:#56461a;
+    --info:#8fc2f0; --info-soft:#13263a; --info-line:#24475f;
+    --note:#cbabf0; --note-soft:#251b36; --note-line:#44335f;
+    --ok:#72dd99; --ok-soft:#13301f; --bad:#ff968c; --bad-soft:#3a1d1a;
+    --quiz-bg:#131a17;
+    --gold:#f2c14e; --gold-soft:#2f2710;
+    --svg-a:#2f6b57; --svg-b:#52c79c; --svg-c:#d2a13c; --svg-d:#e0786d; --svg-e:#6aa0dc; --svg-line:#8fa398;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 20px 44px -26px rgba(0,0,0,.7);
+    --sel:rgba(82,199,156,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1412; --card:#171e1b; --ink:#e7ede9; --muted:#9fb2a7; --line:#29342f; --line-2:#212a26;
+  --brand:#52c79c; --brand-ink:#aeeed6; --brand-soft:#16302a;
+  --star:#ff8d7e; --star-soft:#3a1e1b;
+  --warn:#f0c76a; --warn-soft:#2f260f; --warn-line:#56461a;
+  --info:#8fc2f0; --info-soft:#13263a; --info-line:#24475f;
+  --note:#cbabf0; --note-soft:#251b36; --note-line:#44335f;
+  --ok:#72dd99; --ok-soft:#13301f; --bad:#ff968c; --bad-soft:#3a1d1a;
+  --quiz-bg:#131a17;
+  --gold:#f2c14e; --gold-soft:#2f2710;
+  --svg-a:#2f6b57; --svg-b:#52c79c; --svg-c:#d2a13c; --svg-d:#e0786d; --svg-e:#6aa0dc; --svg-line:#8fa398;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 20px 44px -26px rgba(0,0,0,.7);
+  --sel:rgba(82,199,156,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px;scrollbar-color:var(--line) transparent;color-scheme:light dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16.5px/1.8 "Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  letter-spacing:-.006em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+::selection{background:var(--sel)}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:8px}
+a{color:var(--brand);text-decoration:none;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+.i{width:1.12em;height:1.12em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.i.fill{fill:currentColor;stroke:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- layout ---------- */
+.topbar{display:none}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:30px 16px 28px 24px;border-right:1px solid var(--line);scrollbar-width:thin}
+.side .course{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 3px}
+.side h1{font-size:17px;line-height:1.4;margin:0 0 18px;letter-spacing:-.025em;font-weight:750}
+.progress{margin:0 0 14px;padding:13px 14px 12px;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.progress .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.progress .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line-2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:100%;background:var(--brand);transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.grp{font-size:12px;font-weight:700;color:var(--muted);margin:20px 0 6px 10px}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;color:var(--ink);font-size:14.3px;line-height:1.4;transition:background .15s}
+.toc a:hover{background:var(--line-2)}
+.toc a.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:650}
+.toc .n{flex:none;width:23px;height:23px;border-radius:7px;background:var(--line-2);display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.toc a.on .n{background:var(--brand);color:#fff}
+.toc .t{flex:1}
+.toc .sc{flex:none;font-size:11.5px;font-weight:700;color:var(--muted);min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.toc .sc.done{color:var(--ok)}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--ink);transition:border-color .15s,color .15s}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.side .icon-btn{margin:22px 0 0 4px}
+main{padding:44px 40px 140px;min-width:0}
+.wrap{max-width:800px;margin:0 auto}
+
+/* ---------- hero ---------- */
+.hero{padding:10px 0 30px}
+.hero h2{font-size:clamp(32px,4.6vw,50px);line-height:1.16;margin:0 0 14px;letter-spacing:-.04em;font-weight:820;text-wrap:balance}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);margin:0 0 18px}
+.hero .meta span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:middle;margin-right:14px;opacity:.6}
+.hero .intro{margin:0;color:var(--ink);opacity:.86;max-width:60ch;font-size:16.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:550;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.chip.gold{color:var(--ink);background:var(--gold-soft);border-color:transparent}
+.chip.gold .i{color:var(--gold)}
+.chip.red{color:var(--star);background:var(--star-soft);border-color:transparent}
+.chip.warn{color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}
+.chip.note{color:var(--note);background:var(--note-soft);border-color:var(--note-line)}
+.chip.info{color:var(--info);background:var(--info-soft);border-color:var(--info-line)}
+
+details.scope{border:1px solid var(--line);border-radius:18px;background:var(--card);margin:0 0 40px}
+details.scope>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 20px;font-weight:700;font-size:15.5px}
+details.scope>summary::-webkit-details-marker{display:none}
+details.scope>summary .i{color:var(--brand);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.scope[open]>summary .i.chev{transform:rotate(90deg)}
+details.scope>summary small{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+details.scope>div{padding:0 22px 18px;font-size:15.3px}
+details.scope ul{margin:0;padding-left:20px}
+details.scope li{margin:6px 0}
+details.scope li::marker{color:var(--brand)}
+
+/* ---------- units ---------- */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin:0 0 44px;overflow:hidden}
+.unit-head{display:flex;gap:18px;align-items:flex-start;padding:32px 34px 8px}
+.unit-head .no{flex:none;width:44px;height:44px;border-radius:13px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;margin-top:2px}
+.unit-head h3{margin:0;font-size:clamp(22px,2.7vw,28px);line-height:1.3;letter-spacing:-.035em;font-weight:780;text-wrap:balance}
+.unit-head .lead{margin:8px 0 0;color:var(--muted);font-size:15.4px;line-height:1.7}
+.body{padding:4px 34px 28px}
+.body h4{font-size:17.5px;margin:34px 0 10px;display:flex;align-items:center;gap:9px;letter-spacing:-.025em;font-weight:720}
+.body h4::before{content:"";width:5px;height:17px;border-radius:3px;background:var(--brand);flex:none}
+.body p{margin:9px 0}
+.body ul,.body ol{margin:9px 0;padding-left:22px}
+.body li{margin:6px 0}
+.body li::marker{color:var(--brand)}
+.mk{font-style:normal;background:linear-gradient(transparent 60%,var(--star-soft) 60%);box-shadow:inset 0 -2px 0 var(--star);padding:0 1px}
+b.k{color:var(--brand-ink);font-weight:720}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace;background:var(--brand-soft);padding:1px 6px;border-radius:6px}
+
+.co{border-radius:14px;padding:14px 18px;margin:20px 0;border:1px solid;font-size:15.3px;line-height:1.75}
+.co>b:first-child{display:flex;align-items:center;gap:7px;font-size:13.2px;font-weight:720;margin-bottom:4px;letter-spacing:0}
+.co.lecture{background:var(--info-soft);border-color:var(--info-line)}
+.co.lecture>b:first-child{color:var(--info)}
+.co.warn{background:var(--warn-soft);border-color:var(--warn-line)}
+.co.warn>b:first-child{color:var(--warn)}
+.co.note{background:var(--note-soft);border-color:var(--note-line)}
+.co.note>b:first-child{color:var(--note)}
+.co.core{background:var(--brand-soft);border-color:transparent}
+.co.core>b:first-child{color:var(--brand-ink)}
+.co p{margin:5px 0}.co ul{margin:5px 0}
+
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.62;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+thead th{background:var(--brand-soft);color:var(--brand-ink);font-weight:700;font-size:13.5px;white-space:nowrap;border-bottom-color:var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{font-weight:650;background:color-mix(in srgb,var(--brand-soft) 40%,transparent);white-space:nowrap}
+
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:16px 0}
+.flow .st{flex:1 1 118px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.flow .st b{display:block;font-size:12px;color:var(--brand);margin-bottom:2px}
+.flow .ar{align-self:center;color:var(--muted);font-weight:700}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin:16px 0}
+.map a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink);font-size:14.2px;line-height:1.45;transition:border-color .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.map a:hover{border-color:var(--brand);transform:translateY(-1px)}
+.map a b{display:block;color:var(--brand);font-size:12px}
+.fig{margin:22px 0;padding:18px 12px 12px;text-align:center;background:var(--bg);border-radius:16px}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:13.2px;color:var(--muted);margin-top:8px;line-height:1.55}
+.svg-t{fill:var(--ink);font:600 13px "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif}
+.svg-s{fill:var(--muted);font:500 11.5px "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif}
+.svg-line{stroke:var(--svg-line);fill:none;stroke-width:1.6}
+.svg-a{fill:var(--svg-a)}.svg-b{fill:var(--svg-b)}.svg-c{fill:var(--svg-c)}.svg-d{fill:var(--svg-d)}.svg-e{fill:var(--svg-e)}
+.svg-bg{fill:var(--bg)}
+.sf-n{fill:var(--card);stroke:var(--svg-line);stroke-width:1.4}
+.sf-a{fill:var(--brand-soft);stroke:var(--svg-b);stroke-width:1.6}
+.sf-c{fill:var(--warn-soft);stroke:var(--svg-c);stroke-width:1.6}
+.sf-d{fill:var(--bad-soft);stroke:var(--svg-d);stroke-width:1.6}
+.sf-e{fill:var(--info-soft);stroke:var(--svg-e);stroke-width:1.4}
+.fig.overview{background:var(--card);border:1px solid var(--line);margin:0 0 44px;padding:22px 22px 14px}
+.ov{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;text-align:left}
+.ov-h{margin:0 0 12px;font-weight:760;font-size:15.5px;letter-spacing:-.025em}
+.ov-h small{display:block;font-weight:500;color:var(--muted);font-size:12.8px;letter-spacing:0;margin-top:1px}
+.ov-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px}
+.ov-l{flex:0 0 122px;font-size:12.8px;font-weight:650;color:var(--muted)}
+.ov-s .ov-l{flex-basis:100%}
+.ov a{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 5px;border-radius:9px;background:var(--brand-soft);color:var(--brand-ink);font-size:13.6px;font-weight:620;line-height:1.5;transition:background .15s}
+.ov a:hover{background:color-mix(in srgb,var(--brand) 22%,var(--brand-soft))}
+.ov a b{display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:6px;background:var(--brand);color:#fff;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.ov-note{font-size:12.8px;color:var(--muted)}
+.ov-ar{position:relative;height:30px;margin:-4px 0 4px;padding-left:30px;display:flex;align-items:center;font-size:12.5px;color:var(--muted)}
+.ov-ar::before{content:"";position:absolute;left:19px;top:2px;width:2px;height:19px;background:var(--svg-line)}
+.ov-ar::after{content:"";position:absolute;left:15px;top:20px;border:5px solid transparent;border-top:7px solid var(--svg-line);border-bottom:0}
+.fig-scroll{overflow-x:auto;scrollbar-width:thin}
+
+details.slides{margin:0 34px 28px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+details.slides>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px 16px;font-weight:650;font-size:15px}
+details.slides>summary::-webkit-details-marker{display:none}
+details.slides>summary .i{color:var(--brand);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.slides[open]>summary .i.chev{transform:rotate(90deg)}
+details.slides>summary small{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:2px 14px 14px}
+.sthumb{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.sthumb:hover{border-color:var(--brand);transform:translateY(-1px)}
+.sthumb img{display:block;width:100%;height:auto}
+.sthumb span{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.62);color:#fff;border-radius:6px;padding:1px 7px}
+dialog.lb{padding:0;border:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible}
+dialog.lb::backdrop{background:rgba(8,12,10,.84)}
+dialog.lb img{display:block;max-width:96vw;max-height:84vh;width:auto;height:auto;border-radius:10px;background:#fff;margin:0 auto}
+.lb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:12px;color:#fff;font-size:13.5px}
+.lb-bar button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:6px 13px;cursor:pointer;font-size:13px}
+.lb-bar button:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- quiz ---------- */
+.quiz{border-top:1px solid var(--line);background:var(--quiz-bg);padding:28px 34px 30px}
+.quiz-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px}
+.quiz-h h4{margin:0;font-size:18px;letter-spacing:-.025em;display:flex;align-items:center;gap:8px}
+.quiz-h h4 .i{color:var(--brand)}
+.lv{font-size:11.5px;font-weight:750;color:#fff;background:var(--star);border-radius:6px;padding:2px 8px}
+.quiz-h .sc{margin-left:auto;font-weight:750;color:var(--brand-ink);font-size:14.5px;font-variant-numeric:tabular-nums}
+.quiz-sub{font-size:13.6px;color:var(--muted);margin:0 0 16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;margin:14px 0;transition:border-color .3s}
+.q.is-ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.q.is-no{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.q .qn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px -8px 2px 0;font-size:12.5px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.q .qt{font-weight:620;line-height:1.72;font-size:16.2px}
+.q .qt ul{font-weight:450;margin:10px 0 2px;padding:10px 14px;list-style:none;background:var(--bg);border-radius:12px;font-size:15.4px}
+.q .qt li{margin:3px 0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:flex;align-items:flex-start;gap:10px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;line-height:1.6;font-size:15.3px;transition:border-color .15s,background .15s,opacity .2s}
+.opt:hover:not(:disabled){border-color:var(--brand);background:color-mix(in srgb,var(--brand-soft) 45%,var(--card))}
+.opt:active:not(:disabled){transform:translateY(1px)}
+.opt .m{flex:none;font-weight:800;color:var(--muted);min-width:20px}
+.opt>span:last-child{flex:1}
+.opt:disabled{cursor:default}
+.opt.right,.opt.wrong{padding-right:12px}
+.opt.right::after,.opt.wrong::after{content:"";flex:none;width:18px;height:18px;margin-top:3px;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .m{color:var(--ok)}
+.opt.right::after{background:var(--ok);-webkit-mask-image:var(--m-check);mask-image:var(--m-check)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .m{color:var(--bad)}
+.opt.wrong::after{background:var(--bad);-webkit-mask-image:var(--m-x);mask-image:var(--m-x)}
+.opt.dim{opacity:.55}
+.why{margin-top:14px;padding:13px 16px;border-radius:12px;font-size:15px;line-height:1.75;background:var(--bg)}
+.why.ok{background:var(--ok-soft)}.why.no{background:var(--bad-soft)}
+.why b.v{display:flex;align-items:center;gap:6px;font-size:13.6px;margin-bottom:3px}
+.why.ok b.v{color:var(--ok)}.why.no b.v{color:var(--bad)}
+@media (prefers-reduced-motion:no-preference){
+  .why.pop{animation:reveal .42s cubic-bezier(.16,1,.3,1)}
+  .opt.right.pop::after,.opt.wrong.pop::after{animation:stamp .36s cubic-bezier(.16,1,.3,1)}
+}
+@keyframes reveal{from{opacity:.25;transform:translateY(-6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@keyframes stamp{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.quiz-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;font-size:14px;color:var(--muted)}
+.quiz-f .next{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14.2px;padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--brand-ink)}
+.quiz-f .next:hover{border-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 13px;cursor:pointer;font-size:13.5px;font-weight:600}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ---------- summary ---------- */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px 34px}
+.sum h3{margin:0 0 4px;font-size:26px;letter-spacing:-.035em}
+.big{font-size:52px;font-weight:820;color:var(--brand);letter-spacing:-.04em;line-height:1.05;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.srow{display:grid;grid-template-columns:30px 1fr 64px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14.6px}
+.srow:last-child{border-bottom:0}
+.srow .bar{margin:5px 0 0}
+.wrongs{margin-top:28px}
+.wrongs h4{margin:0 0 8px;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.wrongs h4 .i{color:var(--bad)}
+.wrongs p{margin:0;color:var(--muted);font-size:14.5px}
+.wrongs a{display:flex;gap:12px;align-items:baseline;padding:10px 12px;margin:0 -12px;border-radius:10px;color:var(--ink);font-size:14.6px;line-height:1.55}
+.wrongs a:hover{background:var(--bg)}
+.wrongs a b{flex:none;color:var(--bad);font-size:12.5px;min-width:76px;font-variant-numeric:tabular-nums}
+
+/* ---------- personal star system ---------- */
+.stars{display:inline-flex;align-items:center}
+.sb{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);opacity:.5;transition:opacity .15s,color .15s,transform .18s cubic-bezier(.16,1,.3,1)}
+.sb .i{width:18px;height:18px;stroke-width:1.7}
+.sb:hover{opacity:1;color:var(--gold);transform:scale(1.14)}
+.sb.on{opacity:1;color:var(--gold)}
+.sb.on .i{fill:currentColor}
+.u-stars{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding-top:2px}
+.u-stars>span:first-child{font-size:11.5px;font-weight:650;color:var(--muted);padding-right:6px}
+.unit-head>div:not(.u-stars){flex:1;min-width:0}
+.starbox{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.starbox .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.starbox .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.star-toggle{width:100%;justify-content:center;margin-top:9px}
+.star-toggle .i{color:var(--gold)}
+.star-toggle[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
+.star-toggle:disabled{opacity:.5;cursor:not-allowed}
+.star-toggle:disabled:hover{border-color:var(--line);color:var(--ink)}
+.toc .stv{flex:none;display:inline-flex;color:var(--gold)}
+.toc .stv .i{width:11px;height:11px}
+.star-bar{position:sticky;top:14px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:11px 14px;margin:0 0 26px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--gold);box-shadow:var(--shadow);font-weight:650;font-size:14.5px}
+.star-bar[hidden]{display:none}
+.star-bar>.i{color:var(--gold)}
+.star-bar #starRetry{margin-left:auto}
+.star-bar .btn:disabled{opacity:.5;cursor:not-allowed}
+body.star-only .hero,body.star-only details.scope,body.star-only .fig.overview{display:none}
+body.star-only .unit:not(.has-star){display:none}
+body.star-only .unit:not(.u-star)>.body,body.star-only .unit:not(.u-star)>details.slides{display:none}
+body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
+.starlist h4 .i{color:var(--gold)}
+.starlist a b{color:var(--ink)}
+.starlist .lvs{display:inline-flex;color:var(--gold);margin-right:6px;vertical-align:-1px}
+.starlist .lvs .i{width:11px;height:11px}
+
+/* ---------- exam-prep hub link & date tag ---------- */
+.hub-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;padding:5px 11px 5px 7px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--brand-ink);font-size:12.8px;font-weight:650;transition:border-color .15s}
+.hub-link:hover{border-color:var(--brand)}
+.hub-link .i{transform:rotate(180deg);color:var(--brand)}
+.dtag{display:inline-flex;align-items:center;padding:1px 9px;border-radius:99px;background:var(--brand-soft);color:var(--brand-ink);font-weight:700}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  html{scroll-padding-top:72px}
+  .layout{display:block}
+  .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:12px;padding:10px 16px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar b{font-size:14.5px;flex:1;line-height:1.35;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+  .topbar .tb-prog{font-size:12.5px;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+  .side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:40;height:auto;background:var(--card);transform:translateX(-102%);transition:transform .32s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow);border-right:1px solid var(--line)}
+  body.nav-open .side{transform:none}
+  .scrim{display:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.36)}
+  main{padding:26px 16px 100px}
+  .hero{padding-top:4px}
+  .unit{border-radius:18px;margin-bottom:30px}
+  .unit-head{padding:22px 18px 4px;gap:13px}
+  .unit-head .no{width:38px;height:38px;font-size:15px;border-radius:11px}
+  .body{padding:2px 18px 20px}
+  .quiz{padding:20px 14px 22px}
+  .q{padding:15px 14px 16px}
+  .fig{margin:18px -6px;padding:14px 6px 10px}
+  .sum{padding:24px 18px}
+  .quiz-f .next{margin-left:0}
+  details.slides{margin:0 18px 20px}
+  .sgrid{grid-template-columns:1fr 1fr;padding:2px 10px 10px;gap:8px}
+  .fig.overview{padding:16px 12px 10px}
+  .ov{grid-template-columns:1fr;gap:14px}
+  .unit-head{flex-wrap:wrap}
+  .u-stars{order:3;flex-basis:100%;flex-direction:row;align-items:center;gap:4px;padding:0 0 0 51px;margin-top:-6px}
+  .star-bar{position:static}
+}
+@media (max-width:640px){
+  .fig-scroll svg{min-width:var(--minw)}
+  .fig-scroll+figcaption::before{content:"좌우로 밀어 보기 · ";color:var(--brand);font-weight:650}
+}
+@media print{.side,.topbar,.quiz,.scope,.u-stars,.star-bar{display:none}.layout{display:block}.unit{box-shadow:none;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.2-4.7A8 8 0 1 1 20.5 11.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-2.9L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.2"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19.2 8.8a2.3 2.3 0 0 0-3.2-3.2L4.8 16.8 4 20z"/><path d="m14.5 7 3 3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v1.9M12 19.3v1.9M5.5 5.5l1.3 1.3M17.2 17.2l1.3 1.3M2.8 12h1.9M19.3 12h1.9M5.5 18.5l1.3-1.3M17.2 6.8l1.3-1.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.8h3.8"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4.5"/><path d="M5 4.5h11l-2 4 2 4H5"/></symbol>
+</svg>
+<style>
+/* 표 암기: the tables of the handwritten notes with blanks. Top bar, buttons and rows look the same as on the quiz page. */
+.k [hidden]{display:none!important}
+.kb{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.kb-in{max-width:808px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:8px}
+.kb-t{flex:1;min-width:0;margin:0;padding:0 6px;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.kb-t b{font-size:15.5px;font-weight:780;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kb-t span{overflow:hidden;text-overflow:ellipsis;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kb .icon-btn{min-height:40px;margin:0;white-space:nowrap}
+.kb .sq{width:40px;padding:0;justify-content:center}
+.kb .back .i{transform:scaleX(-1)}
+.kb-bar{height:3px;background:var(--line-2)}
+.kb-bar i{display:block;height:100%;background:var(--brand);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.km{max-width:808px;margin:0 auto;padding:30px 24px 60px}
+.km h1{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.2;letter-spacing:-.04em;font-weight:820;text-wrap:balance}
+.km .lead{margin:8px 0 0;font-size:15.5px;line-height:1.65;color:var(--muted)}
+.go{width:100%;display:flex;align-items:center;gap:14px;margin-top:24px;padding:15px 20px;border:0;border-radius:16px;background:var(--brand);color:var(--card);text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.go:active{transform:translateY(1px)}
+.go:disabled{background:var(--line);color:var(--muted);cursor:default}
+.go span{flex:1;min-width:0}
+.go small{display:block;font-size:13.5px;font-weight:600;line-height:1.45;font-variant-numeric:tabular-nums}
+.go b{display:block;font-size:18px;line-height:1.4;letter-spacing:-.025em;font-weight:770;font-variant-numeric:tabular-nums}
+.go .i{width:22px;height:22px;flex:none}
+.kn{position:sticky;bottom:0;z-index:15;display:flex;gap:10px;margin:0 -24px;padding:14px 24px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 14px)}
+.kn button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:15.5px;font-weight:700;cursor:pointer}
+.kn button:hover:not(:disabled){border-color:var(--brand)}
+.kn button:disabled{opacity:.4;cursor:default}
+.kn .fw{flex:1}
+.kn .fw.on{border-color:var(--brand);background:var(--brand);color:var(--card)}
+.kn .bw .i{transform:scaleX(-1)}
+.pn{margin-top:18px;padding:2px 24px 18px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.two{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.two .btn{min-height:46px;padding:0 18px;border-radius:12px;font-size:15px}
+.nt{width:100%;display:flex;align-items:center;gap:14px;margin-top:14px;padding:13px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:left;cursor:pointer}
+.nt:hover{border-color:var(--brand)}
+.nt span{flex:1;min-width:0}
+.nt b{display:block;font-size:17px;line-height:1.4;letter-spacing:-.025em;font-weight:760}
+.nt small{display:block;font-size:14px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+.nt .i{flex:none;color:var(--brand)}
+.el{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;padding:13px 4px;border:0;border-top:1px solid var(--line-2);background:none;text-align:left;font-size:16px;line-height:1.5;cursor:pointer}
+.el:first-child,h2 + .el{border-top:0}
+.el b{font-weight:700;letter-spacing:-.015em}
+.el:hover b{color:var(--brand)}
+.el i{font-style:normal;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums}
+.el small{grid-column:2;font-size:13.5px;color:var(--muted)}
+.el em{grid-column:3;grid-row:1/3;font-style:normal;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.el em.f{color:var(--ok)}
+.el em.l{color:var(--bad)}
+@media (prefers-reduced-motion:no-preference){.enter{animation:kin .26s cubic-bezier(.16,1,.3,1)}}
+@keyframes kin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* list of tables */
+.day{margin:24px 0 8px;font-size:15px;font-weight:740;letter-spacing:-.02em}
+.day + .pn{margin-top:0;padding:0 20px}
+.tl{grid-template-columns:minmax(0,1fr) auto;min-height:50px;padding:11px 2px}
+.tl em{grid-column:2;grid-row:1}
+.tl .i{width:15px;height:15px;margin:-2px 0 0 6px;vertical-align:middle;color:var(--star)}
+/* one table */
+.tt{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0}
+.km .tt h1{font-size:clamp(23px,3.6vw,30px);line-height:1.3;letter-spacing:-.035em;font-weight:800}
+.tt span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tt .i{width:17px;height:17px;vertical-align:-2px;color:var(--star)}
+.tw{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.tw table{width:100%;min-width:0;margin:0;border-collapse:separate;border-spacing:0;font-size:15.5px;line-height:2.05;font-variant-numeric:tabular-nums}
+.tw th,.tw td{padding:10px 14px;border:0;border-top:1px solid var(--line-2);background:var(--card);text-align:left;vertical-align:top;white-space:normal;word-break:keep-all;overflow-wrap:break-word}
+.tw thead th{border-top:0;font-size:14px;line-height:1.5;font-weight:720;color:var(--muted)}
+.tw tbody th{font-weight:720;line-height:1.75}
+.tw th:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line-2)}
+.tw .c4{min-width:660px}
+.tw .c5{min-width:780px}
+/* a blank keeps the width of its answer, so nothing moves when it opens */
+.bk{padding:4px 7px 5px;border-radius:7px;font:inherit;font-weight:680;letter-spacing:inherit;text-align:left;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.bk.h{background:var(--brand-soft);box-shadow:inset 0 -2px 0 var(--brand);color:transparent;-webkit-user-select:none;user-select:none}
+.bk.h:hover{background:color-mix(in srgb,var(--brand) 24%,var(--card))}
+.bk.r{background:var(--bad-soft);box-shadow:inset 0 -2px 0 var(--bad);color:transparent;-webkit-user-select:none;user-select:none}
+.bk.o{background:var(--ok-soft);color:var(--ok)}
+.bk.x{background:var(--bad-soft);color:var(--bad);text-decoration:underline wavy 1px;text-underline-offset:4px}
+.peek .bk.h{color:var(--brand-ink)}
+.peek .bk.r{color:var(--bad)}
+.bk:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.cm{margin:12px 2px 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.stt{margin:16px 2px 0;font-size:15px;font-weight:660;font-variant-numeric:tabular-nums}
+.how{margin:4px 2px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.two .btn[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.src{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;font-size:14.5px;font-weight:660}
+.src .i{width:15px;height:15px}
+@media (max-width:640px){
+  .kb-in{padding:7px 10px;gap:6px}
+  .km{padding:16px 12px 40px}
+  .km.st{padding-top:24px}
+  .day + .pn{padding:0 14px}
+  .tw table{font-size:14.8px}
+  .tw th,.tw td{padding:9px 9px}
+  .tw thead th{font-size:13.2px}
+  .tw th:first-child{max-width:104px}
+  .bk{padding:4px 5px 5px}
+  .kn{margin:0 -12px;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+}
+</style>
+<div class="k">
+  <header class="kb">
+    <div class="kb-in">
+      <a class="icon-btn sq back" id="home" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="kb-t"><b id="kbN"></b><span id="kbT"></span></p>
+      <button class="icon-btn sq" id="themeBtn" type="button"></button>
+    </div>
+    <div class="kb-bar"><i id="kbBar"></i></div>
+  </header>
+  <main class="km" id="stage"></main>
+</div>
+<script>
+const LESSONS = [{"id": "ch4", "label": "11/3", "dow": "화", "title": "단백질의 기능 조절과 연구방법", "meta": "4차시 ③ · CH4 단백질의 구조와 기능", "quizKey": "cellbio-ch4-3-quiz-v1", "starKey": "cellbio-ch4-3-stars-v1", "href": "ch4.html"}, {"id": "ch5", "label": "11/4", "dow": "수", "title": "핵과 리보솜", "meta": "5차시 · 세포소기관 ① 핵 ② 라이보솜", "quizKey": "cellbio-ch5-quiz-v1", "starKey": "cellbio-ch5-stars-v1", "href": "ch5.html"}, {"id": "ch5b", "label": "11/10", "dow": "화", "title": "소포체 · 골지체 · 엔도솜 · 수송소낭", "meta": "5차시 이어서 · 세포소기관 ③~⑥", "quizKey": "cellbio-ch5b-quiz-v1", "starKey": "cellbio-ch5b-stars-v1", "href": "ch5b.html"}, {"id": "ch6", "label": "11/11", "dow": "수", "title": "세포막의 지질", "meta": "6차시 · 막구조 ① 지질 (+ 5차시 정정)", "quizKey": "cellbio-ch6-quiz-v1", "starKey": "cellbio-ch6-stars-v1", "href": "ch6.html"}, {"id": "ch6b", "label": "11/17", "dow": "화", "title": "막단백질과 세포막의 특성", "meta": "6차시 이어서 · 막구조 ② 막단백질 ③ 세포막의 특성", "quizKey": "cellbio-ch6b-quiz-v1", "starKey": "cellbio-ch6b-stars-v1", "href": "ch6b.html"}, {"id": "ch7", "label": "11/24", "dow": "화", "title": "세포막을 통과하는 수송", "meta": "7차시 · CH12 세포막을 통과하는 수송", "quizKey": "cellbio-ch7-quiz-v1", "starKey": "cellbio-ch7-stars-v1", "href": "ch7.html"}, {"id": "ch11", "label": "12/1", "dow": "화", "title": "소낭 수송과 GPCR 신호전달", "meta": "7차시 ② 세포내섭취와 세포외배출 · 11차시 세포의 신호전달 ① 일반원리 ② GPCR", "quizKey": "cellbio-ch11-quiz-v1", "starKey": "cellbio-ch11-stars-v1", "href": "ch11.html"}, {"id": "ch11b", "label": "12/2", "dow": "수", "title": "RTK와 학기 총정리", "meta": "11차시 ③ 효소 연계 수용체 · 마지막 진도 총정리", "quizKey": "cellbio-ch11b-quiz-v1", "starKey": "cellbio-ch11b-stars-v1", "href": "ch11b.html"}];
+const TABLES = [{"id": "phos", "l": "ch4", "u": "u4", "t": "단백질 인산화와 광·산화적 인산화", "s": 0, "head": ["", "단백질 인산화", "광·산화적 인산화"], "rows": [[["무엇에 인산기를"], [["단백질"]], [["ADP → ATP 합성"]]], [["에너지 출처"], [["ATP의 인산기"], " 사용"], [["양성자 농도 기울기"]]], [["목적"], ["단백질을 ", ["끄고 켜는 스위치"]], [["ATP 대량 생산"]]]], "note": "", "n": 6}, {"id": "column", "l": "ch4", "u": "u8", "t": "관 크로마토그래피 세 가지", "s": 0, "head": ["", "이온 교환", "젤 여과", "친화"], "rows": [[["기준"], [["전하"], " 차이"], [["크기(분자량)"], " 차이"], [["특정 분자와의 특이적 결합"]]], [["구슬"], [["전하를 띤"], " 구슬"], [["다공성"], " 구슬"], [["기질·리간드를 공유결합한"], " 구슬"]], [["먼저 나오는 것"], ["구슬과 ", ["같은 전하"], "인 단백질"], [["큰"], " 단백질"], [["리간드와 결합하지 않는 모든 단백질"]]], [["떼어내기"], [["완충액"], "으로 결합을 약하게"], [["작은"], " 단백질은 지체되어 나중에 나옴"], [["pH·이온 세기 변경"], ", ", ["경쟁적 저해제"], " 투입"]]], "note": "친화 크로마토그래피가 가장 중요하고 가장 많이 쓰입니다.", "n": 13}, {"id": "import", "l": "ch5", "u": "u4", "t": "핵 수송에 필요한 것", "s": 0, "head": ["", "세포질 → 핵 (수입)", "핵 → 세포질 (수출)"], "rows": [[["특수 표식"], [["NLS"]], [["NES"]]], [["수송 단백질"], [["importin"]], [["exportin"]]], [["에너지"], [["GTP"]], [["GTP"]]]], "note": "", "n": 6}, {"id": "rrna", "l": "ch5", "u": "u6", "t": "원핵과 진핵의 rRNA 합성", "s": 0, "head": ["", "원핵", "진핵"], "rows": [[["RNA 중합효소"], [["단일 RNA pol"]], [["Pol I"], ": 18S, 5.8S, 28S<br>", ["Pol III"], ": 5S"]], [["합성 장소"], [["세포질(핵양체 영역)"], ", 전사·번역 동시"], ["Pol I은 ", ["인"], ", Pol III는 ", ["핵질"]]], [["주요 전구체"], [["30S"], " pre-rRNA 하나 → ", ["16S, 23S, 5S"], "로 자름"], [["45S"], "(또는 47S) pre-rRNA → ", ["18S, 5.8S, 28S"], "<br>5S는 따로 전사"]]], "note": "", "n": 10}, {"id": "nucleolus", "l": "ch5", "u": "u7", "t": "세포 주기에 따른 인의 변화", "s": 0, "head": ["", "무슨 일이", "인은"], "rows": [[["전기"], ["염색체 응축, ", ["RNA 전사가 멈춤"]], [["해체"]]], [["말기"], ["여러 염색체 위에서"], [["작은 인들이 먼저 생김"]]], [["간기"], ["작은 인들이 ", ["융합"]], [["큰 인"], "이 됨"]]], "note": "", "n": 5}, {"id": "ribosome", "l": "ch5", "u": "u8", "t": "원핵과 진핵의 리보솜", "s": 0, "head": ["", "원핵", "진핵"], "rows": [[["전체"], [["70S"]], [["80S"]]], [["대·소단위체"], [["50S"], " + ", ["30S"]], [["60S"], " + ", ["40S"]]], [["대단위체 rRNA"], [["23S, 5S"]], [["28S, 5.8S, 5S"]]], [["소단위체 rRNA"], [["16S"]], [["18S"]]]], "note": "5S는 이름만 같고 원핵과 진핵의 것이 화학적으로 다릅니다.", "n": 10}, {"id": "ape", "l": "ch5", "u": "u8", "t": "리보솜의 A·P·E 자리", "s": 0, "head": ["", "무엇이 있나"], "rows": [[["A 자리 (Aminoacyl)"], [["새 아미노아실-tRNA"], "가 진입해 결합"]], [["P 자리 (Peptidyl)"], [["성장 중인 폴리펩타이드 사슬"], "이 연결된 tRNA"]], [["E 자리 (Exit)"], [["탈아실화된 tRNA"], "가 나가기 직전 머무는 곳"]]], "note": "", "n": 3}, {"id": "golgi", "l": "ch5b", "u": "u6", "t": "골지체: 입구, 작업장, 출구", "s": 1, "head": ["", "위치", "하는 일"], "rows": [[["시스(cis) 시스터나<br>= ", ["CGN"]], [["형성면"], ". ", ["소포체"], "를 향해 휘어 있고, ", ["COPII"], " 소포가 융합하는 입구"], ["들어온 단백질의 ", ["품질 검증"], ", 다음으로 보낼지 결정"]], [["중간(medial) 시스터나"], ["시스와 트랜스를 뺀 나머지 전부"], [["당화, 인산화"], " 등 효소 작용"]], [["트랜스(trans) 시스터나<br>= ", ["TGN"]], [["성숙면"], ". ", ["세포막"], " 쪽을 향한 출구"], ["최종 가공된 단백질·지질을 ", ["분류"], "해 ", ["분비소포·리소좀"], " 등으로 방출"]]], "note": "", "n": 11}, {"id": "endo", "l": "ch5b", "u": "u7", "t": "엔도솜과 리소좀", "s": 0, "head": ["", "조기 엔도솜", "후기 엔도솜", "엔도리소좀", "리소좀"], "rows": [[["위치·형성"], [["세포막 근처"], ", ", ["내포작용"], "으로 생성"], [["핵 쪽"], "으로 이동하며 성숙"], [["후기 엔도솜 + 리소좀"]], [["분해 후 재생된"], " 소기관"]], [["내부 pH"], [["6.0~6.5"]], [["5.5~6.0"]], [["4.5~5.0"]], [["4.5~5.0"]]], [["역할"], ["분류소 (범위 밖)"], ["다포성 소체 형성 (범위 밖)"], [["분해"]], [["효소 저장·공급"], ", 다시 융합 대기"]]], "note": "", "n": 11}, {"id": "coat", "l": "ch5b", "u": "u9", "t": "피복 단백질 세 가지", "s": 1, "head": ["", "COPII", "COPI", "클라트린"], "rows": [[["방향"], [["순행"]], [["역행"]], [["내포작용 및 분비"], " 경로"]], [["경로"], [["소포체 → 시스 골지"]], [["골지체 → 소포체"], ", 골지체 안 ", ["트랜스 → 시스"]], [["세포막 → 엔도솜"], ",<br>", ["TGN → 엔도솜·리소좀"]]], [["나르는 것"], [["합성이 끝난 새 단백질·지질"], "을 골지체로"], ["실수로 넘어온 ", ["소포체 잔류 단백질"], ", 덜 접히거나 ", ["당화가 안 된"], " 단백질을 원래 자리로"], [["세포 밖 물질"], "의 유입, ", ["리소좀으로 갈 효소(M6P)"], " 수용체의 선별 운반"]]], "note": "셋 다 개시할 때 소형 GTPase를 씁니다.", "n": 13}, {"id": "membrane", "l": "ch6", "u": "u3", "t": "세포막의 구성", "s": 0, "head": ["", "종류"], "rows": [[["지질"], [["인지질"], "(75%), ", ["콜레스테롤"], "(20%), ", ["당지질"], "(5%)"]], [["막단백질"], [["효소"], ", ", ["수송 단백질"], ", ", ["수용체"], ", 당단백질"]], [["당사슬"], [["당지질"], ", ", ["당단백질"]]]], "note": "", "n": 8}, {"id": "lipidmix", "l": "ch6", "u": "u3", "t": "막지질의 조합", "s": 0, "head": ["", "+ 지방산 꼬리", "+ 인산기", "+ 당"], "rows": [[["글리세롤"], [["글리세로지질"]], [["글리세로인지질"]], ["글리세로당지질 (몰라도 됨)"]], [["스핑고신"], [["스핑고지질"]], [["스핑고인지질"]], [["스핑고당지질"]]]], "note": "", "n": 5}, {"id": "fatty", "l": "ch6", "u": "u3", "t": "지방산 꼬리 세 가지", "s": 0, "head": ["", "탄소 사이 결합", "유동성", "상온에서", "예"], "rows": [[["포화"], [["단일결합"]], [["↓"]], [["고체"]], [["동물성 지방"]]], [["불포화 cis"], [["이중결합"]], [["↑"]], [["액체"]], [["식물성 지방"]]], [["불포화 trans"], [["이중결합"]], [["↓"]], [["고체"]], [["인공적"]]]], "note": "", "n": 12}, {"id": "glysph", "l": "ch6", "u": "u4", "t": "글리세롤과 스핑고신", "s": 1, "head": ["", "글리세롤", "스핑고신"], "rows": [[["구조"], ["탄소 ", ["3개"], "에 –OH ", ["3개"], ", 작은 3가 알코올"], ["탄소 ", ["18개"], " 사슬 + –OH ", ["2개"], " + ", ["아미노기 1개"]]], [["자체 소수성 꼬리"], [["없음"]], [["있음"], " (긴 탄소 사슬)"]], [["결합하는 지방산 수"], ["인지질에 ", ["2개"], "<br>최대 3개 = ", ["중성지방"]], [["1개"]]], [["지방산과의 결합"], [["에스터"], " 결합"], [["아마이드"], " 결합 → ", ["세라마이드"]]], [["만드는 지질"], [["중성지방"], ", ", ["글리세로인지질"], ", 글리세로당지질"], [["스핑고미엘린"], "(스핑고인지질), ", ["스핑고당지질"]]]], "note": "", "n": 17}, {"id": "ntp", "l": "ch6", "u": "u5", "t": "뉴클레오타이드 삼총사의 쓰임", "s": 0, "head": ["", "쓰임"], "rows": [[["ATP"], [["가수분해"], "로 에너지를 직접 제공"]], [["GTP"], ["작은 단백질(", ["Ran, Rab"], ")과 함께 ", ["분자 스위치"], ", ", ["농도 구배"], ". 소기관·수송에서 많이 쓰임"]], [["CTP"], [["CDP"], " 형태로 ", ["지질 합성"], " (머리 붙이기)"]], [["UTP (참고)"], ["UDP 형태로 당 합성"]]], "note": "", "n": 6}, {"id": "head", "l": "ch6", "u": "u6", "t": "인지질의 머리에 무엇이 붙나", "s": 0, "head": ["", "뼈대와 꼬리", "머리의 @"], "rows": [[["PA (포스파티드산)"], ["글리세롤 + 지방산 ", ["2개"], " + 인산기"], [["없음"], ". 가장 단순한 형태"]], [["PC"], ["위와 같음"], [["콜린"]]], [["PE"], ["위와 같음"], [["에탄올아민"]]], [["PS"], ["위와 같음"], [["세린"]]], [["PI"], ["위와 같음"], [["이노시톨"], ". 육각형의 큰 당이라 인지질이면서 당지질"]], [["SM (스핑고미엘린)"], [["스핑고신"], " + 지방산 ", ["1개"], " + 인산기"], [["콜린"], ". ", ["PC"], "와 머리가 같고 뼈대만 다름"]]], "note": "", "n": 10}, {"id": "shape", "l": "ch6", "u": "u6", "t": "지질의 모양", "s": 1, "head": ["", "머리와 꼬리", "곡률·하는 일", "지질"], "rows": [[["원통형"], ["부피가 ", ["비슷"]], [["평평한 이중층"]], [["PC, SM, PS"], "(부피만 볼 때)"]], [["원뿔형"], ["머리가 훨씬 ", ["작음"]], [["음"], "의 곡률"], [["PE, PA"]]], [["극단적 원뿔"], [["인산기가 없어"], " 머리가 너무 작음"], [["막 융합·절단"]], [["DAG"]]], [["역원뿔형"], ["머리가 꼬리보다 ", ["큼"]], [["양"], "의 곡률"], [["PS(유효형), PI"]]]], "note": "", "n": 12}, {"id": "four", "l": "ch6", "u": "u7", "t": "4대 인지질", "s": 0, "head": ["", "모양", "양", "주로 있는 곳", "역할"], "rows": [[["PC"], [["원통"]], [["1등 (45±5)"]], [["바깥층 (0.7)"]], [["기본 뼈대"], ", ", ["유동성 유지"]]], [["PE"], [["원뿔"]], [["2등 (25±5)"]], [["안쪽층 (0.75)"]], [["곡률 형성"], ", ", ["막 융합·분열 유도"]]], [["SM"], [["원통"]], [["3등 (15±5)"]], [["바깥층 (0.85)"]], ["콜레스테롤과 ", ["지질 뗏목"], " 형성, 신호 전달"]], [["PS"], [["원통 / 역원뿔"]], [["4등 (10±5)"]], [["안쪽층 (1.0)"]], [["세포 사멸 표지판"]]]], "note": "양은 숫자 말고 순서만 알면 됩니다.", "n": 18}, {"id": "micelle", "l": "ch6", "u": "u8", "t": "마이셀과 리포솜", "s": 0, "head": ["", "마이셀", "리포솜"], "rows": [[["막 구조"], ["지질 ", ["단일층"]], ["지질 ", ["이중층"]]], [["분자 모양"], [["원뿔형"], " (꼬리 ", ["1개"], ")"], [["원기둥형"], " (꼬리 ", ["2개"], ")"]], [["내부 공간"], [["없음"], ". 중심이 소수성 꼬리로 참"], [["있음"], ". 내부 수용액"]], [["담을 수 있는 것"], [["소수성"], " 물질만"], [["수용성"], "(안쪽)과 ", ["지용성"], "(막 사이)"]], [["쓰임"], ["몸에서 ", ["자연스럽게"], " 형성"], [["인공 소낭, 약물 전달"]]]], "note": "", "n": 13}, {"id": "protein", "l": "ch6b", "u": "u1", "t": "막단백질의 기능", "s": 0, "head": ["", "예", "하는 일"], "rows": [[["수송체"], [["Na⁺ 펌프"]], ["능동적으로 Na⁺ ", ["배출"], ", K⁺ ", ["유입"]]], [["통로"], [["K⁺ 누출 통로"]], ["K⁺이 ", ["빠져나가게"], " 함"]], [["연결체"], [["인테그린"]], ["세포 안의 액틴 섬유를 ", ["세포외 기질 단백질"], "에 연결"]], [["수용체"], [["혈소판 유래 성장인자 수용체"]], [["리간드"], "가 결합하면 안쪽으로 신호 전달"]], [["효소"], [["아데닐산 고리화효소"]], [["기질"], "을 받아 생성물을 만듦"]]], "note": "", "n": 11}, {"id": "traits", "l": "ch6b", "u": "u3", "t": "세포막의 7가지 특성", "s": 0, "head": ["", "특성"], "rows": [[["정의와 성분"], ["① ", ["구성"], "<br>② ", ["지질 이중층"]]], [["구조적 특징"], ["③ ", ["비대칭성"], "<br>④ ", ["유동 모자이크 모델"]]], [["환경에 따른 변화"], ["⑤ ", ["온도에 따른 상변이"]]], [["생물학적 기능"], ["⑥ ", ["선택적 장벽"], " → 구획화<br>⑦ ", ["선택적 투과성"]]]], "note": "", "n": 7}, {"id": "temp", "l": "ch6b", "u": "u5", "t": "온도와 지방산 조절", "s": 0, "head": ["", "생기는 문제", "세포의 대응"], "rows": [[["저온"], ["막이 ", ["결정화"], "될 위험"], ["SFA ", ["↓"], ", MUFA·PUFA ", ["↑"], " (desaturase 활성화)"]], [["고온"], ["유동성이 ", ["과도"], "해짐"], ["SFA ", ["↑"], " → 막을 ", ["단단하게"]]]], "note": "", "n": 6}, {"id": "diffusion", "l": "ch6b", "u": "u6", "t": "단순 확산과 촉진 확산", "s": 0, "head": ["", "단순 확산", "촉진 확산"], "rows": [[["운반체 단백질"], [["없음"]], [["있음"]]], [["지나가는 물질"], ["전하 ", ["없고"], " 극성·크기가 ", ["작은"], " 것"], ["전하가 ", ["있거나"], " 극성·크기가 ", ["큰"], " 것"]], [["농도를 높이면"], ["속도가 ", ["계속 증가"]], [["포화"], "되어 더 늘지 않음"]]], "note": "", "n": 8}, {"id": "asym", "l": "ch6b", "u": "u7", "t": "세포막의 안과 밖", "s": 0, "head": ["", "바깥층", "안쪽층"], "rows": [[["지질"], ["주로 전하 ", ["중성"], "·", ["원통형"], ": ", ["PC, SM"], "<br>", ["당지질"], "은 오직 바깥층에만 (안테나)"], ["주로 ", ["음전하"], "이거나 ", ["곡률을 형성할 수 있는"], " 지질<br>", ["PS, PI"], ": 강한 음전하 → ", ["신호 전달 단백질"], "을 막으로 끌어들임<br>", ["PE"], ": 중성이지만 머리가 작아 곡률 형성에 유리"]], [["막단백질"], [["수용체"], ": 외부 신호를 받는 부위"], [["ATP를 가수분해"], "하는 결합 부위"]], [["당사슬"], [["당질층"], ": 면역세포의 ", ["자기/비자기 인식"]], [["없음"]]]], "note": "", "n": 14}, {"id": "flip", "l": "ch6b", "u": "u8", "t": "비대칭성을 만들고 깨는 효소", "s": 0, "head": ["", "옮기는 방향", "주로 옮기는 지질", "ATP", "언제"], "rows": [[["플리페이스"], [["바깥 → 안"]], [["PS, PE"]], [["필요"]], ["평소 작동"]], [["플로페이스"], [["안 → 바깥"]], [["PC, 스핑고지질"]], [["필요"]], ["평소 작동"]], [["스크램블레이스"], [["두 층을 무작위로 섞음"]], ["모든 지질"], [["불필요"]], ["평소 ", ["억제"], " (소포체 막에서는 ", ["상시"], " 작용)"]]], "note": "", "n": 10}, {"id": "place", "l": "ch6b", "u": "u8", "t": "장소별 막의 비대칭", "s": 1, "head": ["", "주요 효소 작용", "상태", "세포질 쪽", "내강·세포 밖 쪽"], "rows": [[["소포체"], [["스크램블레이스"], " 상시, 플리·플로페이스 거의 X"], [["대칭"]], [["모든 지질이 고루"]], [["모든 지질이 고루"]]], [["골지체"], [["플리페이스"], " 본격 작동"], [["중간~비대칭"]], [["PE, PS, PI"]], [["PC, SM"]]], [["세포막"], ["스크램블레이스 ", ["억제"], ", 플리·플로페이스 ", ["상시"]], [["극도로 비대칭"]], [["PE, PS, PI"]], [["PC, SM, 당지질"]]], [["엔도솜"], [["세포막"], " 유래 → 플리페이스 ", ["잔류 작동"]], [["비대칭"]], [["PE, PS, PI"]], [["PC, SM"]]]], "note": "", "n": 18}, {"id": "insert", "l": "ch6b", "u": "u9", "t": "합성과 막 삽입", "s": 1, "head": ["", "합성 장소", "막 삽입과 배치", "최종 세포막에서"], "rows": [[["인지질"], [["매끈면 소포체"], " 막의 ", ["세포질 쪽"], " 층<br>(G3P + 지방산 아실-CoA)"], [["스크램블레이스"], "가 반대층으로 무작위 이동 → 대칭 확장 → ", ["골지체"], "에서 정렬"], ["안층·바깥층 ", ["비대칭 분포"]]], [["당지질"], ["소포체(", ["세라마이드"], " = 스핑고신 아미노기 + 아실)와 ", ["골지체"]], ["골지체 ", ["내강 쪽"], " 층에서 조립 → ", ["소낭 융합"], "으로 이동"], [["바깥층에만"], " 노출"]], [["콜레스테롤"], [["소포체 막"]], ["머리가 작고 비극성이 강해 ", ["효소 없이 스스로"], " 빠르게 뒤집힘"], [["양쪽 층"], "에 자유롭게, ", ["유동성 조절"]]], [["막단백질"], [["거친면 소포체"], "의 리보솜"], [["SRP"], " 인식 → ", ["트랜스로콘"], " → 번역과 동시에 막에 옆으로 삽입 → 내강 쪽에 ", ["N-결합 당화"]], ["소포체 ", ["내강 쪽"], " 도메인이 ", ["세포 밖"], "을 향함"]]], "note": "", "n": 20}, {"id": "passive", "l": "ch7", "u": "u1", "t": "수동 수송과 능동 수송", "s": 0, "head": ["", "수동 수송", "능동 수송"], "rows": [[["방향"], ["농도 구배를 ", ["따라"]], ["농도 구배를 ", ["거슬러"]]], [["에너지"], [["필요 없음"]], [["ATP"], ", ", ["빛"], ", ", ["다른 물질의 농도 구배"]]], [["담당"], [["단순 확산"], ", ", ["통로"], ", ", ["수동 수송체"]], [["펌프"], "(능동 수송체)만"]]], "note": "", "n": 10}, {"id": "ions", "l": "ch7", "u": "u2", "t": "이온은 어느 쪽에 더 많나", "s": 1, "head": ["", "더 많은 쪽"], "rows": [[["Na⁺"], [["밖 (안 5~15, 밖 145)"]]], [["K⁺"], [["안 (안 140, 밖 5)"]]], [["Ca²⁺"], [["밖 (안 10⁻⁴, 밖 1~2)"]]], [["Cl⁻"], [["밖 (안 5~15, 밖 110)"]]], [["Mg²⁺"], [["밖 (안 0.5, 밖 1~2)"]]], [["H⁺"], [["거의 비슷 (안 pH 7.2, 밖 pH 7.4)"]]]], "note": "괄호 안의 농도(mM)는 외우지 않아도 됩니다. 어느 쪽이 많은지만 떠올리세요.", "n": 6}, {"id": "pumps", "l": "ch7", "u": "u5", "t": "능동 수송체 세 종류", "s": 0, "head": ["", "에너지원", "방식"], "rows": [[["ATP 구동 펌프"], [["ATP 가수분해"]], ["방출된 에너지로 ", ["역행"], " 수송"]], [["구배 구동 펌프"], [["다른 용질의 농도 구배"]], ["한 용질의 ", ["순행"], " 수송을 다른 용질의 ", ["역행"], " 수송과 연계"]], [["광 구동 펌프"], [["빛"]], ["빛 에너지로 ", ["역행"], " 수송"]]], "note": "", "n": 7}, {"id": "pumplist", "l": "ch7", "u": "u6", "t": "펌프의 위치와 하는 일", "s": 1, "head": ["", "위치", "에너지원", "기능"], "rows": [[["Na⁺ 구동 포도당 펌프"], [["소장·신장"], " 상피세포 정단면"], [["Na⁺ 구배"]], [["포도당"], " 능동 유입"]], [["Na⁺-H⁺ 교환체"], ["동물세포 원형질막"], [["Na⁺ 구배"]], [["H⁺ 방출"], ", pH 조절"]], [["Na⁺ 펌프"], ["대부분 동물세포 원형질막"], [["ATP"]], ["Na⁺ ", ["방출"], ", K⁺ ", ["유입"]]], [["Ca²⁺ 펌프"], ["진핵세포 ", ["원형질막"]], [["ATP"]], ["Ca²⁺ ", ["방출"]]], [["Ca²⁺ 펌프"], [["근소포체·소포체"], " 막"], [["ATP"]], [["소기관 안"], "으로 Ca²⁺ 수송"]], [["H⁺ 펌프"], ["식물·진균·일부 세균 원형질막"], [["ATP"]], ["H⁺ 방출"]], [["H⁺ 펌프"], ["동물 ", ["리소좀"], "막, 식물·진균 ", ["액포"], "막"], [["ATP"]], ["세포질 → 리소좀·액포 안으로 H⁺"]], [["박테리오로돕신"], ["일부 세균 원형질막"], [["빛"]], [["H⁺ 방출"]]]], "note": "수업에서 \"한 번만 읽어보세요\"라고 한 표입니다. 시간이 없으면 뒤로 미루세요.", "n": 20}, {"id": "channel", "l": "ch7", "u": "u7", "t": "이온 통로와 수송체", "s": 0, "head": ["", "이온 통로", "수송체(수동 수송체·펌프)"], "rows": [[["구조 변화"], [["열고 닫을 때만"]], [["용질이 결합할 때마다"]]], [["속도"], [["최대 수송 속도"], "에서 유리"], ["상대적으로 ", ["느림"]]], [["방향"], ["능동 수송 ", ["불가"], ", 무조건 ", ["순행"]], ["수동 수송체는 순행, 펌프는 ", ["역행"], " 가능"]]], "note": "", "n": 7}, {"id": "action", "l": "ch7", "u": "u10", "t": "활동전위 다섯 단계", "s": 1, "head": ["", "전위 의존 Na⁺ 통로", "전위 의존 K⁺ 통로", "막전위"], "rows": [[["① 휴지"], [["폐쇄"]], [["폐쇄"], "<br>(", ["K⁺ 누출 통로"], "만 열림)"], [["−60~−70 mV"], " 유지<br>(Na⁺-K⁺ 펌프)"]], [["② 탈분극"], [["일부 개방"], "<br>(", ["역치"], "를 넘으면 더 많이)"], [["폐쇄"]], [["역치"], "까지 상승"]], [["③ 상승"], [["대부분 개방"], ", Na⁺ ", ["유입"]], [["서서히 개방"]], [["+40 mV"], "까지"]], [["④ 하강"], [["불활성"]], [["개방"], ", K⁺ ", ["유출"]], [["재분극"]]], [["⑤ 과분극"], [["폐쇄"], "로 복귀"], ["열려 있다가 ", ["늦게 닫힘"]], ["잠깐 휴지막전위보다 ", ["더 음(−)"], " → 복귀"]]], "note": "", "n": 19}, {"id": "synapse", "l": "ch7", "u": "u11", "t": "흥분성과 억제성", "s": 1, "head": ["", "리간드 의존 양이온 통로", "리간드 의존 Cl⁻ 통로"], "rows": [[["신경전달물질"], [["흥분성"], ": ", ["아세틸콜린, 글루탐산"]], [["억제성"], ": ", ["GABA, 글라이신"]]], [["통로가 열리면"], [["Na⁺"], " 유입 → ", ["탈분극"]], [["Cl⁻"], " 유입"]], [["결과"], ["시냅스 후 세포 ", ["활성화"], ", 활동전위 발생 경향"], ["탈분극이 어려워짐 → 시냅스 후 세포 ", ["억제"]]]], "note": "", "n": 9}, {"id": "channels", "l": "ch7", "u": "u11", "t": "이온 통로의 위치와 기능", "s": 1, "head": ["", "대표적 위치", "기능"], "rows": [[["K⁺ 누출 통로"], ["대부분 동물세포 원형질막"], [["휴지막전위 유지"]]], [["전위 의존 Na⁺ 통로"], ["신경세포 ", ["축삭"], " 원형질막"], [["활동전위 생성"]]], [["전위 의존 K⁺ 통로"], ["신경세포 ", ["축삭"], " 원형질막"], ["활동전위 후 ", ["휴지막전위로 복귀"]]], [["전위 의존 Ca²⁺ 통로"], [["신경말단"], " 원형질막"], [["신경전달물질 방출"], " 자극"]], [["아세틸콜린 수용체"], [["신경근 접합부"], "의 근육세포 원형질막"], [["흥분성"], " 신호 전달 (", ["양이온"], " 통로)"]], [["글루탐산 수용체"], ["시냅스의 많은 뉴런 원형질막"], [["흥분성"], " 신호 전달 (", ["양이온"], " 통로)"]], [["GABA 수용체"], ["시냅스의 많은 뉴런 원형질막"], [["억제성"], " 신호 전달 (", ["Cl⁻"], " 통로)"]], [["글라이신 수용체"], ["시냅스의 많은 뉴런 원형질막"], [["억제성"], " 신호 전달 (", ["Cl⁻"], " 통로)"]], [["기계적 자극 의존 양이온 통로"], ["청각 ", ["털세포"]], [["소리 진동"], " 감지"]]], "note": "", "n": 18}, {"id": "speed", "l": "ch11", "u": "u5", "t": "빠른 반응과 느린 반응", "s": 0, "head": ["", "바뀌는 것", "걸리는 시간"], "rows": [[["빠름"], [["이미 만들어진 단백질"], "의 기능"], [["수초~수분 이하"]]], [["느림"], [["유전자 발현"], " → 새 단백질"], [["수분~수시간"]]]], "note": "", "n": 4}, {"id": "receptors", "l": "ch11", "u": "u6", "t": "세포 표면 수용체 세 종류", "s": 0, "head": ["", "하는 일"], "rows": [[[["이온 통로"], " 연계 수용체"], ["이온을 투과시켜 ", ["막전위"], "를 바꿈 (전기 흐름)"]], [[["G 단백질"], " 연계 수용체"], ["활성화된 수용체가 ", ["G 단백질"], "을 켬"]], [[["효소"], " 연계 수용체"], ["수용체 자체가 ", ["효소"], "이거나 효소와 연결됨"]]], "note": "", "n": 6}, {"id": "gtpase", "l": "ch11", "u": "u6", "t": "GTP 결합 단백질 두 종류", "s": 1, "head": ["", "작은 단량체 GTPase", "G 단백질"], "rows": [[["생김새"], ["작은 단백질 하나(", ["단량체"], ")"], [["α·β·γ"], " 세 소단위체가 모두 다른 ", ["삼량체"]]], [["예"], [["Ran, Rab, Ras"]], [["Gαs, Gαq"]]], [["켜 주는 것"], [["GEF"]], [["GPCR"], " (수용체 자체가 ", ["GEF"], " 역할)"]], [["꺼 주는 것"], [["GAP"]], [["Gα 자체의 GTPase 활성"]]]], "note": "", "n": 10}, {"id": "gprotein", "l": "ch11", "u": "u7", "t": "G 단백질과 작은 GTPase의 쓰임", "s": 1, "head": ["", "G 단백질", "작은 GTPase"], "rows": [[["구조"], ["Gαβγ 복합체 → ", ["Gα"], "와 ", ["Gβγ"], "로 분리"], ["작은 ", ["단량체"]]], [["주된 GEF"], [["활성화된 GPCR"]], [["전용 GEF 단백질들"]]], [["주된 기능"], [["세포 밖 신호"], "를 안으로 ", ["전달·증폭·분기"]], ["세포 안의 ", ["스위치"], ": 세포골격 재편, ", ["막 수송"], ", ", ["핵 수송"], ", 증식·분화"]]], "note": "", "n": 10}, {"id": "second", "l": "ch11", "u": "u9", "t": "cAMP와 Ca²⁺", "s": 1, "head": ["", "cAMP", "Ca²⁺"], "rows": [[["물질의 성격"], ["작은 ", ["유기 분자"]], [["무기 양이온"]]], [["농도 기울기"], ["평소 낮다가 ", ["AC"], " 활성화 시 급증"], ["세포질 농도를 ", ["세포 밖·소포체"], "보다 극단적으로 ", ["낮게"], " 유지"]], [["생성·방출"], [["ATP"], " → cAMP (", ["AC"], "가 촉매)"], ["세포 밖에서 ", ["이온 통로"], "로 유입, 또는 소포체의 ", ["IP₃"], " 통로 개방"]], [["소멸·회수"], ["(몰라도 됨)"], [["Ca²⁺ 펌프(SERCA)"], "가 소포체 안이나 세포 밖으로 ", ["능동 수송"]]], [["신호 양상"], ["비교적 ", ["넓고 지속적인"], " 신호에 유리"], [["국소적으로 빠른"], " 신호에 사용"]], [["주요 하위 표적"], [["PKA"]], [["PKC"]]]], "note": "", "n": 15}, {"id": "gsgq", "l": "ch11", "u": "u10", "t": "Gs 경로와 Gq 경로", "s": 0, "head": ["", "Gs 경로", "Gq 경로"], "rows": [[["켜지는 Gα"], [["Gαs"]], [["Gαq"]]], [["효과기 효소"], [["AC"], " (아데닐산 고리화효소)"], [["PLC"], " (인지질 가수분해효소 C)"]], [["2차 전달자"], [["cAMP"]], [["IP₃, DAG"], " → ", ["Ca²⁺"]]], [["최종 인산화효소"], [["PKA"]], [["PKC"]]]], "note": "", "n": 9}];   // {id, l: lesson, u: unit, t: title, s: starred, head, rows, note, n: blanks}; a cell is a list of strings, and a blank is [text]
+const HUB = 'index.html';
+const $ = id => document.getElementById(id);
+const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const ICON = n => '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const T = Object.fromEntries(TABLES.map(t => [t.id, t])), L = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+
+/* record: m = { table: { blank: 'o' right | 'x' wrong | 'r' hidden again after being wrong } }, set = which tables are being gone through, at = table last opened */
+const KEY = 'cellbio-table-v1';
+let S; try { S = JSON.parse(read(KEY)) || {}; } catch (e) { S = {}; }
+S.m = S.m || {}; S.set = S.set || 'star';
+const save = () => write(KEY, JSON.stringify(S));
+const count = t => { const v = Object.entries(S.m[t.id] || {}).filter(e => +e[0] < t.n).map(e => e[1]); return { o: v.filter(x => x === 'o').length, x: v.filter(x => x === 'x').length, r: v.filter(x => x === 'r').length, n: t.n }; };
+const sum = l => l.reduce((a, t) => { const c = count(t); for (const k in a) a[k] += c[k]; return a; }, { o: 0, x: 0, r: 0, n: 0 });
+const bad = t => { const c = count(t); return c.x + c.r; };
+const SETS = { star: '별표 표', all: '전체 표', wrong: '틀린 칸' };
+const queue = () => S.set === 'wrong' ? (S.q || []).map(id => T[id]).filter(Boolean) : S.set === 'star' ? TABLES.filter(t => t.s) : TABLES;
+const nextOf = l => l.find(t => { const c = count(t); return c.o + c.x < c.n; });
+const prog = c => c.o + c.x === 0 ? c.n + '칸' + (c.r ? ' · 틀린 칸 ' + c.r : '') : c.o + ' / ' + c.n + '칸 맞힘' + (c.x + c.r ? ' · 틀린 칸 ' + (c.x + c.r) : '');
+
+const stage = $('stage');
+let peek = false;
+
+function start() {
+  const stars = TABLES.filter(t => t.s), a = sum(stars), b = sum(TABLES), w = TABLES.filter(bad).reduce((n, t) => n + bad(t), 0);
+  document.title = '표 암기 · 세포생물학';
+  $('home').href = HUB; $('home').setAttribute('aria-label', '처음 화면으로'); $('kbN').textContent = '표 암기'; $('kbT').textContent = ''; $('kbBar').style.setProperty('--p', b.o / b.n);
+  const seen = c => c.o + c.x + c.r > 0, full = c => c.o === c.n;
+  stage.className = 'km st enter';
+  stage.innerHTML = '<h1>표 암기</h1><p class="lead">정리 노트의 표 ' + TABLES.length + '개에 빈칸 ' + b.n + '칸을 뚫었습니다. 답을 떠올린 뒤 칸을 누르면 답이 나오고, 틀렸으면 한 번 더 눌러 표시해 두세요.</p>' +
+    '<button class="go" type="button" data-set="star"><span><small>노트에 노란 테두리나 별을 그린 표 ' + stars.length + '개</small><b>' + (full(a) ? '별표 표 다시 보기' : seen(a) ? '별표 표 이어서 하기' : '별표 표부터 하기') + '</b><small>' + prog(a) + '</small></span>' + ICON('arrow') + '</button>' +
+    '<button class="nt" type="button" data-set="all"><span><b>전체 ' + TABLES.length + '개 이어서 하기</b><small>' + prog(b) + '</small></span>' + ICON('arrow') + '</button>' +
+    (w ? '<button class="nt" type="button" data-set="wrong"><span><b>틀린 칸만 다시</b><small>표 ' + TABLES.filter(bad).length + '개에서 ' + w + '칸. 맞힌 칸은 열어 둔 채 틀린 칸만 가립니다.</small></span>' + ICON('arrow') + '</button>' : '') +
+    LESSONS.map(l => {
+      const ts = TABLES.filter(t => t.l === l.id); if (!ts.length) return '';
+      return '<h2 class="day">' + l.label + ' ' + l.dow + '요일</h2><div class="pn">' + ts.map(t => {
+        const c = count(t);
+        return '<button class="el tl" type="button" data-open="' + t.id + '"><b>' + t.t + (t.s ? ICON('star').replace('aria-hidden="true"', 'role="img" aria-label="별표"') : '') + '</b><em class="' + (c.x + c.r ? 'l' : full(c) ? 'f' : '') + '">' + (c.o + c.x ? c.o + ' / ' + c.n : c.n + '칸') + (c.x + c.r ? ' · 틀림 ' + (c.x + c.r) : '') + '</em></button>';
+      }).join('') + '</div>';
+    }).join('');
+}
+
+/* a blank is a span, not a button, so that a long answer wraps with the sentence. Blanks are numbered across the table, head first and then row by row */
+const label = (v, s) => s === 'o' ? v + ', 맞힘. 누르면 틀림으로 표시' : s === 'x' ? v + ', 틀림. 누르면 다시 가리기' : '빈칸' + (s === 'r' ? ', 전에 틀린 칸' : '') + '. 누르면 답 보기';
+function cells(t) {
+  const m = S.m[t.id] || {}; let k = 0;
+  const cell = c => c.map(p => { if (typeof p === 'string') return p; const i = k++, s = m[i] || 'h'; return '<span role="button" tabindex="0" class="bk ' + s + '"' + (p[0].length < 8 ? ' style="white-space:nowrap"' : '') + ' data-k="' + i + '" aria-label="' + label(p[0], s) + '">' + p[0] + '</span>'; }).join('');
+  const body = t.rows.map(r => '<tr>' + r.map((c, j) => j ? '<td>' + cell(c) + '</td>' : '<th scope="row">' + cell(c) + '</th>').join('') + '</tr>').join('');
+  return '<table class="c' + t.head.length + '"><thead><tr>' + t.head.map(h => h ? '<th scope="col">' + h + '</th>' : '<th></th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
+}
+function foot(t) {
+  const c = count(t), q = queue(), i = q.indexOf(t), done = c.o + c.x === c.n;
+  $('stt').textContent = done ? (c.x ? c.n + '칸 중 ' + c.o + '칸 맞힘, ' + c.x + '칸 틀림' : c.n + '칸을 모두 맞혔습니다') : c.n + '칸 중 ' + (c.o + c.x) + '칸 확인' + (c.x + c.r ? ', 틀린 칸 ' + (c.x + c.r) : '');
+  $('again').hidden = !c.x; $('again').textContent = '틀린 ' + c.x + '칸만 다시 가리기';
+  $('hide').disabled = !(c.o + c.x);
+  $('fw').classList.toggle('on', done);
+  $('kbBar').style.setProperty('--p', i < 0 ? 0 : (i + (c.o + c.x) / c.n) / q.length);
+}
+function open(t) {
+  if (!queue().includes(t)) S.set = 'all';
+  S.at = t.id; save(); peek = false;
+  const q = queue(), i = q.indexOf(t), l = L[t.l];
+  document.title = t.t + ' · 표 암기';
+  $('home').href = '#'; $('home').setAttribute('aria-label', '표 목록으로'); $('kbN').textContent = (i + 1) + ' / ' + q.length; $('kbT').textContent = SETS[S.set];
+  stage.className = 'km enter';
+  stage.innerHTML = '<div class="tt"><h1>' + t.t + '</h1><span>' + l.label + ' 수업' + (t.s ? ' · ' + ICON('star') + ' 별표' : '') + '</span></div>' +
+    '<div class="tw" id="tw" tabindex="-1">' + cells(t) + '</div>' + (t.note ? '<p class="cm">' + t.note + '</p>' : '') +
+    '<p class="stt" id="stt" role="status"></p><p class="how">칸을 누르면 답이 나옵니다. 틀렸으면 한 번 더 누르세요. 세 번째는 다시 가려집니다.</p>' +
+    '<div class="two"><button class="btn" type="button" id="peek" aria-pressed="false">답 모두 보기</button><button class="btn" type="button" id="again"></button><button class="btn" type="button" id="hide">모두 다시 가리기</button></div>' +
+    '<p style="margin:0"><a class="src" href="' + l.href + '#' + t.u + '">' + l.label + ' 페이지에서 설명 보기' + ICON('arrow') + '</a></p>' +
+    '<nav class="kn" aria-label="표 이동"><button class="bw" type="button" id="bw" aria-label="이전 표"' + (i ? '' : ' disabled') + '>' + ICON('arrow') + '</button><button class="fw" type="button" id="fw">' + (i < q.length - 1 ? '다음 표: ' + q[i + 1].t : '목록으로') + '</button></nav>';
+  foot(t);
+  $('peek').onclick = () => { peek = !peek; $('tw').classList.toggle('peek', peek); $('peek').setAttribute('aria-pressed', peek); $('peek').textContent = peek ? '답 가리기' : '답 모두 보기'; };
+  $('again').onclick = () => redo(t, false);
+  $('hide').onclick = () => redo(t, true);
+  $('bw').onclick = () => { location.hash = q[i - 1].id; };
+  $('fw').onclick = () => { location.hash = i < q.length - 1 ? q[i + 1].id : ''; };
+}
+/* hide wrong blanks again (they stay marked); with all, the right ones too */
+function rehide(t, all) { const m = S.m[t.id] || {}; for (const k in m) { if (m[k] === 'x') m[k] = 'r'; else if (all && m[k] === 'o') delete m[k]; } }
+function redo(t, all) { rehide(t, all); save(); open(t); $('tw').focus({ preventScroll: true }); }
+
+stage.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.bk')) { e.preventDefault(); e.target.click(); } });
+stage.addEventListener('click', e => {
+  const b = e.target.closest('.bk'), o = e.target.closest('[data-open]'), s = e.target.closest('[data-set]');
+  if (b) {
+    const t = T[S.at], k = b.dataset.k, m = S.m[t.id] = S.m[t.id] || {}, n = { o: 'x', x: 'r' }[m[k]] || 'o';
+    m[k] = n; save(); b.className = 'bk ' + n; b.setAttribute('aria-label', label(b.textContent, n)); foot(t);
+  } else if (o) { S.set = S.set === 'star' && T[o.dataset.open].s ? 'star' : 'all'; save(); location.hash = o.dataset.open; }
+  else if (s) {
+    S.set = s.dataset.set;
+    if (S.set === 'wrong') { const l = TABLES.filter(bad); S.q = l.map(t => t.id); l.forEach(t => rehide(t, false)); }
+    save(); const q = queue(), t = nextOf(q) || q[0]; location.hash = t.id;
+  }
+});
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || !T[location.hash.slice(1)]) return;
+  if (e.key === 'ArrowRight') $('fw').click(); else if (e.key === 'ArrowLeft') $('bw').click();
+});
+$('home').addEventListener('click', e => { if ($('home').getAttribute('href') === '#') { e.preventDefault(); location.hash = ''; } });
+function route() { const t = T[location.hash.slice(1)]; if (t) open(t); else start(); scrollTo(0, 0); }
+addEventListener('hashchange', route);
+
+const root = document.documentElement, themeBtn = $('themeBtn');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paintThemeBtn = () => { const d = isDark(), t = d ? '밝은 화면' : '어두운 화면'; themeBtn.innerHTML = ICON(d ? 'sun' : 'moon'); themeBtn.title = t; themeBtn.setAttribute('aria-label', t); };
+const t0 = read('cellbio-theme'); if (t0) root.dataset.theme = t0;
+paintThemeBtn();
+themeBtn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; write('cellbio-theme', root.dataset.theme); paintThemeBtn(); });
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+route();
+</script>
+</body>
+</html>
