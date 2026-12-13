@@ -1430,6 +1430,12 @@ const KEY = 'cellbio-ch5b-quiz-v1';
 let state = {};
 try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+/* every wrong answer also goes straight into the notebook of the 문제만 풀기 page, so "다시 풀기" here cannot lose it */
+const noteWrong = (u, i, k) => { try {
+  const W = JSON.parse(localStorage.getItem('cellbio-wrong-v1')) || {}, q = KEY.split('-')[1] + '-' + u + '-' + i, e = W[q];
+  if (k !== QUIZ[u][i].a) W[q] = { n: (e ? e.n : 0) + 1, k, t: Date.now(), s: k }; else if (e) { e.ok = (e.ok || 0) + 1; e.s = k; } else return;
+  localStorage.setItem('cellbio-wrong-v1', JSON.stringify(W));
+} catch (e) {} };
 
 /* ---------- personal star system: rate units & questions 1–3 ---------- */
 const STAR_KEY = 'cellbio-ch5b-stars-v1';
@@ -1544,7 +1550,7 @@ document.querySelectorAll('.quiz[data-quiz]').forEach(box => {
     const btn = e.target.closest('.opt');
     if (!btn || btn.disabled) return;
     const i = +btn.closest('.q').dataset.i, k = +btn.dataset.k;
-    (state[id] = state[id] || {})[i] = k;
+    (state[id] = state[id] || {})[i] = k; noteWrong(id, i, k);
     save(); mark(box, id, i, k, true); refresh(id);
   });
 });

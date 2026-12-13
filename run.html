@@ -8194,6 +8194,12 @@ function mark(box, x, i, k, animate) {
   why.innerHTML = '<b class="v">' + (ok ? '정답' : '오답 · 정답은 ' + MARK[q.a]) + '</b>' + q.w;
   why.hidden = false;
 }
+/* every wrong answer also goes straight into the notebook of the 문제만 풀기 page */
+function noteWrong(q, k, a) {
+  const W = readJSON('cellbio-wrong-v1'), e = W[q];
+  if (k !== a) W[q] = { n: (e ? e.n : 0) + 1, k, t: Date.now(), s: k }; else if (e) { e.ok = (e.ok || 0) + 1; e.s = k; } else return;
+  write('cellbio-wrong-v1', JSON.stringify(W));
+}
 function quizStatus(box, x) {
   const s = score(x), t = sum(EPS[cur]);
   box.querySelector('[data-retry]').hidden = !s.done;
@@ -8370,7 +8376,7 @@ $('stage').addEventListener('click', ev => {
   const btn = ev.target.closest('.opt');
   if (!btn || btn.disabled) return;
   const i = +btn.closest('.q').dataset.i, k = +btn.dataset.k;
-  (st[x.u] = st[x.u] || {})[i] = k;
+  (st[x.u] = st[x.u] || {})[i] = k; noteWrong(x.id + '-' + i, k, quizOf(x)[i].a);
   write(x.L.quizKey, JSON.stringify(st)); mark(box, x, i, k, true); quizStatus(box, x);
 });
 
