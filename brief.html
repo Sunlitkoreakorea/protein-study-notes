@@ -410,20 +410,21 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
   .two-c,.pg{display:grid;gap:0 7mm}
   .pg>div{display:block}
   .s2{break-before:page}
-  .bx{margin-top:4.2mm}
+  .bx{margin-top:3mm}
   .s2 .bx:first-child{margin-top:0}
-  .bx h2{padding-bottom:.8mm;border-bottom-width:1.4px;font-size:12pt}
-  .bx h2 span{font-size:8.6pt}
-  .bx dl>div{grid-template-columns:20.5mm minmax(0,1fr);gap:0 2mm;padding:1.05mm 0;border-bottom-width:.6px;break-inside:avoid}
-  .bx dt{font-size:9.4pt;line-height:1.45}
-  .bx dd{font-size:9.8pt;line-height:1.45}
-  .top{margin-top:2.6mm;padding:.8mm 4.5mm 1.4mm;border-radius:3mm}
-  .top h3{margin:1.8mm 0 0;font-size:9.2pt}
-  .pt{margin-top:1.4mm;padding-left:4.8mm;font-size:9.8pt;line-height:1.5}
-  .pt li{margin:.9mm 0}
-  .s2 .bx{margin-top:6mm}
-  .s2 .bx h2{margin-bottom:.6mm}
-  .s2 .bx dl>div{padding:1.5mm 0}
+  .bx h2{padding-bottom:.6mm;border-bottom-width:1.4px;font-size:11.4pt}
+  .bx h2 span{font-size:8.4pt}
+  .bx dl>div{grid-template-columns:19.5mm minmax(0,1fr);gap:0 2mm;padding:.78mm 0;border-bottom-width:.6px;break-inside:avoid}
+  .bx dt{font-size:9.1pt;line-height:1.42}
+  .bx dd{font-size:9.5pt;line-height:1.42}
+  .top{margin-top:2mm;padding:.4mm 4.5mm 1mm;border-radius:3mm}
+  .top h3{margin:1.4mm 0 0;font-size:9pt}
+  .pt{margin-top:1mm;padding-left:4.8mm;font-size:9.2pt;line-height:1.42}
+  .pt li{margin:.6mm 0}
+  .s2 .bx{margin-top:4mm}
+  .s2 .bx dl>div{padding:1.15mm 0;grid-template-columns:20.5mm minmax(0,1fr)}
+  .s2 .bx dt{font-size:9.4pt}
+  .s2 .bx dd,.s2 .pt{font-size:9.9pt}
 }
 </style>
 <div class="b">
@@ -432,7 +433,7 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
     <button class="icon-btn" id="themeBtn" type="button"></button>
   </nav>
   <h1>세포생물학 기말 · 아침 요약</h1>
-  <p class="lead">노란 칸부터 보세요. 시간이 없으면 노란 칸과 맨 아래 서술형만 봐도 됩니다.</p>
+  <p class="lead">노란 칸부터 보세요. 시간이 없으면 노란 칸과 맨 아래 서술형 쓰는 법을 먼저 보세요.</p>
 
   <section class="bx top">
     <div class="two-c">
@@ -470,15 +471,18 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
         <h2>단백질 조절 <span>11/3</span></h2>
         <dl>
         <div><dt>알로스테릭</dt><dd>활성 부위가 아닌 <b>조절 부위</b>에 비공유결합 → 모양이 바뀐다</dd></div>
+          <div><dt>협동성</dt><dd>기질 하나가 붙으면 <b>나머지 자리도 잘 붙는다</b>. 예: 헤모글로빈과 산소</dd></div>
         <div><dt>되먹임 억제</dt><dd><b>최종 생성물</b>이 초기 효소를 막는다. 기질과 닮을 필요 없음</dd></div>
         <div><dt>인산화</dt><dd>kinase가 붙이고 phosphatase가 뗀다(공유결합). 붙는다고 늘 켜지는 건 아니다</dd></div>
         <div><dt>GTP 스위치</dt><dd>GTP = ON, GDP = OFF. <b>켜고 끄는 건 가역적</b>, 가수분해 때문에 <b>사이클은 한 방향</b>(비가역)</dd></div>
+          <div><dt>운동단백질</dt><dd>ATP 가수분해를 되돌릴 수 없어 <b>한 방향</b>으로만 걷는다</dd></div>
         </dl>
       </section>
       <section class="bx" style="order:2">
         <h2>단백질 연구법 <span>11/3</span></h2>
         <dl>
-        <div><dt>크로마토<wbr>그래피</dt><dd>먼저 나오는 것. 이온 교환: <b>구슬과 같은 전하</b> / 젤 여과: <b>큰 것</b> / 친화: <b>안 붙는 것 전부</b></dd></div>
+        <div><dt>항체</dt><dd>항원결합부위에 맞는 것만 결합. 순수 분리, 꼬리표(형광·금 입자)</dd></div>
+          <div><dt>크로마토<wbr>그래피</dt><dd>먼저 나오는 것. 이온 교환: <b>구슬과 같은 전하</b> / 젤 여과: <b>큰 것</b> / 친화(제일 중요): <b>안 붙는 것 전부</b></dd></div>
         <div><dt>전기영동</dt><dd>SDS-PAGE는 크기(작을수록 멀리), IEF는 pI, 2D는 둘 다</dd></div>
         <div><dt>질량분석</dt><dd>트립신으로 조각 → <b>m/z</b> → 유전자로 예측한 값과 대조</dd></div>
         <div><dt>구조</dt><dd>X선: <b>결정 필요</b>, 해상도 최고 / Cryo-EM: 급속 냉동, 결정 불필요, 막단백질·거대 복합체</dd></div>
@@ -498,23 +502,27 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
       <section class="bx" style="order:3">
         <h2>핵과 리보솜 <span>11/4</span></h2>
         <dl>
-        <div><dt>수입</dt><dd>NLS + importin으로 들어와 핵 안에서 <b>Ran-GTP를 만나면 내린다</b></dd></div>
+        <div><dt>핵공복합체</dt><dd><b>뉴클레오포린</b> 약 30종, 8중 대칭. 40~60 kDa 이하는 <b>그냥 확산</b>, 크면 <b>신호 서열 + 수송 단백질 + Ran-GTP</b></dd></div>
+          <div><dt>수입</dt><dd>NLS + importin으로 들어와 핵 안에서 <b>Ran-GTP를 만나면 내린다</b></dd></div>
         <div><dt>수출</dt><dd>NES + exportin + <b>Ran-GTP</b>로 나가 세포질에서 <b>GTP가 분해되면 내린다</b></dd></div>
         <div><dt>핵에서 쓸 단백질</dt><dd>히스톤·전사인자·리보솜 단백질은 <b>세포질 자유 리보솜</b>에서 만들어 NLS로 들여온다</dd></div>
-        <div><dt>인</dt><dd><b>막이 없다</b>(LLPS). rRNA 합성 + 소단위체 조립. <b>5S만 핵질</b>에서 Pol III가 만든다</dd></div>
+        <div><dt>인</dt><dd>약한 결합으로 뭉친 <b>막 없는</b> 방울(LLPS). rRNA 합성 + 소단위체 조립. <b>5S만 핵질</b>에서 Pol III가 만든다</dd></div>
         <div><dt>이중막의 의의</dt><dd><b>전사와 번역의 시공간적 분리</b></dd></div>
         <div><dt>A·P·E</dt><dd>새 tRNA 진입 → 자라는 사슬 → 빈 tRNA 퇴장</dd></div>
+          <div><dt>항생제</dt><dd><b>세균 리보솜만</b> 막는다(선택적 독성)</dd></div>
         </dl>
       </section>
       <section class="bx" style="order:5">
         <h2>골지체·리소좀·소낭 <span>11/10</span></h2>
         <dl>
         <div><dt>골지체</dt><dd>시스 입구 → 메디알 작업 → 트랜스 출구. <b>시스터나 자체가 나아가고</b> 효소만 COPI로 되돌아온다</dd></div>
+          <div><dt>잘라서 성숙</dt><dd>전구체를 잘라 활성형으로. 예: 인슐린</dd></div>
         <div><dt>피복</dt><dd><b>COPII 직진</b>(소포체→골지) / <b>COPI 후진</b> / <b>클라트린</b>(세포막→엔도솜, TGN→리소좀)</dd></div>
-        <div><dt>M6P</dt><dd>리소좀행 표지. 없으면 효소가 세포 밖으로 샌다 = <b>I-세포병</b></dd></div>
-        <div><dt>산성화</dt><dd>효소를 켜려는 게 아니라 합쳐질 때 리소좀의 산성이 <b>묽어지지 않게</b>. 효소는 리소좀에서 이미 활성</dd></div>
+        <div><dt>M6P</dt><dd><b>만노스</b>에 인산을 붙인 리소좀행 표지. 없으면 효소가 세포 밖으로 샌다 = <b>I-세포병</b></dd></div>
+        <div><dt>산성화</dt><dd>H⁺ 펌프가 한다. 효소를 켜려는 게 아니라 합쳐질 때 리소좀의 산성이 <b>묽어지지 않게</b>. 효소는 리소좀에서 이미 활성</dd></div>
         <div><dt>소낭의 한살이</dt><dd>클라트린 코팅 → <b>다이나민</b>이 절단 → 피복 벗음 → <b>Rab-GTP</b> 테더링 → <b>v/t-SNARE</b>가 꼬여 융합</dd></div>
-        <div><dt>LDL</dt><dd>수용체 + 클라트린 → 엔도솜 → <b>수용체는 재활용</b>, 리소좀에서 콜레스테롤 방출</dd></div>
+        <div><dt>세포내섭취</dt><dd>음세포작용: <b>가리지 않고</b> / 수용체 매개: <b>맞는 것만</b></dd></div>
+          <div><dt>LDL</dt><dd>수용체 + 클라트린 → 엔도솜 → <b>수용체는 재활용</b>, 리소좀에서 콜레스테롤 방출</dd></div>
         </dl>
       </section>
     </div>
@@ -531,6 +539,8 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
         <div><dt>꼬리</dt><dd>포화·trans는 곧아서 유동성 ↓, <b>cis는 꺾여서 ↑</b></dd></div>
         <div><dt>이중층 증거</dt><dd>랑뮈에 수조: 적혈구 지질을 펼치면 표면적의 <b>2배</b></dd></div>
         <div><dt>모임</dt><dd>마이셀: 단일층, 꼬리 1개 / 리포솜: 이중층, 꼬리 2개</dd></div>
+          <div><dt>지질 뗏목</dt><dd>스핑고지질 + 콜레스테롤이 뭉친 단단한 구역. 수용체와 신호 단백질을 싣는다</dd></div>
+          <div><dt>당지질</dt><dd>바깥 면의 안테나. <b>세포 인식</b>, ABO 혈액형</dd></div>
         </dl>
       </section>
       <section class="bx" style="order:2">
@@ -541,8 +551,10 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
         <div><dt>세포예정사</dt><dd>Ca²⁺ 유입 → 스크램블레이스 → PS 노출 → 먹힘</dd></div>
         <div><dt>방향</dt><dd><b>내강 쪽 = 세포 바깥쪽</b></dd></div>
         <div><dt>온도</dt><dd>추우면 불포화 ↑, 더우면 포화 ↑. 콜레스테롤은 <b>완충제</b></dd></div>
-        <div><dt>FRAP</dt><dd>지운 자리가 다시 밝아지는 속도 = 유동성</dd></div>
+        <div><dt>유동 모자이크</dt><dd>사람·생쥐 세포를 융합하니 막단백질이 <b>섞였다</b></dd></div>
+          <div><dt>FRAP</dt><dd>지운 자리가 다시 밝아지는 속도 = 유동성</dd></div>
         <div><dt>막단백질</dt><dd>조금이라도 박히면 <b>내재성</b>(지질 연결 포함), 붙기만 하면 표재성</dd></div>
+          <div><dt>막관통</dt><dd><b>α나선</b>이 골격의 극성을 가린다. 바깥은 소수성, 안은 친수성. 예외: β원통(포린)</dd></div>
         </dl>
       </section>
       <section class="bx" style="order:9">
@@ -550,7 +562,7 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
         <ol class="pt">
         <li><b>달라진 것</b>을 한 문장으로 짚고, <b>그래서 막히는 단계</b>를 순서대로 쓰고, <b>세포에 생기는 일</b>로 끝낸다. 단계마다 한 문장, "~한다"로.</li>
         <li>"A와 B를 활용해서"가 있으면 답에 <b>A와 B를 둘 다</b> 이름으로 쓴다.</li>
-        <li>의의가 막막하면 이 넷을 떠올린다. <b>방향성</b>(가수분해는 되돌릴 수 없다) · <b>구획화</b>(나눠서 다른 환경을 지킨다) · <b>선택적 투과성</b>(통로와 수송체가 고른다) · <b>구조가 기능을 정한다</b>(결합하면 모양이 바뀐다)</li>
+        <li>의의가 막막하면 이 넷을 떠올린다. <b>방향성</b>(가수분해는 되돌릴 수 없다) · <b>구획화</b>(나눠서 다른 환경을 지킨다. 대신 구획을 이을 소낭과 핵공이 필요하다) · <b>선택적 투과성</b>(통로와 수송체가 고른다) · <b>구조가 기능을 정한다</b>(결합하면 모양이 바뀐다)</li>
         </ol>
       </section>
     </div>
@@ -560,10 +572,13 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
         <dl>
         <div><dt>수동 / 능동</dt><dd>구배를 따라 / <b>거슬러, 펌프만</b>. 이온은 작아도 이중층을 못 지난다</dd></div>
         <div><dt>확산</dt><dd>단순은 계속 빨라지고, 촉진은 <b>포화</b>된다</dd></div>
+          <div><dt>포도당 수송체</dt><dd><b>D형만</b> 붙는다. 방향은 구배가 정한다</dd></div>
         <div><dt>전기화학</dt><dd>Na⁺는 두 힘이 모두 안쪽 → 쏟아져 들어옴. K⁺는 두 힘이 반대 → 순이동 거의 0</dd></div>
-        <div><dt>Na⁺-K⁺ 펌프</dt><dd><b>Na⁺ 3개 밖, K⁺ 2개 안</b>. ATP로 스스로 인산화</dd></div>
+        <div><dt>펌프 세 종류</dt><dd><b>ATP</b> 구동 / 다른 물질의 <b>구배</b> 구동 / <b>빛</b> 구동</dd></div>
+          <div><dt>Na⁺-K⁺ 펌프</dt><dd><b>Na⁺ 3개 밖, K⁺ 2개 안</b>. ATP로 스스로 인산화</dd></div>
         <div><dt>장의 포도당</dt><dd>Na⁺와 <b>동방향</b>으로 들어와 <b>단일 수송체</b>로 혈액 쪽에 나간다</dd></div>
         <div><dt>통로 / 수송체</dt><dd>여닫을 때만 변형, 빠름, 순행만 / 용질이 붙을 때마다 변형</dd></div>
+          <div><dt>통로를 여는 것</dt><dd><b>막전위</b> / <b>리간드</b> / <b>기계적 힘</b>(청각 털세포)</dd></div>
         </dl>
       </section>
       <section class="bx" style="order:4">
@@ -573,16 +588,20 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
         <div><dt>활동전위</dt><dd><b>Na⁺ 통로 열림</b>(유입, +40 mV) → Na⁺ <b>불활성</b>, <b>K⁺ 통로 열림</b>(유출) → 과분극 → 복귀</dd></div>
         <div><dt>폐쇄 / 불활성</dt><dd>자극이 오면 열림 / <b>자극이 와도 못 열림</b> → 한 방향으로만 전도</dd></div>
         <div><dt>신경말단</dt><dd><b>Ca²⁺ 유입</b> → 소낭 융합 → 신경전달물질 방출</dd></div>
+          <div><dt>화학 신호로 바꾸는 까닭</dt><dd>신호를 <b>결합, 해석, 기록</b>할 수 있다</dd></div>
         <div><dt>흥분 / 억제</dt><dd>Na⁺ 유입 → 탈분극 / Cl⁻ 통로 → 탈분극이 어려움</dd></div>
         <div><dt>패치클램프</dt><dd>통로 하나의 전류. 열리거나 닫히거나 <b>둘 중 하나</b></dd></div>
+          <div><dt>광유전학</dt><dd><b>빛</b>으로 열리는 통로로돕신을 넣어 원하는 뉴런만 켠다</dd></div>
         </dl>
       </section>
       <section class="bx" style="order:5">
         <h2>신호전달 <span>12/1 · 12/2</span></h2>
         <dl>
-        <div><dt>GPCR</dt><dd>막을 <b>7번</b> 관통. 스스로 <b>GEF</b> 역할 → Gα-GTP와 Gβγ로 분리. 끄는 건 Gα 자신</dd></div>
-        <div><dt>Gs</dt><dd>Gαs → <b>AC</b> → cAMP → <b>PKA</b></dd></div>
-        <div><dt>Gq</dt><dd>Gαq → <b>PLC</b> → <b>IP₃</b>(소포체 Ca²⁺ 방출) + <b>DAG</b>(막에 남음) → <b>PKC</b></dd></div>
+        <div><dt>표면 수용체</dt><dd><b>이온 통로</b> 연계 / <b>G 단백질</b> 연계 / <b>효소</b> 연계(RTK)</dd></div>
+          <div><dt>빠름 / 느림</dt><dd>이미 있는 단백질을 켜고 끔 / <b>유전자 발현</b>을 바꿈</dd></div>
+          <div><dt>GPCR</dt><dd>막을 <b>7번</b> 관통. 스스로 <b>GEF</b> 역할 → Gα-GTP와 Gβγ로 분리. 끄는 건 Gα 자신</dd></div>
+        <div><dt>Gs</dt><dd>Gαs → <b>AC</b>(아데닐산 고리화효소) → cAMP → <b>PKA</b></dd></div>
+        <div><dt>Gq</dt><dd>Gαq → <b>PLC</b>(인지질 가수분해효소 C) → <b>IP₃</b>(소포체 Ca²⁺ 방출) + <b>DAG</b>(막에 남음) → <b>PKC</b></dd></div>
         <div><dt>작은 GTPase</dt><dd>Ran·Rab. 켜는 건 <b>GEF</b>, 끄는 건 <b>GAP</b></dd></div>
         <div><dt>왜 GTP인가</dt><dd><b>스스로 꺼진다</b>(타이머) / <b>한 방향</b>(비가역) / ATP와 <b>역할 분담</b>(비공유 스위치)</dd></div>
         </dl>
