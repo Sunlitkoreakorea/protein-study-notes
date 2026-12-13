@@ -578,7 +578,7 @@ function renderRun() {
   /* 문제만 풀기: the round in progress, if there is one */
   const q = readJSON('cellbio-quiz-v1'), qn = (q.ids || []).length, qd = (q.ids || []).filter(id => (q.ans || {})[id] != null).length, all = LESSONS.reduce((s, L) => s + L.total, 0), on = qd && qd < qn;
   const wn = Object.values(readJSON('cellbio-wrong-v1')).filter(e => !e.out).length;
-  $('qzc').innerHTML = '<div><h2>문제만 풀기</h2><p>' + (on ? qn + '문항 중 ' + qd + '문항을 풀었습니다.' : '수업 페이지의 퀴즈 ' + all + '문항을 한 문제씩 이어서 풉니다.') + (wn ? ' 오답 노트에 ' + wn + '문항이 있습니다.' : on ? '' : ' 틀린 문제는 오답 노트에 모입니다.') + '</p>' +
+  $('qzc').innerHTML = '<div><h2>문제만 풀기</h2><p>' + (on ? qn + '문항 중 ' + qd + '문항을 풀었습니다.' : '수업 페이지의 퀴즈 ' + all + '문항을 한 문제씩 이어서 풉니다.') + ' 응용 서술형 14문항도 있습니다.' + (wn ? ' 오답 노트에 ' + wn + '문항이 있습니다.' : on ? '' : ' 틀린 문제는 오답 노트에 모입니다.') + '</p>' +
     (on ? '<div class="rp"><i style="--p:' + (qd / qn) + '"></i></div>' : '') + '</div><span class="rg">' + (on ? '이어서 풀기' : '문제 풀기') + ICON('arrow') + '</span>';
 }
 $('days').addEventListener('click', e => {
