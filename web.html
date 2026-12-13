@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>개념 거미줄</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d7a5a'/%3E%3Ccircle cx='12.5' cy='13' r='4.5' fill='white'/%3E%3Ccircle cx='21' cy='20.5' r='5' fill='white' fill-opacity='.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f5f0; --card:#ffffff; --ink:#17201b; --muted:#56675d; --line:#dde3dc; --line-2:#e9ede7;
+  --brand:#1d7a5a; --brand-ink:#0f4d39; --brand-soft:#e1f2ea;
+  --star:#c8372d; --star-soft:#fde8e5;
+  --warn:#7a5200; --warn-soft:#fcf1d8; --warn-line:#eed592;
+  --info:#1f5f99; --info-soft:#e7f0fa; --info-line:#c3d9ef;
+  --note:#6b3fa0; --note-soft:#f2eafa; --note-line:#dac8ee;
+  --ok:#17703a; --ok-soft:#e2f4e8; --bad:#b3261e; --bad-soft:#fbe7e5;
+  --quiz-bg:#f7f9f4;
+  --gold:#b07c08; --gold-soft:#fcf3dc;
+  --svg-a:#a8d6c3; --svg-b:#5fa98a; --svg-c:#e9b44c; --svg-d:#d9695f; --svg-e:#6d9bd1; --svg-line:#6c7b72;
+  --shadow:0 1px 2px rgba(20,40,30,.05),0 20px 44px -26px rgba(20,40,30,.22);
+  --sel:rgba(29,122,90,.2);
+  --m-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E");
+  --m-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --m-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1412; --card:#171e1b; --ink:#e7ede9; --muted:#9fb2a7; --line:#29342f; --line-2:#212a26;
+    --brand:#52c79c; --brand-ink:#aeeed6; --brand-soft:#16302a;
+    --star:#ff8d7e; --star-soft:#3a1e1b;
+    --warn:#f0c76a; --warn-soft:#2f260f; --warn-line:#56461a;
+    --info:#8fc2f0; --info-soft:#13263a; --info-line:#24475f;
+    --note:#cbabf0; --note-soft:#251b36; --note-line:#44335f;
+    --ok:#72dd99; --ok-soft:#13301f; --bad:#ff968c; --bad-soft:#3a1d1a;
+    --quiz-bg:#131a17;
+    --gold:#f2c14e; --gold-soft:#2f2710;
+    --svg-a:#2f6b57; --svg-b:#52c79c; --svg-c:#d2a13c; --svg-d:#e0786d; --svg-e:#6aa0dc; --svg-line:#8fa398;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 20px 44px -26px rgba(0,0,0,.7);
+    --sel:rgba(82,199,156,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1412; --card:#171e1b; --ink:#e7ede9; --muted:#9fb2a7; --line:#29342f; --line-2:#212a26;
+  --brand:#52c79c; --brand-ink:#aeeed6; --brand-soft:#16302a;
+  --star:#ff8d7e; --star-soft:#3a1e1b;
+  --warn:#f0c76a; --warn-soft:#2f260f; --warn-line:#56461a;
+  --info:#8fc2f0; --info-soft:#13263a; --info-line:#24475f;
+  --note:#cbabf0; --note-soft:#251b36; --note-line:#44335f;
+  --ok:#72dd99; --ok-soft:#13301f; --bad:#ff968c; --bad-soft:#3a1d1a;
+  --quiz-bg:#131a17;
+  --gold:#f2c14e; --gold-soft:#2f2710;
+  --svg-a:#2f6b57; --svg-b:#52c79c; --svg-c:#d2a13c; --svg-d:#e0786d; --svg-e:#6aa0dc; --svg-line:#8fa398;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 20px 44px -26px rgba(0,0,0,.7);
+  --sel:rgba(82,199,156,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px;scrollbar-color:var(--line) transparent;color-scheme:light dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16.5px/1.8 "Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  letter-spacing:-.006em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+::selection{background:var(--sel)}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:8px}
+a{color:var(--brand);text-decoration:none;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+.i{width:1.12em;height:1.12em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.i.fill{fill:currentColor;stroke:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- layout ---------- */
+.topbar{display:none}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:30px 16px 28px 24px;border-right:1px solid var(--line);scrollbar-width:thin}
+.side .course{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 3px}
+.side h1{font-size:17px;line-height:1.4;margin:0 0 18px;letter-spacing:-.025em;font-weight:750}
+.progress{margin:0 0 14px;padding:13px 14px 12px;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.progress .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.progress .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line-2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:100%;background:var(--brand);transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.grp{font-size:12px;font-weight:700;color:var(--muted);margin:20px 0 6px 10px}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;color:var(--ink);font-size:14.3px;line-height:1.4;transition:background .15s}
+.toc a:hover{background:var(--line-2)}
+.toc a.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:650}
+.toc .n{flex:none;width:23px;height:23px;border-radius:7px;background:var(--line-2);display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.toc a.on .n{background:var(--brand);color:#fff}
+.toc .t{flex:1}
+.toc .sc{flex:none;font-size:11.5px;font-weight:700;color:var(--muted);min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.toc .sc.done{color:var(--ok)}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--ink);transition:border-color .15s,color .15s}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.side .icon-btn{margin:22px 0 0 4px}
+main{padding:44px 40px 140px;min-width:0}
+.wrap{max-width:800px;margin:0 auto}
+
+/* ---------- hero ---------- */
+.hero{padding:10px 0 30px}
+.hero h2{font-size:clamp(32px,4.6vw,50px);line-height:1.16;margin:0 0 14px;letter-spacing:-.04em;font-weight:820;text-wrap:balance}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);margin:0 0 18px}
+.hero .meta span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:middle;margin-right:14px;opacity:.6}
+.hero .intro{margin:0;color:var(--ink);opacity:.86;max-width:60ch;font-size:16.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:550;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.chip.gold{color:var(--ink);background:var(--gold-soft);border-color:transparent}
+.chip.gold .i{color:var(--gold)}
+.chip.red{color:var(--star);background:var(--star-soft);border-color:transparent}
+.chip.warn{color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}
+.chip.note{color:var(--note);background:var(--note-soft);border-color:var(--note-line)}
+.chip.info{color:var(--info);background:var(--info-soft);border-color:var(--info-line)}
+
+details.scope{border:1px solid var(--line);border-radius:18px;background:var(--card);margin:0 0 40px}
+details.scope>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 20px;font-weight:700;font-size:15.5px}
+details.scope>summary::-webkit-details-marker{display:none}
+details.scope>summary .i{color:var(--brand);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.scope[open]>summary .i.chev{transform:rotate(90deg)}
+details.scope>summary small{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+details.scope>div{padding:0 22px 18px;font-size:15.3px}
+details.scope ul{margin:0;padding-left:20px}
+details.scope li{margin:6px 0}
+details.scope li::marker{color:var(--brand)}
+
+/* ---------- units ---------- */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin:0 0 44px;overflow:hidden}
+.unit-head{display:flex;gap:18px;align-items:flex-start;padding:32px 34px 8px}
+.unit-head .no{flex:none;width:44px;height:44px;border-radius:13px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;margin-top:2px}
+.unit-head h3{margin:0;font-size:clamp(22px,2.7vw,28px);line-height:1.3;letter-spacing:-.035em;font-weight:780;text-wrap:balance}
+.unit-head .lead{margin:8px 0 0;color:var(--muted);font-size:15.4px;line-height:1.7}
+.body{padding:4px 34px 28px}
+.body h4{font-size:17.5px;margin:34px 0 10px;display:flex;align-items:center;gap:9px;letter-spacing:-.025em;font-weight:720}
+.body h4::before{content:"";width:5px;height:17px;border-radius:3px;background:var(--brand);flex:none}
+.body p{margin:9px 0}
+.body ul,.body ol{margin:9px 0;padding-left:22px}
+.body li{margin:6px 0}
+.body li::marker{color:var(--brand)}
+.mk{font-style:normal;background:linear-gradient(transparent 60%,var(--star-soft) 60%);box-shadow:inset 0 -2px 0 var(--star);padding:0 1px}
+b.k{color:var(--brand-ink);font-weight:720}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace;background:var(--brand-soft);padding:1px 6px;border-radius:6px}
+
+.co{border-radius:14px;padding:14px 18px;margin:20px 0;border:1px solid;font-size:15.3px;line-height:1.75}
+.co>b:first-child{display:flex;align-items:center;gap:7px;font-size:13.2px;font-weight:720;margin-bottom:4px;letter-spacing:0}
+.co.lecture{background:var(--info-soft);border-color:var(--info-line)}
+.co.lecture>b:first-child{color:var(--info)}
+.co.warn{background:var(--warn-soft);border-color:var(--warn-line)}
+.co.warn>b:first-child{color:var(--warn)}
+.co.note{background:var(--note-soft);border-color:var(--note-line)}
+.co.note>b:first-child{color:var(--note)}
+.co.core{background:var(--brand-soft);border-color:transparent}
+.co.core>b:first-child{color:var(--brand-ink)}
+.co p{margin:5px 0}.co ul{margin:5px 0}
+
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.62;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+thead th{background:var(--brand-soft);color:var(--brand-ink);font-weight:700;font-size:13.5px;white-space:nowrap;border-bottom-color:var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{font-weight:650;background:color-mix(in srgb,var(--brand-soft) 40%,transparent);white-space:nowrap}
+
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:16px 0}
+.flow .st{flex:1 1 118px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.flow .st b{display:block;font-size:12px;color:var(--brand);margin-bottom:2px}
+.flow .ar{align-self:center;color:var(--muted);font-weight:700}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px;margin:16px 0}
+.map a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink);font-size:14.2px;line-height:1.45;transition:border-color .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.map a:hover{border-color:var(--brand);transform:translateY(-1px)}
+.map a b{display:block;color:var(--brand);font-size:12px}
+.fig{margin:22px 0;padding:18px 12px 12px;text-align:center;background:var(--bg);border-radius:16px}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:13.2px;color:var(--muted);margin-top:8px;line-height:1.55}
+.svg-t{fill:var(--ink);font:600 13px "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif}
+.svg-s{fill:var(--muted);font:500 11.5px "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif}
+.svg-line{stroke:var(--svg-line);fill:none;stroke-width:1.6}
+.svg-a{fill:var(--svg-a)}.svg-b{fill:var(--svg-b)}.svg-c{fill:var(--svg-c)}.svg-d{fill:var(--svg-d)}.svg-e{fill:var(--svg-e)}
+.svg-bg{fill:var(--bg)}
+.sf-n{fill:var(--card);stroke:var(--svg-line);stroke-width:1.4}
+.sf-a{fill:var(--brand-soft);stroke:var(--svg-b);stroke-width:1.6}
+.sf-c{fill:var(--warn-soft);stroke:var(--svg-c);stroke-width:1.6}
+.sf-d{fill:var(--bad-soft);stroke:var(--svg-d);stroke-width:1.6}
+.sf-e{fill:var(--info-soft);stroke:var(--svg-e);stroke-width:1.4}
+.fig.overview{background:var(--card);border:1px solid var(--line);margin:0 0 44px;padding:22px 22px 14px}
+.ov{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;text-align:left}
+.ov-h{margin:0 0 12px;font-weight:760;font-size:15.5px;letter-spacing:-.025em}
+.ov-h small{display:block;font-weight:500;color:var(--muted);font-size:12.8px;letter-spacing:0;margin-top:1px}
+.ov-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px}
+.ov-l{flex:0 0 122px;font-size:12.8px;font-weight:650;color:var(--muted)}
+.ov-s .ov-l{flex-basis:100%}
+.ov a{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 5px;border-radius:9px;background:var(--brand-soft);color:var(--brand-ink);font-size:13.6px;font-weight:620;line-height:1.5;transition:background .15s}
+.ov a:hover{background:color-mix(in srgb,var(--brand) 22%,var(--brand-soft))}
+.ov a b{display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:6px;background:var(--brand);color:#fff;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.ov-note{font-size:12.8px;color:var(--muted)}
+.ov-ar{position:relative;height:30px;margin:-4px 0 4px;padding-left:30px;display:flex;align-items:center;font-size:12.5px;color:var(--muted)}
+.ov-ar::before{content:"";position:absolute;left:19px;top:2px;width:2px;height:19px;background:var(--svg-line)}
+.ov-ar::after{content:"";position:absolute;left:15px;top:20px;border:5px solid transparent;border-top:7px solid var(--svg-line);border-bottom:0}
+.fig-scroll{overflow-x:auto;scrollbar-width:thin}
+
+details.slides{margin:0 34px 28px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+details.slides>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px 16px;font-weight:650;font-size:15px}
+details.slides>summary::-webkit-details-marker{display:none}
+details.slides>summary .i{color:var(--brand);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.slides[open]>summary .i.chev{transform:rotate(90deg)}
+details.slides>summary small{margin-left:auto;font-weight:500;color:var(--muted);font-size:12.5px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:2px 14px 14px}
+.sthumb{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.sthumb:hover{border-color:var(--brand);transform:translateY(-1px)}
+.sthumb img{display:block;width:100%;height:auto}
+.sthumb span{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.62);color:#fff;border-radius:6px;padding:1px 7px}
+dialog.lb{padding:0;border:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible}
+dialog.lb::backdrop{background:rgba(8,12,10,.84)}
+dialog.lb img{display:block;max-width:96vw;max-height:84vh;width:auto;height:auto;border-radius:10px;background:#fff;margin:0 auto}
+.lb-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:12px;color:#fff;font-size:13.5px}
+.lb-bar button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:6px 13px;cursor:pointer;font-size:13px}
+.lb-bar button:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- quiz ---------- */
+.quiz{border-top:1px solid var(--line);background:var(--quiz-bg);padding:28px 34px 30px}
+.quiz-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px}
+.quiz-h h4{margin:0;font-size:18px;letter-spacing:-.025em;display:flex;align-items:center;gap:8px}
+.quiz-h h4 .i{color:var(--brand)}
+.lv{font-size:11.5px;font-weight:750;color:#fff;background:var(--star);border-radius:6px;padding:2px 8px}
+.quiz-h .sc{margin-left:auto;font-weight:750;color:var(--brand-ink);font-size:14.5px;font-variant-numeric:tabular-nums}
+.quiz-sub{font-size:13.6px;color:var(--muted);margin:0 0 16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;margin:14px 0;transition:border-color .3s}
+.q.is-ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.q.is-no{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.q .qn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px -8px 2px 0;font-size:12.5px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.q .qt{font-weight:620;line-height:1.72;font-size:16.2px}
+.q .qt ul{font-weight:450;margin:10px 0 2px;padding:10px 14px;list-style:none;background:var(--bg);border-radius:12px;font-size:15.4px}
+.q .qt li{margin:3px 0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:flex;align-items:flex-start;gap:10px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;line-height:1.6;font-size:15.3px;transition:border-color .15s,background .15s,opacity .2s}
+.opt:hover:not(:disabled){border-color:var(--brand);background:color-mix(in srgb,var(--brand-soft) 45%,var(--card))}
+.opt:active:not(:disabled){transform:translateY(1px)}
+.opt .m{flex:none;font-weight:800;color:var(--muted);min-width:20px}
+.opt>span:last-child{flex:1}
+.opt:disabled{cursor:default}
+.opt.right,.opt.wrong{padding-right:12px}
+.opt.right::after,.opt.wrong::after{content:"";flex:none;width:18px;height:18px;margin-top:3px;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .m{color:var(--ok)}
+.opt.right::after{background:var(--ok);-webkit-mask-image:var(--m-check);mask-image:var(--m-check)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .m{color:var(--bad)}
+.opt.wrong::after{background:var(--bad);-webkit-mask-image:var(--m-x);mask-image:var(--m-x)}
+.opt.dim{opacity:.55}
+.why{margin-top:14px;padding:13px 16px;border-radius:12px;font-size:15px;line-height:1.75;background:var(--bg)}
+.why.ok{background:var(--ok-soft)}.why.no{background:var(--bad-soft)}
+.why b.v{display:flex;align-items:center;gap:6px;font-size:13.6px;margin-bottom:3px}
+.why.ok b.v{color:var(--ok)}.why.no b.v{color:var(--bad)}
+@media (prefers-reduced-motion:no-preference){
+  .why.pop{animation:reveal .42s cubic-bezier(.16,1,.3,1)}
+  .opt.right.pop::after,.opt.wrong.pop::after{animation:stamp .36s cubic-bezier(.16,1,.3,1)}
+}
+@keyframes reveal{from{opacity:.25;transform:translateY(-6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@keyframes stamp{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.quiz-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;font-size:14px;color:var(--muted)}
+.quiz-f .next{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14.2px;padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--brand-ink)}
+.quiz-f .next:hover{border-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 13px;cursor:pointer;font-size:13.5px;font-weight:600}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ---------- summary ---------- */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px 34px}
+.sum h3{margin:0 0 4px;font-size:26px;letter-spacing:-.035em}
+.big{font-size:52px;font-weight:820;color:var(--brand);letter-spacing:-.04em;line-height:1.05;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.srow{display:grid;grid-template-columns:30px 1fr 64px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14.6px}
+.srow:last-child{border-bottom:0}
+.srow .bar{margin:5px 0 0}
+.wrongs{margin-top:28px}
+.wrongs h4{margin:0 0 8px;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.wrongs h4 .i{color:var(--bad)}
+.wrongs p{margin:0;color:var(--muted);font-size:14.5px}
+.wrongs a{display:flex;gap:12px;align-items:baseline;padding:10px 12px;margin:0 -12px;border-radius:10px;color:var(--ink);font-size:14.6px;line-height:1.55}
+.wrongs a:hover{background:var(--bg)}
+.wrongs a b{flex:none;color:var(--bad);font-size:12.5px;min-width:76px;font-variant-numeric:tabular-nums}
+
+/* ---------- personal star system ---------- */
+.stars{display:inline-flex;align-items:center}
+.sb{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);opacity:.5;transition:opacity .15s,color .15s,transform .18s cubic-bezier(.16,1,.3,1)}
+.sb .i{width:18px;height:18px;stroke-width:1.7}
+.sb:hover{opacity:1;color:var(--gold);transform:scale(1.14)}
+.sb.on{opacity:1;color:var(--gold)}
+.sb.on .i{fill:currentColor}
+.u-stars{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding-top:2px}
+.u-stars>span:first-child{font-size:11.5px;font-weight:650;color:var(--muted);padding-right:6px}
+.unit-head>div:not(.u-stars){flex:1;min-width:0}
+.starbox{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.starbox .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.starbox .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.star-toggle{width:100%;justify-content:center;margin-top:9px}
+.star-toggle .i{color:var(--gold)}
+.star-toggle[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
+.star-toggle:disabled{opacity:.5;cursor:not-allowed}
+.star-toggle:disabled:hover{border-color:var(--line);color:var(--ink)}
+.toc .stv{flex:none;display:inline-flex;color:var(--gold)}
+.toc .stv .i{width:11px;height:11px}
+.star-bar{position:sticky;top:14px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:11px 14px;margin:0 0 26px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--gold);box-shadow:var(--shadow);font-weight:650;font-size:14.5px}
+.star-bar[hidden]{display:none}
+.star-bar>.i{color:var(--gold)}
+.star-bar #starRetry{margin-left:auto}
+.star-bar .btn:disabled{opacity:.5;cursor:not-allowed}
+body.star-only .hero,body.star-only details.scope,body.star-only .fig.overview{display:none}
+body.star-only .unit:not(.has-star){display:none}
+body.star-only .unit:not(.u-star)>.body,body.star-only .unit:not(.u-star)>details.slides{display:none}
+body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
+.starlist h4 .i{color:var(--gold)}
+.starlist a b{color:var(--ink)}
+.starlist .lvs{display:inline-flex;color:var(--gold);margin-right:6px;vertical-align:-1px}
+.starlist .lvs .i{width:11px;height:11px}
+
+/* ---------- exam-prep hub link & date tag ---------- */
+.hub-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;padding:5px 11px 5px 7px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--brand-ink);font-size:12.8px;font-weight:650;transition:border-color .15s}
+.hub-link:hover{border-color:var(--brand)}
+.hub-link .i{transform:rotate(180deg);color:var(--brand)}
+.dtag{display:inline-flex;align-items:center;padding:1px 9px;border-radius:99px;background:var(--brand-soft);color:var(--brand-ink);font-weight:700}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  html{scroll-padding-top:72px}
+  .layout{display:block}
+  .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:12px;padding:10px 16px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar b{font-size:14.5px;flex:1;line-height:1.35;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+  .topbar .tb-prog{font-size:12.5px;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums}
+  .side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:40;height:auto;background:var(--card);transform:translateX(-102%);transition:transform .32s cubic-bezier(.16,1,.3,1);box-shadow:var(--shadow);border-right:1px solid var(--line)}
+  body.nav-open .side{transform:none}
+  .scrim{display:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.36)}
+  main{padding:26px 16px 100px}
+  .hero{padding-top:4px}
+  .unit{border-radius:18px;margin-bottom:30px}
+  .unit-head{padding:22px 18px 4px;gap:13px}
+  .unit-head .no{width:38px;height:38px;font-size:15px;border-radius:11px}
+  .body{padding:2px 18px 20px}
+  .quiz{padding:20px 14px 22px}
+  .q{padding:15px 14px 16px}
+  .fig{margin:18px -6px;padding:14px 6px 10px}
+  .sum{padding:24px 18px}
+  .quiz-f .next{margin-left:0}
+  details.slides{margin:0 18px 20px}
+  .sgrid{grid-template-columns:1fr 1fr;padding:2px 10px 10px;gap:8px}
+  .fig.overview{padding:16px 12px 10px}
+  .ov{grid-template-columns:1fr;gap:14px}
+  .unit-head{flex-wrap:wrap}
+  .u-stars{order:3;flex-basis:100%;flex-direction:row;align-items:center;gap:4px;padding:0 0 0 51px;margin-top:-6px}
+  .star-bar{position:static}
+}
+@media (max-width:640px){
+  .fig-scroll svg{min-width:var(--minw)}
+  .fig-scroll+figcaption::before{content:"좌우로 밀어 보기 · ";color:var(--brand);font-weight:650}
+}
+@media print{.side,.topbar,.quiz,.scope,.u-stars,.star-bar{display:none}.layout{display:block}.unit{box-shadow:none;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.2-4.7A8 8 0 1 1 20.5 11.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-2.9L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.2"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19.2 8.8a2.3 2.3 0 0 0-3.2-3.2L4.8 16.8 4 20z"/><path d="m14.5 7 3 3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v1.9M12 19.3v1.9M5.5 5.5l1.3 1.3M17.2 17.2l1.3 1.3M2.8 12h1.9M19.3 12h1.9M5.5 18.5l1.3-1.3M17.2 6.8l1.3-1.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.8h3.8"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4.5"/><path d="M5 4.5h11l-2 4 2 4H5"/></symbol>
+</svg>
+<style>
+/* 개념 거미줄: 지도(왼쪽)와 설명 칸(오른쪽, 좁은 화면에서는 아래)
+   갈래 색은 지도를 한 바퀴 도는 순서(prot nuc org ves mem tran sig)대로 이웃끼리 색각 이상에서도 갈리게 고른 것이다.
+   layout_web.py가 다른 순서를 내면 색도 그 순서로 다시 나눠 준다. */
+:root{--g-core:var(--ink);--g-prot:#257de0;--g-nuc:#008a17;--g-org:#6a4ce2;--g-ves:#f47230;--g-mem:#00b894;--g-tran:#f2a600;--g-sig:#ee7fac;--silk:#d3dbd2;--thr:#7d8f85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g-prot:#338ced;--g-nuc:#0aac23;--g-org:#9887ef;--g-ves:#e76624;--g-mem:#00a888;--g-tran:#d28e05;--g-sig:#e24d8b;--silk:#26312c;--thr:#71857a}}
+:root[data-theme="dark"]{--g-prot:#338ced;--g-nuc:#0aac23;--g-org:#9887ef;--g-ves:#e76624;--g-mem:#00a888;--g-tran:#d28e05;--g-sig:#e24d8b;--silk:#26312c;--thr:#71857a}
+html,body{height:100%;overflow:hidden}
+.w{height:100vh;height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 372px}
+.w [hidden]{display:none!important}
+.w-top{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:9px 16px;border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+.w-top .icon-btn{min-height:40px;margin:0;white-space:nowrap}
+.w-top .back .i{transform:scaleX(-1)}
+.w-top h1{flex:1;min-width:0;margin:0 6px;font-size:17px;letter-spacing:-.03em;font-weight:790;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-find{position:relative;width:min(280px,42vw)}
+.w-find>.i{position:absolute;left:11px;top:12px;width:16px;height:16px;color:var(--muted);pointer-events:none}
+.w-find input{width:100%;height:40px;padding:0 12px 0 34px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14.5px}
+.w-find input::placeholder{color:var(--muted);opacity:1}
+.w-hits{position:absolute;right:0;top:46px;width:max(100%,290px);max-height:min(420px,60vh);overflow:auto;margin:0;padding:6px;list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);z-index:9}
+.w-hits button{display:block;width:100%;padding:8px 11px;border:0;border-radius:9px;background:none;text-align:left;cursor:pointer;font-size:14.5px;line-height:1.4}
+.w-hits button small{display:block;color:var(--muted);font-size:12.5px}
+.w-hits button:hover,.w-hits .on button{background:var(--brand-soft)}
+.w-hits .none{padding:9px 11px;color:var(--muted);font-size:14px}
+.w-map{position:relative;min-width:0;min-height:0;overflow:hidden}
+.w-map svg.m{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.w-map svg.m.drag{cursor:grabbing}
+.silk path{fill:none;stroke:var(--silk);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.silk .edge{stroke-width:2.2}
+.sec text{font-size:16.5px;font-weight:800;letter-spacing:-.03em;fill:var(--muted);text-anchor:middle;dominant-baseline:central}
+.ln{fill:none;stroke:var(--thr);stroke-width:1;opacity:.3;transition:opacity .18s}
+.ln.in{stroke:var(--c);opacity:.5}
+.nd{cursor:pointer;transition:opacity .18s}
+.nd rect{fill:var(--card);stroke:var(--c);stroke-width:1.5}
+.nd text{font-size:13.4px;font-weight:600;letter-spacing:-.02em;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.nd.big rect{fill:color-mix(in srgb,var(--c) 15%,var(--card));stroke-width:2.2}
+.nd.big text{font-weight:800}
+.nd .dot{fill:var(--gold);stroke:var(--card);stroke-width:1.6}
+.nd .far{display:none;fill:var(--c)}
+.nd:hover rect{stroke-width:2.8}
+.nd.pt rect{stroke-width:4.5}
+.nd .num circle{fill:var(--ink)}
+.nd .num text{font-size:11.5px;font-weight:800;fill:var(--card)}
+.m.focus .ln{opacity:.05}
+.m.focus .nd{opacity:.16}
+.m.focus .sec{opacity:.35}
+.m.focus .ln.hot{opacity:1;stroke:var(--c2);stroke-width:2.1}
+.m.focus .ln.hot.eq{stroke-dasharray:5 5}
+.m.focus .nd.hot{opacity:1}
+.m.focus .nd.me rect{fill:var(--ink);stroke:var(--ink)}
+.m.focus .nd.me text{fill:var(--bg);font-weight:800}
+.ah{fill:var(--c2)}
+.wd text{font-size:11.6px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central;letter-spacing:-.02em;paint-order:stroke;stroke:var(--bg);stroke-width:4.5px;stroke-linejoin:round;pointer-events:none}
+/* 멀리서 볼 때: 작은 개념은 점, 많이 엮인 개념만 이름 */
+.afar{display:none;font-size:36px;font-weight:800;letter-spacing:-.03em;fill:var(--muted);text-anchor:middle;dominant-baseline:central}
+.m.away .nd:not(.name):not(.me) .in,.m.away .nd .dot,.m.away .num,.m.away .wd,.m.away .ah,.m.away .sec{display:none}
+.m.away .nd:not(.name):not(.me) .far,.m.away .afar{display:block}
+.m.away .nd:is(.name,.me) .in{transform:translateX(var(--dx,0)) scale(2.3)}
+.m.focus .afar{opacity:.35}
+.w-zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:6px}
+.w-zoom .icon-btn{min-width:42px;min-height:42px;justify-content:center;margin:0;font-size:14px}
+.w-key{position:absolute;left:16px;bottom:14px;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:3px 16px;font-size:12.8px;line-height:1.5;color:var(--muted);pointer-events:none}
+.w-key li{display:flex;align-items:center;gap:7px}
+.w-key svg{width:30px;height:10px;overflow:visible}
+.w-side{min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px 22px 40px;border-left:1px solid var(--line);background:var(--card);scrollbar-width:thin;outline:0}
+.w-side h2{margin:0;font-size:25px;line-height:1.28;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
+.w-side h3{margin:26px 0 8px;font-size:15px;letter-spacing:-.02em;font-weight:760}
+.w-side h3 small{margin-left:5px;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.w-side p{margin:0;font-size:15.2px;line-height:1.66}
+.w-side .w-lead{margin-top:8px}
+.w-side .w-g{display:flex;align-items:center;gap:7px;margin:0 0 4px;font-size:13.2px;font-weight:650;color:var(--muted)}
+.w-g i,.w-chip i,.w-all summary i{flex:none;width:9px;height:9px;border-radius:99px;background:var(--c)}
+.w-tag{margin-left:auto;padding:2px 10px;border-radius:99px;background:var(--gold-soft);color:var(--warn);font-size:12.5px;font-weight:750}
+.w-tag.talk{background:var(--info-soft);color:var(--info)}
+.w-link{display:grid;gap:2px;margin:12px 0 0;padding:0;list-style:none}
+.w-link a{display:inline-flex;align-items:baseline;gap:6px;padding:4px 0;font-size:14px;font-weight:650;line-height:1.45}
+.w-link a:hover{text-decoration:underline}
+.w-link .i{width:14px;height:14px;align-self:center}
+.w-ls{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.w-ls>li{border-bottom:1px solid var(--line)}
+.w-ls .go{display:block;width:100%;padding:11px 0 12px;border:0;background:none;text-align:left;cursor:pointer;line-height:1.5}
+.w-ls .go:hover b{color:var(--brand)}
+.w-ls .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.w-ls .hd i{flex:none;align-self:center;width:9px;height:9px;border-radius:99px;background:var(--c)}
+.w-ls b{font-size:15.6px;font-weight:750;letter-spacing:-.025em}
+.w-ls em{font-style:normal;font-size:13.2px;font-weight:650;color:var(--muted)}
+.w-ls .w-why{display:block;margin-top:3px;font-size:14.6px;line-height:1.6}
+.w-ls .w-why em{margin-right:6px}
+.w-ls .dr{flex:none;width:17px;height:12px;align-self:center;color:var(--muted)}
+.w-ls .n{flex:none;min-width:21px;height:21px;border-radius:99px;background:var(--ink);color:var(--card);font-size:12px;font-weight:800;line-height:21px;text-align:center;font-variant-numeric:tabular-nums}
+ol.w-ls .w-why{padding-left:29px}
+.w-ths{border-top:1px solid var(--line)}
+.w-th{display:block;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;line-height:1.45}
+.w-th b{font-size:15.4px;font-weight:750;letter-spacing:-.025em}
+.w-th span{display:block;font-size:13.8px;color:var(--muted)}
+.w-th:hover b{color:var(--brand)}
+.w-chips{display:flex;flex-wrap:wrap;gap:6px}
+.w-chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer;font-size:14px;font-weight:620;line-height:1.3;text-align:left}
+.w-chip:hover{border-color:var(--brand);color:var(--brand)}
+.w-chip small{color:var(--muted);font-variant-numeric:tabular-nums}
+.w-all{border-bottom:1px solid var(--line)}
+.w-all summary{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;font-size:15px;font-weight:660;list-style:none}
+.w-all summary::-webkit-details-marker{display:none}
+.w-all summary small{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.w-all .w-chips{padding:2px 0 14px}
+.w-x{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 0;border:0;background:none;cursor:pointer;font-size:14px;font-weight:650;color:var(--brand)}
+.w-x .i{transform:scaleX(-1);width:15px;height:15px}
+@media (max-width:860px){
+  .w{grid-template:auto minmax(0,48fr) minmax(0,52fr)/minmax(0,1fr)}
+  .w-top{padding:7px 10px;gap:6px}
+  .w-top .icon-btn span{display:none}
+  .w-top .icon-btn{min-width:42px;justify-content:center;padding:0 10px}
+  .w-top h1{font-size:16px;margin:0 2px}
+  .w-side{border-left:0;border-top:1px solid var(--line);padding:16px 18px 40px}
+  .w-side h2{font-size:22px}
+  .w-key{display:none}
+  .w-zoom{right:8px;bottom:8px}
+}
+/* 손가락으로 벌려 키울 수 있으면 + − 단추는 자리만 차지한다 */
+@media (max-width:860px) and (pointer:coarse){#zin,#zout{display:none}}
+@media (prefers-reduced-motion:reduce){.ln,.nd{transition:none}}
+</style>
+<div class="w">
+  <header class="w-top">
+    <a class="icon-btn back" href="index.html" aria-label="기말고사 대비 첫 화면으로"><svg class="i"><use href="#i-arrow"/></svg><span>기말 대비</span></a>
+    <h1>개념 거미줄</h1>
+    <div class="w-find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="개념 찾기" autocomplete="off" aria-label="개념 찾기" aria-controls="hits"><ul class="w-hits" id="hits" hidden></ul></div>
+    <button class="icon-btn" id="themeBtn" type="button"></button>
+  </header>
+  <div class="w-map" id="map">
+    <svg class="m" id="m" role="img" aria-label="개념들이 선으로 이어진 지도. 같은 내용이 설명 칸의 갈래별 개념 목록에도 있습니다."><g id="cam"><g class="silk" id="silk"></g><g id="secs"></g><g id="lns"></g><g id="ahs"></g><g id="nds"></g><g class="wd" id="wds"></g></g></svg>
+    <ul class="w-key">
+      <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h22" stroke="currentColor" stroke-width="2"/><path d="M21 .5 30 5 21 9.5z" fill="currentColor"/></svg>이어진다</li>
+      <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h30" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></svg>비교할 짝</li>
+      <li><svg viewBox="0 0 10 10" style="width:10px" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="var(--gold)"/></svg>기출, 외우기, 출제 예고</li>
+    </ul>
+    <div class="w-zoom"><button class="icon-btn" id="zin" type="button" aria-label="크게">+</button><button class="icon-btn" id="zout" type="button" aria-label="작게">−</button><button class="icon-btn" id="zall" type="button">전체</button></div>
+  </div>
+  <aside class="w-side" id="side" aria-label="설명"></aside>
+</div>
+<script>
+const D = {"W":1380,"H":920,"P":2.6,"sect":{"prot":[-2.021,-1.2928],"nuc":[-1.2928,-0.8069],"org":[-0.8069,0.2427],"ves":[0.2427,0.7063],"mem":[0.7063,2.4353],"tran":[2.4353,3.5006],"sig":[3.5006,4.2622]},"lab":{"prot":[-56.5,-436.7,181.8],"nuc":[346.7,-402.8,112],"org":[593.5,-124.8,193],"ves":[615.7,210.8,95.8],"mem":[0,437,74.6],"tran":[-604.7,76.3,170.6],"sig":[-524.1,-318.9,90.8]},"groups":[{"id":"core","name":"여러 단원에 걸친 원리","short":"공통 원리"},{"id":"prot","name":"단백질 조절과 연구법","short":"단백질"},{"id":"nuc","name":"핵과 리보솜","short":"핵·리보솜"},{"id":"org","name":"소포체에서 리소좀까지","short":"소포체~리소좀"},{"id":"ves","name":"소낭 수송","short":"소낭"},{"id":"mem","name":"세포막","short":"세포막"},{"id":"tran","name":"막 수송과 신경 신호","short":"수송·신경"},{"id":"sig","name":"신호전달","short":"신호전달"}],"nodes":[{"id":"gtp","g":"core","t":"GTP 스위치","u":["ch11-u7","ch4-u5","ch11-u6"],"d":"GTP가 붙으면 켜지고 GDP가 붙으면 꺼진다. 스스로 GTP를 가수분해해서 꺼지는 타이머다.","tag":"강조","x":41.2,"y":-25.5,"w":91.9},{"id":"atp","g":"core","t":"ATP 가수분해","u":["ch4-u5","ch11b-u4"],"d":"큰 에너지가 나와서 반응이 되돌아가지 못한다. 힘과 방향을 만든다.","tag":"","x":-42.6,"y":29.9,"w":105.3},{"id":"phos","g":"core","t":"인산화","u":["ch4-u4","ch11-u6"],"d":"인산기를 공유결합으로 붙여 단백질의 모양과 활성을 바꾼다. 붙이는 효소는 kinase, 떼는 효소는 phosphatase.","tag":"","x":-125.8,"y":-33.7,"w":64.2},{"id":"ca","g":"core","t":"Ca²⁺","u":["ch7-u2","ch11-u9"],"d":"세포질 농도가 극도로 낮아서 조금만 들어와도 신호가 되는 이온.","tag":"강조","x":-94.1,"y":113.5,"w":49.8},{"id":"dir","g":"core","t":"방향성","u":["ch11b-u4"],"d":"되돌아가지 않게 하는 장치가 있어야 목적지에 닿는다. 학기 총정리의 한 축.","tag":"","x":29.9,"y":77.2,"w":64.2},{"id":"comp","g":"core","t":"구획화","u":["ch5-u1","ch11b-u3"],"d":"칸을 나눠 일을 한정하고 보호하며 퍼텐셜 에너지를 만든다. 대신 칸끼리 소통할 길이 필요하다.","tag":"","x":166.7,"y":16.8,"w":64.2},{"id":"shape","g":"core","t":"구조가 기능을 정한다","u":["ch11b-u4"],"d":"무언가 붙으면 모양이 바뀌고, 모양이 바뀌면 하는 일이 바뀐다.","tag":"","x":93.3,"y":-102.1,"w":152.6},{"id":"grad","g":"core","t":"농도 구배","u":["ch7-u1","ch7-u6"],"d":"막 양쪽의 농도 차이. 퍼텐셜 에너지라서 다른 일을 시킬 수 있다.","tag":"","x":65.7,"y":125.3,"w":81.6},{"id":"elec","g":"core","t":"전하의 인력","u":["ch5-u7","ch4-u4","ch6b-u7"],"d":"음전하와 양전하가 서로 당기는 힘. 구조를 바꾸고, 뭉치게 하고, 막에 끌어당긴다.","tag":"","x":-125.4,"y":-90.2,"w":95},{"id":"allo","g":"prot","t":"다른자리 입체성","u":["ch4-u2"],"d":"활성 부위가 아닌 조절 부위에 분자가 붙어 활성이 바뀐다.","tag":"","x":-164.4,"y":-350.5,"w":121.8},{"id":"coop","g":"prot","t":"협동성","u":["ch4-u2"],"d":"기질 하나가 붙으면 다른 소단위체의 활성 부위까지 활성이 커진다. 효소가 아닌 예로 헤모글로빈이 있다.","tag":"","x":-129.5,"y":-400.6,"w":64.2},{"id":"fb","g":"prot","t":"되먹임 억제","u":["ch4-u3"],"d":"경로의 최종 생성물이 초기 효소를 막아 낭비를 줄인다.","tag":"","x":-248,"y":-419.2,"w":95},{"id":"motor","g":"prot","t":"운동단백질","u":["ch4-u5","ch6-u2"],"d":"ATP를 가수분해하며 한 방향으로만 걷는 단백질.","tag":"","x":38.4,"y":-214.7,"w":91},{"id":"machine","g":"prot","t":"단백질 기구","u":["ch4-u6"],"d":"여러 단백질이 한 몸처럼 움직인다. ATP나 GTP가 가수분해되며 구조가 규칙적으로 바뀐다.","tag":"","x":46.1,"y":-253.9,"w":95},{"id":"ab","g":"prot","t":"항체","u":["ch4-u1"],"d":"Y자 양 끝의 항원결합부위가 항원과 입체적으로 맞을 때만 붙는다.","tag":"","x":-91.9,"y":-208.6,"w":50.8},{"id":"chrom","g":"prot","t":"크로마토그래피","u":["ch4-u8"],"d":"전하(이온 교환), 크기(젤 여과), 특이적 결합(친화)으로 단백질을 나눈다.","tag":"강조","x":-123.5,"y":-245.8,"w":117.8},{"id":"sds","g":"prot","t":"SDS-PAGE","u":["ch4-u9"],"d":"SDS가 단백질을 펴고 음전하로 덮어 크기로만 나눈다.","tag":"","x":-9.1,"y":-302,"w":84.3},{"id":"ief","g":"prot","t":"등전점(IEF)","u":["ch4-u9"],"d":"순전하가 0이 되는 pH에서 단백질이 멈춘다.","tag":"기출","x":-133.9,"y":-298.2,"w":97.9},{"id":"twod","g":"prot","t":"2D-PAGE","u":["ch4-u9"],"d":"등전점과 크기, 두 기준으로 수천 개 단백질을 펼친다.","tag":"","x":-17.9,"y":-353.9,"w":76.4},{"id":"ms","g":"prot","t":"질량분석","u":["ch4-u10"],"d":"조각의 m/z로 단백질의 정체를 알아낸다.","tag":"","x":-20.8,"y":-399.9,"w":77.6},{"id":"xray","g":"prot","t":"X선 결정학","u":["ch4-u11"],"d":"결정을 만들어 최고 해상도로 구조를 본다.","tag":"","x":108.2,"y":-410.8,"w":89.5},{"id":"cryo","g":"prot","t":"Cryo-EM","u":["ch4-u11"],"d":"순간적으로 얼려 결정 없이 구조를 본다.","tag":"","x":98.8,"y":-350.1,"w":76.4},{"id":"nenv","g":"nuc","t":"핵막","u":["ch5-u2"],"d":"이중막. 전사와 번역의 시간과 장소를 나눈다.","tag":"","x":240.4,"y":-215,"w":50.8},{"id":"lamina","g":"nuc","t":"핵 라미나","u":["ch5-u2"],"d":"내핵막 안쪽의 라민 그물. 핵 모양을 받치고 염색체를 붙잡는다.","tag":"기출","x":169.7,"y":-162.4,"w":81.6},{"id":"npc","g":"nuc","t":"핵공복합체","u":["ch5-u3"],"d":"뉴클레오포린이 모인 8중 대칭의 문. 작은 분자는 확산하고 큰 분자는 골라서 통과시킨다.","tag":"강조","x":266.6,"y":-259.7,"w":91},{"id":"imp","g":"nuc","t":"핵 수입(NLS)","u":["ch5-u4","ch5-u5"],"d":"importin이 NLS가 있는 화물을 싣고 들어와 핵 안에서 내린다.","tag":"강조","x":300.2,"y":-305.9,"w":101.9},{"id":"exp","g":"nuc","t":"핵 수출(NES)","u":["ch5-u4","ch5-u5"],"d":"exportin이 핵 안에서 Ran-GTP와 함께 화물을 싣고 나간다.","tag":"강조","x":237.5,"y":-354.7,"w":101.9},{"id":"ran","g":"nuc","t":"Ran","u":["ch5-u4","ch5-u5","ch11-u6"],"d":"핵 수송을 맡는 작은 GTPase. 핵 안에는 Ran-GTP, 세포질에는 Ran-GDP가 많다.","tag":"기출","x":170.9,"y":-276.7,"w":47.7},{"id":"nucl","g":"nuc","t":"인","u":["ch5-u6"],"d":"5S를 뺀 rRNA를 만들고 리보솜 단위체를 조립해 내보내는 막 없는 구획.","tag":"강조","x":334.5,"y":-364.4,"w":37.4},{"id":"rrna","g":"nuc","t":"rRNA","u":["ch5-u6","ch5-u8"],"d":"원핵 16S, 23S, 5S. 진핵 18S, 5.8S, 28S, 5S.","tag":"외우기","x":444.1,"y":-387.1,"w":55.6},{"id":"llps","g":"nuc","t":"상분리(LLPS)","u":["ch5-u7","ch4-u7"],"d":"약한 결합이 모여 막 없이 방울로 갈라져 나온다.","tag":"","x":250.2,"y":-439.1,"w":105.8},{"id":"ribo","g":"nuc","t":"리보솜","u":["ch5-u8","ch5b-u1"],"d":"단백질을 만드는 곳. 원핵 70S, 진핵 80S. A, P, E 자리가 있다.","tag":"강조","x":415.8,"y":-339.9,"w":64.2},{"id":"endo","g":"org","t":"세포내막계","u":["ch5-u1","ch11-u1"],"d":"막이 직접 이어지거나 소낭으로 이어진 하나의 막 체계.","tag":"","x":289.5,"y":-37.1,"w":91},{"id":"srp","g":"org","t":"신호 펩타이드와 SRP","u":["ch5b-u2"],"d":"신호 펩타이드가 나오면 SRP가 붙잡아 소포체 막으로 데려간다.","tag":"","x":564.7,"y":-306,"w":149.5},{"id":"trans","g":"org","t":"공동번역 전좌","u":["ch5b-u2"],"d":"번역하면서 동시에 트랜스로콘을 지나 소포체 안으로 들어간다.","tag":"","x":466.7,"y":-247.9,"w":108.4},{"id":"rer","g":"org","t":"거친면 소포체","u":["ch5b-u1"],"d":"부착 리보솜이 붙은 납작한 주머니. 분비, 막, 리소좀 단백질이 여기서 출발한다.","tag":"","x":365.7,"y":-202.4,"w":108.4},{"id":"nglyc","g":"org","t":"N-결합 당화","u":["ch5b-u3"],"d":"소포체에서 Asn의 N에 당사슬을 붙인다.","tag":"외우기","x":552.6,"y":-161.9,"w":94.5},{"id":"fold","g":"org","t":"샤페론과 UPR","u":["ch5b-u3"],"d":"샤페론이 접힘을 돕고, 불량이 쌓이면 합성을 늦추고 샤페론을 늘린다.","tag":"","x":623,"y":-230.5,"w":105.3},{"id":"erad","g":"org","t":"ERAD","u":["ch5b-u3"],"d":"끝내 못 접힌 단백질을 세포질로 내보내 프로테아솜에서 분해한다.","tag":"","x":660.8,"y":-89.1,"w":55.6},{"id":"ser","g":"org","t":"매끈면 소포체","u":["ch5b-u4"],"d":"지질을 합성하고, 해독하고, Ca²⁺를 저장한다.","tag":"","x":260.8,"y":-96.8,"w":108.4},{"id":"p450","g":"org","t":"P450 해독","u":["ch5b-u4"],"d":"독성 물질에 극성 작용기를 만들어 물에 녹여 내보내게 한다.","tag":"","x":298.8,"y":-150.5,"w":86.4},{"id":"golgi","g":"org","t":"골지체","u":["ch5b-u5","ch5b-u6"],"d":"시스로 들어와 트랜스로 나간다. 당화, M6P 표지, 전구체 절단을 한다.","tag":"","x":429.3,"y":-54.5,"w":64.2},{"id":"oglyc","g":"org","t":"O-결합 당화","u":["ch5b-u5"],"d":"골지체에서 Ser, Thr의 O에 당을 붙인다.","tag":"외우기","x":424.5,"y":-150.7,"w":94.5},{"id":"cut","g":"org","t":"전구체 절단","u":["ch5b-u5"],"d":"비활성 전구체를 잘라 활성형으로 만든다. 예: 인슐린.","tag":"","x":489.9,"y":-2.1,"w":95},{"id":"matur","g":"org","t":"시스터나 성숙","u":["ch5b-u6"],"d":"시스터나 자체가 시스에서 트랜스로 나아가고 화물은 거기 실려 간다.","tag":"","x":416.4,"y":-104.6,"w":108.4},{"id":"m6p","g":"org","t":"M6P 표지","u":["ch5b-u5","ch5b-u8"],"d":"리소좀으로 갈 효소의 만노스에 인산을 붙인 주소표.","tag":"외우기","x":546.6,"y":-88.3,"w":78.5},{"id":"endos","g":"org","t":"엔도솜","u":["ch5b-u7","ch6-u1"],"d":"들어온 물질을 리소좀으로 데려가며 점점 산성이 된다.","tag":"","x":654.1,"y":71.6,"w":64.2},{"id":"vatp","g":"org","t":"V-형 H⁺ 펌프","u":["ch5b-u7"],"d":"ATP를 써서 H⁺를 엔도솜과 리소좀 안으로 넣는다.","tag":"","x":527.8,"y":50.8,"w":98},{"id":"lyso","g":"org","t":"리소좀","u":["ch5b-u8","ch6-u1"],"d":"강한 산성. 가수분해효소가 안에서 이미 활성이다.","tag":"","x":634.1,"y":16.9,"w":64.2},{"id":"icell","g":"org","t":"I-세포병","u":["ch5b-u8"],"d":"M6P 표지가 없어 효소가 세포 밖으로 나가고 리소좀에 노폐물이 쌓인다.","tag":"강조","x":640.7,"y":-36.1,"w":77.1},{"id":"vesi","g":"ves","t":"수송 소낭","u":["ch5b-u9","ch11-u2"],"d":"막으로 싼 주머니. 코팅, 절단, 이동, 융합 순서로 일한다.","tag":"","x":488.9,"y":223.3,"w":81.6},{"id":"cop2","g":"ves","t":"COPII","u":["ch5b-u9","ch11-u2"],"d":"직진. 소포체에서 골지체로 나른다.","tag":"강조","x":360.6,"y":159.2,"w":63.5},{"id":"cop1","g":"ves","t":"COPI","u":["ch5b-u9","ch11-u2"],"d":"후진. 골지체에서 소포체로, 트랜스에서 시스로 되돌린다.","tag":"강조","x":314.6,"y":107.9,"w":55.6},{"id":"clath","g":"ves","t":"클라트린","u":["ch5b-u9","ch11-u2"],"d":"세포막에서 엔도솜으로, TGN에서 엔도솜과 리소좀으로 가는 소낭의 피복.","tag":"강조","x":597.9,"y":246.5,"w":77.6},{"id":"dyn","g":"ves","t":"다이나민","u":["ch5b-u9","ch11-u2"],"d":"소낭의 목을 감아 끊는다.","tag":"","x":588.1,"y":288.9,"w":77.6},{"id":"rab","g":"ves","t":"Rab","u":["ch5b-u10","ch11-u2"],"d":"소낭 표면의 작은 GTPase. 올바른 표적막에 붙잡히게 한다(테더링).","tag":"","x":400.8,"y":100.6,"w":47.7},{"id":"snare","g":"ves","t":"SNARE","u":["ch5b-u10","ch11-u2"],"d":"v-SNARE와 t-SNARE가 꼬이는 힘으로 두 막을 합친다.","tag":"강조","x":498.3,"y":178.1,"w":63.5},{"id":"endoc","g":"ves","t":"세포내섭취","u":["ch11-u3"],"d":"바깥 물질을 막으로 감싸 들여온다. 식세포작용, 음세포작용, 수용체 매개.","tag":"","x":636.4,"y":175.3,"w":91},{"id":"exo","g":"ves","t":"세포외배출","u":["ch11-u1"],"d":"소낭을 세포막과 융합시켜 내용물을 밖으로 내보낸다.","tag":"","x":490.1,"y":116.3,"w":91},{"id":"ldl","g":"ves","t":"LDL","u":["ch11-u4"],"d":"콜레스테롤을 나르는 입자. LDL 수용체가 붙잡아 들여온다.","tag":"","x":594.8,"y":132.6,"w":47.7},{"id":"amphi","g":"mem","t":"양친매성","u":["ch6-u8"],"d":"친수성 머리와 소수성 꼬리를 함께 가진 성질.","tag":"","x":-193.7,"y":325.2,"w":77.6},{"id":"bilay","g":"mem","t":"인지질 이중층","u":["ch6-u8"],"d":"꼬리끼리 안쪽을 보고 두 겹으로 모인 막의 바탕.","tag":"","x":-244.8,"y":379.6,"w":108.4},{"id":"lipo","g":"mem","t":"마이셀과 리포솜","u":["ch6-u8"],"d":"꼬리가 1개면 한 겹 마이셀, 2개면 두 겹 리포솜.","tag":"","x":-387.6,"y":375.8,"w":121.8},{"id":"lang","g":"mem","t":"랑뮈에 수조 실험","u":["ch6-u8"],"d":"적혈구 막 지질을 한 층으로 펼쳤더니 표면적의 2배였다.","tag":"강조","x":-267.2,"y":436.6,"w":125.8},{"id":"deterg","g":"mem","t":"계면활성제","u":["ch6b-u2"],"d":"양친매성 세제. 지질 이중층을 조각내 막단백질을 떼어 낸다.","tag":"","x":263.2,"y":351.2,"w":91},{"id":"glyc","g":"mem","t":"글리세로인지질","u":["ch6-u4","ch6-u5"],"d":"글리세롤에 지방산 2개가 에스터 결합으로 붙은 인지질.","tag":"","x":-55.6,"y":369.3,"w":117.8},{"id":"tail","g":"mem","t":"지방산 꼬리","u":["ch6-u3","ch6b-u5"],"d":"포화는 곧고, 불포화 cis는 꺾인다.","tag":"","x":126.1,"y":446.2,"w":95},{"id":"sph","g":"mem","t":"세라마이드","u":["ch6-u4","ch6-u5"],"d":"스핑고신에 지방산 1개가 아마이드 결합으로 붙은 것. 스핑고지질의 재료.","tag":"","x":82.8,"y":351.3,"w":91},{"id":"sm","g":"mem","t":"스핑고미엘린(SM)","u":["ch6-u6","ch6-u7"],"d":"세라마이드에 머리가 붙은 원통형 인지질. 바깥층에 많다.","tag":"","x":198.4,"y":291.7,"w":130.2},{"id":"pc","g":"mem","t":"PC","u":["ch6-u6","ch6-u7"],"d":"가장 많은 인지질. 원통형이고 바깥층에 많다.","tag":"","x":179.9,"y":229.4,"w":39.8},{"id":"pe","g":"mem","t":"PE","u":["ch6-u6","ch6-u7"],"d":"머리가 작은 원뿔형. 안쪽층에 많다.","tag":"","x":-2.2,"y":248.6,"w":39.8},{"id":"ps","g":"mem","t":"PS","u":["ch6-u6","ch6-u7"],"d":"음전하를 띤 안쪽층 인지질. 바깥에 나오면 먹어 달라는 신호가 된다.","tag":"기출","x":-206.7,"y":272,"w":39.8},{"id":"pi","g":"mem","t":"PI와 PIP₂","u":["ch6-u6","ch11-u10"],"d":"머리가 큰 역원뿔형. 인산기를 2개 더 붙이면 PIP₂가 된다.","tag":"","x":-101.8,"y":250,"w":85.9},{"id":"dag","g":"mem","t":"DAG","u":["ch6-u5","ch6-u6","ch11-u10"],"d":"꼬리 2개에 머리가 거의 없다. 인산기가 없어서 인지질이 아니다.","tag":"강조","x":77.8,"y":226.9,"w":47.7},{"id":"curv","g":"mem","t":"지질 모양과 곡률","u":["ch6-u6"],"d":"원통은 평평하게 쌓이고, 원뿔과 역원뿔이 섞이면 막이 휜다.","tag":"외우기","x":6.2,"y":304.3,"w":125.8},{"id":"asym","g":"mem","t":"막의 비대칭성","u":["ch6-u7","ch6b-u7"],"d":"바깥층은 PC, SM, 당지질. 안쪽층은 PS, PE, PI.","tag":"","x":-57.6,"y":186.3,"w":108.4},{"id":"flip","g":"mem","t":"플리페이스와 플로페이스","u":["ch6b-u8"],"d":"ATP를 써서 지질을 한 방향으로 뒤집는다. 플리는 안으로, 플로는 밖으로.","tag":"","x":-295.3,"y":225.3,"w":175.4},{"id":"scram","g":"mem","t":"스크램블레이스","u":["ch6b-u8","ch5b-u4"],"d":"ATP 없이 두 층의 지질을 무작위로 섞는다.","tag":"","x":-213.5,"y":168.5,"w":117.8},{"id":"apop","g":"mem","t":"세포예정사","u":["ch6b-u7"],"d":"Ca²⁺ 유입, 스크램블레이스, PS 노출, 대식세포 순서로 진행된다.","tag":"","x":-454,"y":304.1,"w":91},{"id":"raft","g":"mem","t":"지질 뗏목","u":["ch6-u7"],"d":"스핑고지질, 콜레스테롤, 당지질이 뭉친 단단한 구역.","tag":"","x":302.7,"y":234.3,"w":81.6},{"id":"sugar","g":"mem","t":"당지질과 당질층","u":["ch6-u9","ch6b-u9"],"d":"당사슬은 100% 바깥층에만 있다. 세포를 알아보는 안테나.","tag":"","x":194.3,"y":163.3,"w":121.8},{"id":"chol","g":"mem","t":"콜레스테롤","u":["ch6-u9","ch6b-u5"],"d":"더울 때도 추울 때도 유동성을 지키는 완충제.","tag":"","x":343.5,"y":286,"w":91},{"id":"fluid","g":"mem","t":"막의 유동성","u":["ch6b-u4","ch6b-u5"],"d":"온도가 Tm 근처를 지나면 급격히 커진다.","tag":"","x":393,"y":367.1,"w":95},{"id":"mosaic","g":"mem","t":"유동 모자이크 모델","u":["ch6b-u4"],"d":"흐르는 이중층에 단백질이 박혀 떠다닌다.","tag":"","x":314,"y":424.8,"w":139.2},{"id":"frap","g":"mem","t":"FRAP","u":["ch6b-u4"],"d":"레이저로 형광을 없앤 자리가 다시 밝아지는 속도로 유동성을 잰다.","tag":"","x":465.5,"y":313.2,"w":55.6},{"id":"integ","g":"mem","t":"내재성 막단백질","u":["ch6b-u1"],"d":"막에 일부라도 박힌 단백질. 지질에 공유결합으로 매달린 것도 든다. 박히지 않고 다른 막단백질에 붙어 있으면 표재성.","tag":"","x":135.4,"y":392.1,"w":121.8},{"id":"helix","g":"mem","t":"막관통 α나선","u":["ch6b-u2"],"d":"수소 결합으로 골격의 극성을 가려 기름층을 지난다. 예외는 β원통.","tag":"","x":-107.1,"y":428.5,"w":102.9},{"id":"perm","g":"mem","t":"선택적 투과성","u":["ch6b-u6","ch6b-u3","ch11b-u3"],"d":"작고 소수성인 것만 그냥 지나고 나머지는 막단백질이 골라 옮긴다.","tag":"","x":-328.4,"y":313.5,"w":108.4},{"id":"simple","g":"tran","t":"단순 확산","u":["ch6b-u6","ch7-u1"],"d":"작고 전하 없는 소수성 분자가 막을 바로 지난다. 농도를 높이면 계속 빨라진다.","tag":"","x":-625.7,"y":239.6,"w":81.6},{"id":"facil","g":"tran","t":"촉진 확산","u":["ch6b-u6","ch7-u4"],"d":"수동 수송체가 골라서 나른다. 농도를 높이면 포화된다.","tag":"","x":-524,"y":179.3,"w":81.6},{"id":"active","g":"tran","t":"능동 수송","u":["ch7-u1"],"d":"구배를 거슬러 옮긴다. 펌프만 할 수 있다.","tag":"","x":-357.9,"y":158.1,"w":81.6},{"id":"nak","g":"tran","t":"Na⁺-K⁺ 펌프","u":["ch7-u5"],"d":"ATP로 스스로 인산화되며 Na⁺ 3개를 밖으로, K⁺ 2개를 안으로 옮긴다.","tag":"","x":-329.5,"y":41.6,"w":93.5},{"id":"capump","g":"tran","t":"Ca²⁺ 펌프","u":["ch7-u5","ch11-u9"],"d":"Ca²⁺만 퍼내 세포질의 Ca²⁺를 아주 낮게 유지한다.","tag":"","x":-273.1,"y":104.9,"w":80.6},{"id":"symp","g":"tran","t":"Na⁺-포도당 수송","u":["ch7-u6"],"d":"Na⁺가 들어오는 힘으로 포도당을 끌어올리는 동방향 수송.","tag":"","x":-486.8,"y":230.1,"w":120.8},{"id":"echem","g":"tran","t":"전기화학적 구배","u":["ch7-u3"],"d":"농도 구배와 막전위를 합친 힘.","tag":"","x":-521.9,"y":40.5,"w":121.8},{"id":"vm","g":"tran","t":"휴지막전위","u":["ch7-u2","ch7-u8"],"d":"자극이 없을 때의 막전위. 안쪽이 음이다.","tag":"","x":-372.8,"y":-3.1,"w":91},{"id":"kleak","g":"tran","t":"K⁺ 누출 통로","u":["ch7-u8"],"d":"신호가 없어도 열리고 닫혀 K⁺를 조금씩 내보낸다.","tag":"강조","x":-565.2,"y":115.1,"w":98.5},{"id":"nernst","g":"tran","t":"네른스트 식","u":["ch7-u8"],"d":"V = 62 log₁₀(바깥 농도 / 안 농도) mV. 전하가 +1인 이온 기준으로 농도비 10배마다 62 mV.","tag":"강조","x":-438.6,"y":97.4,"w":95},{"id":"chan","g":"tran","t":"이온 통로","u":["ch7-u7"],"d":"특정 이온만 고르고, 열리고 닫힌다. 무조건 구배를 따라 흐른다.","tag":"","x":-645.5,"y":40.5,"w":81.6},{"id":"vg","g":"tran","t":"전위 의존 통로","u":["ch7-u7","ch7-u10"],"d":"막전위가 바뀌면 열린다. Na⁺, K⁺, Ca²⁺ 통로가 있다.","tag":"","x":-629.8,"y":-12.9,"w":112.4},{"id":"lg","g":"tran","t":"리간드 의존 통로","u":["ch7-u7","ch7-u11"],"d":"리간드가 붙으면 열린다.","tag":"","x":-602.7,"y":-115.3,"w":125.8},{"id":"patch","g":"tran","t":"패치클램프","u":["ch7-u9"],"d":"통로 하나의 전류를 잰다. 완전히 열리거나 완전히 닫힌다.","tag":"","x":-643.7,"y":175.6,"w":91},{"id":"ap","g":"tran","t":"활동전위","u":["ch7-u10"],"d":"역치를 넘으면 Na⁺ 통로가 열리고, 이어 K⁺ 통로가 열려 되돌아온다.","tag":"","x":-496.7,"y":-11.7,"w":77.6},{"id":"syn","g":"tran","t":"시냅스","u":["ch7-u11"],"d":"전기 신호를 화학 신호로 바꿔 다음 세포에 넘긴다.","tag":"","x":-408.3,"y":-66.4,"w":64.2},{"id":"nt","g":"tran","t":"신경전달물질","u":["ch7-u11"],"d":"흥분성은 아세틸콜린과 글루탐산, 억제성은 GABA와 글라이신.","tag":"외우기","x":-526.8,"y":-70,"w":104.4},{"id":"opto","g":"tran","t":"광유전학","u":["ch7-u11"],"d":"빛으로 열리는 통로로돕신을 원하는 뉴런에만 넣는다.","tag":"","x":-648.5,"y":-60.6,"w":77.6},{"id":"rec","g":"sig","t":"세포표면 수용체","u":["ch11-u5","ch11-u6"],"d":"이온 통로 연계, G 단백질 연계(GPCR), 효소 연계(RTK) 셋이 있다.","tag":"","x":-205.2,"y":-156.5,"w":121.8},{"id":"gef","g":"sig","t":"GEF와 GAP","u":["ch5-u4","ch11-u6"],"d":"GEF는 GDP를 내보내고 GTP가 대신 붙게 해서 켠다. GAP는 GTP 가수분해를 도와 끈다.","tag":"","x":-272.8,"y":-284.7,"w":88.8},{"id":"gpcr","g":"sig","t":"GPCR","u":["ch11-u8"],"d":"막을 7번 관통하는 수용체. 안쪽에서 G 단백질을 켠다.","tag":"강조","x":-299.1,"y":-228.8,"w":55.6},{"id":"gp","g":"sig","t":"G 단백질","u":["ch11-u6","ch11-u8"],"d":"α, β, γ가 모인 삼량체. 켜지면 Gα-GTP와 Gβγ로 갈라진다.","tag":"","x":-393.1,"y":-340.4,"w":76.1},{"id":"gs","g":"sig","t":"Gs 경로","u":["ch11-u10"],"d":"Gαs가 AC를 켜서 cAMP와 PKA로 이어진다.","tag":"강조","x":-507.3,"y":-354.9,"w":70.6},{"id":"gq","g":"sig","t":"Gq 경로","u":["ch11-u10"],"d":"Gαq가 PLC를 켜서 IP₃와 DAG, Ca²⁺, PKC로 이어진다.","tag":"강조","x":-390.6,"y":-396.5,"w":70.6},{"id":"ac","g":"sig","t":"AC","u":["ch11-u9","ch11-u10"],"d":"아데닐산 고리화효소. ATP로 cAMP를 만든다.","tag":"","x":-586.5,"y":-280.4,"w":39.8},{"id":"camp","g":"sig","t":"cAMP","u":["ch11-u9"],"d":"넓고 지속적인 신호에 쓰는 2차 전달자.","tag":"","x":-558.7,"y":-219.8,"w":55.6},{"id":"pka","g":"sig","t":"PKA","u":["ch11-u9","ch11-u10"],"d":"cAMP가 켜는 단백질 인산화효소 A.","tag":"외우기","x":-554.4,"y":-175.3,"w":47.7},{"id":"plc","g":"sig","t":"PLC","u":["ch11-u10"],"d":"인지질 가수분해효소 C. PIP₂를 IP₃와 DAG로 자른다.","tag":"","x":-304,"y":-340.4,"w":47.7},{"id":"ip3","g":"sig","t":"IP₃","u":["ch11-u10"],"d":"친수성이라 세포질로 퍼지는 2차 전달자.","tag":"","x":-381.2,"y":-282.9,"w":44.8},{"id":"pkc","g":"sig","t":"PKC","u":["ch11-u10"],"d":"DAG와 Ca²⁺가 함께 있어야 켜지는 단백질 인산화효소 C.","tag":"외우기","x":-259.7,"y":-106.6,"w":47.7},{"id":"second","g":"sig","t":"2차 전달자","u":["ch11-u9"],"d":"막에 묶인 G 단백질을 대신해 세포질로 퍼지는 작은 분자.","tag":"","x":-479.4,"y":-278.5,"w":89.5},{"id":"amp","g":"sig","t":"신호 증폭","u":["ch11-u5","ch11-u8"],"d":"적은 신호분자로 큰 반응을 만든다.","tag":"","x":-442,"y":-212.6,"w":81.6},{"id":"rtk","g":"sig","t":"RTK","u":["ch11b-u1","ch11b-u2"],"d":"수용체 타이로신 인산화효소. 수용체이면서 스스로 인산화효소로 일한다.","tag":"출제 예고","x":-331.4,"y":-187.6,"w":47.7},{"id":"dimer","g":"sig","t":"이량체화와 교차 인산화","u":["ch11b-u2"],"d":"신호가 오면 둘이 짝을 이뤄 서로의 타이로신을 인산화한다.","tag":"강조","x":-405.1,"y":-140.6,"w":166}],"edges":[{"a":"gtp","b":"phos","k":"~","l":"두 가지 스위치","s":"둘 다 단백질을 켜고 끈다. 인산화는 끄는 효소가 따로 있어야 하고, GTP 스위치는 스스로 꺼진다."},{"a":"gtp","b":"atp","k":"~","l":"역할 분담","s":"ATP는 에너지원이자 공유결합 인산화의 재료이고, GTP는 비공유결합으로 붙는 스위치다."},{"a":"gtp","b":"dir","k":">","l":"비가역성","s":"GTP가 가수분해되면 되돌아가지 않아서 스위치가 한 방향으로만 돈다."},{"a":"gtp","b":"shape","k":">","l":"모양을 바꾼다","s":"GTP를 가수분해하면 단백질이 불활성 구조로 재빨리 바뀐다."},{"a":"atp","b":"dir","k":">","l":"비가역성","s":"ATP 가수분해 단계는 되돌릴 수 없어서 한 방향 움직임이 나온다."},{"a":"atp","b":"phos","k":">","l":"인산기를 준다","s":"kinase는 ATP의 인산기를 떼어 단백질에 붙인다."},{"a":"phos","b":"shape","k":">","l":"모양을 바꾼다","s":"인산기가 붙으면 구조가 바뀌고, 구조가 바뀌면 활성이 바뀐다."},{"a":"elec","b":"phos","k":">","l":"작동하는 까닭","s":"인산기의 음전하가 양전하 곁사슬을 끌어당겨 단백질 모양이 바뀐다."},{"a":"comp","b":"grad","k":">","l":"저장한다","s":"막으로 칸을 나누면 양쪽 농도를 다르게 만들 수 있고, 그 차이가 퍼텐셜 에너지다."},{"a":"comp","b":"vm","k":">","l":"칸이 만든 전압","s":"막으로 안팎을 나눠 이온을 다르게 두면 막전위가 생긴다."},{"a":"ca","b":"grad","k":">","l":"가장 가파르다","s":"Ca²⁺는 세포질이 극도로 낮고 밖이 높아서, 통로만 열리면 쏟아져 들어온다."},{"a":"allo","b":"shape","k":">","l":"대표 예","s":"조절 부위에 분자가 붙으면 멀리 있는 활성 부위까지 바뀐다."},{"a":"coop","b":"allo","k":"~","l":"자리 사이의 전달","s":"둘 다 한 자리에 붙은 일이 다른 자리에 영향을 준다. 협동성은 그 영향이 다른 소단위체의 활성 부위로 간다."},{"a":"allo","b":"fb","k":">","l":"그중 한 형태","s":"최종 생성물은 활성 부위가 아닌 조절 부위에 붙는다. 그래서 첫 기질과 닮을 필요가 없다."},{"a":"fb","b":"rec","k":"~","l":"신호 경로에도","s":"신호전달 경로도 상위 인자의 활성을 조절하는 되먹임을 쓴다."},{"a":"atp","b":"motor","k":">","l":"걷는 힘","s":"운동단백질은 ATP 가수분해로 모양을 바꾸며 걷는다."},{"a":"motor","b":"dir","k":">","l":"한 방향","s":"되돌릴 수 없는 ATP 가수분해가 끼어 있어 뒤로 걷지 않는다."},{"a":"motor","b":"vesi","k":">","l":"끌고 간다","s":"소낭은 미세소관 위를 걷는 모터 단백질에 실려 이동한다."},{"a":"atp","b":"machine","k":">","l":"움직이는 힘","s":"ATP나 GTP가 가수분해되면서 소단위체의 구조가 규칙적으로 바뀐다."},{"a":"machine","b":"comp","k":"~","l":"질서 잡기","s":"둘 다 대사 경로에 질서를 준다. 다효소 복합체는 생성물을 바로 옆 효소로 넘기고, 구획은 효소를 정해진 곳에 둔다."},{"a":"ab","b":"shape","k":">","l":"맞물림","s":"항원결합부위와 모양이 맞는 항원만 붙는다."},{"a":"ab","b":"chrom","k":">","l":"친화 크로마토그래피","s":"항체를 붙인 구슬로 원하는 단백질만 건진다."},{"a":"ab","b":"amp","k":"~","l":"신호 키우기","s":"2차 항체 여러 개가 1차 항체에 붙어 신호를 키운다. 세포의 신호 증폭과 발상이 같다."},{"a":"chrom","b":"rec","k":"~","l":"특이적 결합","s":"친화 크로마토그래피는 수용체와 리간드처럼 꼭 맞물리는 쌍이면 쓸 수 있다."},{"a":"elec","b":"chrom","k":">","l":"이온 교환","s":"전하를 띤 구슬이 반대 전하의 단백질을 붙잡는다."},{"a":"chrom","b":"sds","k":">","l":"정제 확인","s":"정제한 시료를 SDS-PAGE에 걸어 원하는 크기에 밴드가 하나만 나오면 성공이다."},{"a":"elec","b":"sds","k":">","l":"음전하 코팅","s":"음전하로 똑같이 덮으면 원래 전하 차이가 사라져 크기만 남는다."},{"a":"amphi","b":"sds","k":">","l":"SDS의 정체","s":"SDS는 음전하 머리와 소수성 꼬리를 가진 양친매성 물질이다."},{"a":"deterg","b":"sds","k":"~","l":"같은 세제","s":"막단백질을 떼어 내는 SDS가 전기영동에서는 단백질을 펴는 SDS다."},{"a":"elec","b":"ief","k":">","l":"순전하 0","s":"전하가 남아 있으면 끌려가고, 순전하가 0이 되는 pH에서 멈춘다."},{"a":"sds","b":"ief","k":"~","l":"나누는 기준","s":"SDS-PAGE는 크기만, IEF는 전하만 본다. 전하를 지우느냐 이용하느냐가 반대다."},{"a":"ief","b":"twod","k":">","l":"첫째 방향","s":"먼저 등전점으로 가로로 나눈다."},{"a":"sds","b":"twod","k":">","l":"둘째 방향","s":"그다음 크기로 세로로 나눈다."},{"a":"twod","b":"ms","k":">","l":"점의 정체","s":"환자에게만 있는 점을 잘라 질량분석으로 무엇인지 알아낸다."},{"a":"ms","b":"xray","k":">","l":"그다음 단계","s":"정체를 알았으면 마지막은 구조를 보는 일이다."},{"a":"xray","b":"cryo","k":"~","l":"구조 보는 두 방법","s":"X선은 결정이 있어야 하고 해상도가 높다. Cryo-EM은 얼리기만 하면 되고 거대 복합체에 강하다."},{"a":"xray","b":"shape","k":">","l":"왜 보나","s":"단백질의 기능이 입체 구조에서 나오기 때문에 구조를 본다."},{"a":"cryo","b":"integ","k":">","l":"막단백질에 강하다","s":"세제로 떼어 내면 부서지기 쉬운 막단백질을 구조를 지킨 채 본다."},{"a":"cryo","b":"ribo","k":">","l":"수업의 예","s":"리보솜 60S 단위체의 구조를 Cryo-EM으로 얻었다."},{"a":"comp","b":"nenv","k":">","l":"핵이라는 칸","s":"핵막이 전사와 번역을 나눠서, 나가기 전에 RNA를 가공할 시간이 생긴다."},{"a":"lamina","b":"nenv","k":">","l":"받친다","s":"내핵막 안쪽에 붙어 핵의 모양을 지킨다."},{"a":"nenv","b":"npc","k":">","l":"문이 필요하다","s":"막으로 막았으니 드나들 문이 있어야 한다. 핵공이 그 문이다."},{"a":"nenv","b":"rer","k":"~","l":"이어진 막","s":"외핵막은 거친면 소포체와 이어지고, 똑같이 리보솜이 붙어 있다."},{"a":"endo","b":"nenv","k":">","l":"일부다","s":"핵막은 소포체와 막이 직접 이어져 세포내막계에 든다."},{"a":"npc","b":"imp","k":">","l":"큰 분자는","s":"확산으로 못 지나는 큰 단백질은 NLS와 importin이 있어야 들어온다."},{"a":"npc","b":"exp","k":">","l":"큰 분자는","s":"리보솜 단위체는 NES를 가진 단백질에 붙어 exportin으로 나간다. mRNA도 혼자 못 나가서 수송체에 실려 나간다."},{"a":"ran","b":"imp","k":">","l":"짐을 내린다","s":"핵 안에서 Ran-GTP를 만나면 importin이 화물을 놓는다. 그래서 후불이다."},{"a":"ran","b":"exp","k":">","l":"짐을 싣는다","s":"exportin은 Ran-GTP와 붙어야 화물을 싣는다. 그래서 선불이다."},{"a":"imp","b":"exp","k":"~","l":"후불과 선불","s":"Ran 구배라는 결제 방식은 같고, 쓰는 순서가 반대다."},{"a":"gtp","b":"ran","k":">","l":"작은 GTPase","s":"Ran은 GTP 스위치의 첫 번째 예다. 핵 수송을 맡는다."},{"a":"gef","b":"ran","k":">","l":"사는 곳이 다르다","s":"Ran-GEF는 핵 안에, Ran-GAP는 세포질에 있어서 핵 안에만 Ran-GTP가 많다."},{"a":"ran","b":"grad","k":">","l":"Ran-GTP 구배","s":"핵 안팎의 Ran-GTP 농도 차이 하나로 모든 화물을 움직인다."},{"a":"ran","b":"dir","k":">","l":"위치 감지","s":"Ran-GTP가 많으면 핵 안이라는 뜻이라서 수송 방향이 뒤집히지 않는다."},{"a":"ran","b":"rab","k":"~","l":"같은 계열","s":"둘 다 단백질 하나짜리 작은 GTPase다. Ran은 핵 수송, Rab은 소낭의 목적지를 맡는다."},{"a":"imp","b":"srp","k":"~","l":"주소가 적힌 서열","s":"NLS는 핵으로, 신호 펩타이드는 소포체로 가라는 주소다. importin과 SRP가 각각 알아본다."},{"a":"imp","b":"nucl","k":">","l":"재료가 들어온다","s":"리보솜 단백질은 세포질에서 만들어져 NLS로 핵에 들어온 뒤 인에서 조립된다."},{"a":"nucl","b":"exp","k":">","l":"단위체가 나간다","s":"대단위체와 소단위체는 따로따로 핵공으로 나가 세포질에서 합쳐진다."},{"a":"nucl","b":"rrna","k":">","l":"만든다","s":"Pol I이 인에서 18S, 5.8S, 28S를 만든다. 5S만 인 밖 핵질에서 Pol III가 만든다."},{"a":"nucl","b":"ribo","k":">","l":"조립한다","s":"rRNA와 리보솜 단백질을 합쳐 두 단위체를 만든다."},{"a":"rrna","b":"ribo","k":">","l":"재료","s":"28S, 5.8S, 5S는 60S로, 18S는 40S로 들어간다."},{"a":"llps","b":"nucl","k":">","l":"막 없이 뭉친다","s":"인은 막이 아니라 상분리로 생긴 방울이라 분열 때 흩어졌다 다시 모인다."},{"a":"llps","b":"comp","k":"~","l":"막 없는 칸","s":"막을 만드는 에너지 없이도 구획을 나눌 수 있다."},{"a":"elec","b":"llps","k":">","l":"뭉치는 힘","s":"음전하인 핵산과 양전하인 리보솜 단백질이 서로 당긴다."},{"a":"ribo","b":"srp","k":">","l":"번역을 시작하면","s":"자유 리보솜이 신호 펩타이드를 만들어 내면 SRP가 리보솜째 데려간다."},{"a":"ribo","b":"rer","k":">","l":"붙는다","s":"자유 리보솜과 부착 리보솜은 구조가 같다. 만드는 단백질이 자리를 정한다."},{"a":"comp","b":"endo","k":">","l":"단점을 메운다","s":"칸이 너무 독립적이면 함께 움직일 수 없어서 막과 소낭으로 잇는다."},{"a":"vesi","b":"endo","k":">","l":"이어 준다","s":"막이 직접 이어지지 않은 소포체, 골지체, 리소좀 사이를 소낭이 잇는다."},{"a":"srp","b":"trans","k":">","l":"막에 데려다 놓는다","s":"SRP가 소포체 막의 SRP 수용체에 붙으면 사슬이 트랜스로콘으로 들어간다."},{"a":"trans","b":"rer","k":">","l":"일어나는 곳","s":"분비 단백질, 막단백질, 리소좀 효소가 이 방법으로 소포체에 들어온다."},{"a":"trans","b":"nglyc","k":">","l":"들어오자마자","s":"소포체 안으로 들어온 사슬의 Asn에 당이 붙는다."},{"a":"trans","b":"integ","k":">","l":"막단백질의 탄생","s":"막단백질도 신호 펩타이드를 SRP가 알아보고 소포체에서 만들어진다."},{"a":"trans","b":"npc","k":"~","l":"막을 지나는 때","s":"공동번역 전좌는 번역하는 도중에, 핵공 수송은 다 만든 뒤에 막을 지난다."},{"a":"nglyc","b":"fold","k":">","l":"접힘의 표식","s":"소포체에서 붙은 당이 다음 접힘 과정의 표식이 된다."},{"a":"fold","b":"shape","k":">","l":"접혀야 일한다","s":"소포체에서 제대로 접혀야 비로소 기능이 생긴다."},{"a":"fold","b":"erad","k":">","l":"그래도 안 되면","s":"고쳐 보기(UPR)가 먼저고 버리기(ERAD)가 나중이다."},{"a":"erad","b":"icell","k":"~","l":"제자리에 못 간 단백질","s":"잘못 접힌 CFTR은 ERAD로 분해돼 세포막에 못 가고, I-세포병의 효소는 주소표가 없어 밖으로 샌다."},{"a":"nglyc","b":"oglyc","k":"~","l":"붙는 원자가 이름","s":"N-결합은 소포체에서 Asn의 N에, O-결합은 골지체에서 Ser, Thr의 O에 붙는다."},{"a":"nglyc","b":"m6p","k":">","l":"그 당사슬에","s":"N-결합 당사슬의 만노스에 인산이 붙은 것이 M6P다."},{"a":"nglyc","b":"sugar","k":"~","l":"안쪽이 곧 바깥","s":"소포체와 골지체의 내강 쪽에서 붙은 당이 세포막에 오면 세포 밖을 향한다."},{"a":"rer","b":"ser","k":"~","l":"이어진 막","s":"거친면은 입구가 넓은 시스터나라 내보내는 통로, 매끈면은 좁은 관이라 담아 두는 칸이다."},{"a":"rer","b":"cop2","k":">","l":"출발","s":"소포체에서 완성된 단백질이 COPII 소낭에 실려 떠난다."},{"a":"cop2","b":"golgi","k":">","l":"직진","s":"소포체에서 골지체로만 간다."},{"a":"golgi","b":"cop1","k":">","l":"되돌리기","s":"잘못 넘어온 소포체 단백질과 골지 효소를 COPI에 실어 뒤로 보낸다."},{"a":"cop1","b":"matur","k":">","l":"효소를 뒤로","s":"시스터나가 앞으로 성숙해 가니 효소는 COPI를 타고 트랜스에서 시스로 돌아와야 한다."},{"a":"cop1","b":"rer","k":">","l":"후진","s":"소포체에 남아야 할 단백질을 되돌려 놓는다."},{"a":"cop1","b":"nglyc","k":"~","l":"덜 됐으면 되돌린다","s":"N-결합 당화가 안 된 단백질은 COPI를 타고 소포체로 돌아간다."},{"a":"matur","b":"golgi","k":">","l":"앞으로 가는 방식","s":"소낭이 짐을 앞으로 나르는 옛 모델은 폐기됐다. 시스터나가 통째로 나아간다."},{"a":"golgi","b":"oglyc","k":">","l":"여기서 한다","s":"Ser, Thr에 당을 붙이는 일은 골지체의 몫이다."},{"a":"golgi","b":"cut","k":">","l":"여기서 한다","s":"골지체를 지나는 동안 전구체가 잘린다."},{"a":"golgi","b":"m6p","k":">","l":"여기서 한다","s":"리소좀 효소에만 M6P를 달고, 출구(TGN)의 수용체가 알아본다."},{"a":"golgi","b":"sm","k":">","l":"머리를 붙인다","s":"소포체에서 온 세라마이드에 머리가 붙어 스핑고미엘린이 된다."},{"a":"golgi","b":"sugar","k":">","l":"당을 붙인다","s":"세라마이드가 골지체에서 당을 받아 당지질이 된다."},{"a":"golgi","b":"asym","k":">","l":"여기서 시작된다","s":"소포체 막은 대칭이고, 골지체에서 플리페이스가 일하며 비대칭이 생긴다."},{"a":"golgi","b":"exo","k":">","l":"분비","s":"트랜스 쪽에서 떨어져 나온 분비 소낭이 세포막으로 간다."},{"a":"cut","b":"exo","k":">","l":"켜진 뒤 나간다","s":"인슐린 같은 호르몬은 골지체에서 잘려 활성형이 된 뒤 소낭으로 나간다."},{"a":"cut","b":"lyso","k":"~","l":"미리 일하지 않게","s":"인슐린은 잘려야 켜지고, 리소좀 효소는 산성에서만 일한다. 둘 다 엉뚱한 곳에서 일하는 것을 막는다."},{"a":"m6p","b":"phos","k":"~","l":"인산의 다른 쓰임","s":"인산화는 단백질을 켜고 끄지만, 여기서는 당에 붙은 인산이 주소표가 된다."},{"a":"m6p","b":"srp","k":"~","l":"주소표","s":"신호 펩타이드는 소포체로, M6P는 리소좀으로 가라는 표지다. 하나는 서열이고 하나는 당이다."},{"a":"m6p","b":"rab","k":"~","l":"화물표와 소낭표","s":"M6P는 화물에 붙은 표지고, Rab은 소낭에 붙은 표지다."},{"a":"m6p","b":"sugar","k":"~","l":"당은 표지","s":"M6P는 갈 곳을, 세포 표면의 당사슬은 누구인지를 알린다."},{"a":"m6p","b":"clath","k":">","l":"싣는다","s":"TGN의 M6P 수용체가 표지를 붙잡으면 클라트린 소낭에 실린다."},{"a":"m6p","b":"lyso","k":">","l":"도착지","s":"M6P가 붙은 가수분해효소는 리소좀으로 간다."},{"a":"m6p","b":"icell","k":">","l":"없으면","s":"표지가 안 붙으면 효소가 길을 잃고 세포 밖으로 나간다."},{"a":"icell","b":"lyso","k":">","l":"노폐물이 쌓인다","s":"분해효소가 오지 않으니 리소좀이 일을 못 한다."},{"a":"endoc","b":"endos","k":">","l":"들어와서","s":"세포막에서 떨어진 소낭이 합쳐져 조기 엔도솜이 된다."},{"a":"vatp","b":"endos","k":">","l":"산성으로","s":"성숙할수록 H⁺가 쌓여 더 산성이 된다."},{"a":"vatp","b":"lyso","k":">","l":"산성 유지","s":"리소좀 막에도 같은 펌프가 있어 강한 산성을 지킨다."},{"a":"atp","b":"vatp","k":">","l":"연료","s":"ATP를 가수분해하며 H⁺를 안으로 밀어 넣는다."},{"a":"active","b":"vatp","k":">","l":"한 종류","s":"H⁺를 농도가 높은 쪽으로 넣으니 능동 수송이다."},{"a":"endos","b":"lyso","k":">","l":"합쳐진다","s":"후기 엔도솜이 리소좀과 합쳐져 엔도리소좀이 된다. 미리 산성이라 리소좀의 산이 묽어지지 않는다."},{"a":"comp","b":"lyso","k":">","l":"가두는 이유","s":"가수분해효소와 산을 한 칸에 가둬 세포를 지킨다. 구획화의 대표 예다."},{"a":"ser","b":"ca","k":">","l":"저장고","s":"소포체가 평소에 Ca²⁺를 모아 두었다가 신호가 오면 한꺼번에 내보낸다. 근소포체가 대표다."},{"a":"ser","b":"p450","k":">","l":"해독","s":"P450은 매끈면 소포체 막의 세포질 쪽에 있다."},{"a":"ser","b":"dag","k":">","l":"만든다","s":"세포질 쪽 층에서 G3P에 지방산 2개가 붙어 PA가 되고, 인산기를 떼면 DAG가 된다."},{"a":"ser","b":"sph","k":">","l":"만든다","s":"스핑고신에 지방산을 붙여 세라마이드까지만 만들고 골지체로 보낸다."},{"a":"ser","b":"chol","k":">","l":"만든다","s":"콜레스테롤도 매끈면 소포체의 세포질 쪽에서 만든다."},{"a":"ser","b":"scram","k":">","l":"균형 맞추기","s":"새 지질이 한쪽 층에만 쌓이니 스크램블레이스가 반대층으로 넘긴다."},{"a":"cop2","b":"vesi","k":">","l":"피복","s":"피복이 막을 밀어 올려 소낭을 만들고 화물과 목적지를 정한다."},{"a":"cop1","b":"vesi","k":">","l":"피복","s":"COPI도 막을 밀어 올려 소낭을 만든다. 방향만 COPII와 반대다."},{"a":"clath","b":"vesi","k":">","l":"피복","s":"세 갈래 분자가 바구니 같은 그물을 짜서 막을 감싼다."},{"a":"cop2","b":"cop1","k":"~","l":"반대 방향","s":"COPII는 무조건 직진, COPI는 무조건 후진."},{"a":"cop2","b":"dir","k":">","l":"순행","s":"피복의 종류가 방향을 정한다. COPII는 순행, COPI는 역행이다."},{"a":"clath","b":"dyn","k":">","l":"그다음","s":"클라트린이 감싼 자리의 목을 다이나민이 끊고, 곧이어 클라트린이 벗겨진다."},{"a":"dyn","b":"vesi","k":">","l":"떼어 낸다","s":"목을 조여 끊어야 독립된 소낭이 된다."},{"a":"clath","b":"endoc","k":">","l":"감싼다","s":"수용체 매개 세포내섭취는 클라트린 피복 소낭으로 한다."},{"a":"gtp","b":"rab","k":">","l":"작은 GTPase","s":"Rab도 GTP면 켜지고 GDP면 떨어져 다시 쓰인다."},{"a":"rab","b":"vesi","k":">","l":"목적지 확인","s":"소낭에 붙은 Rab을 표적막이 알아보고 끌어당긴다."},{"a":"rab","b":"snare","k":">","l":"붙잡은 다음","s":"테더링으로 가까워진 뒤에 v-SNARE와 t-SNARE가 꼬인다."},{"a":"snare","b":"vesi","k":">","l":"합친다","s":"꼬이면서 나온 힘으로 소낭 막과 표적막이 하나가 된다."},{"a":"snare","b":"exo","k":">","l":"마지막 단계","s":"분비 소낭도 세포막과 융합해야 내용물이 나간다."},{"a":"endoc","b":"exo","k":"~","l":"반대 방향","s":"하나는 막을 안으로 떼어 들여오고, 하나는 소낭을 막에 보태며 내보낸다."},{"a":"endoc","b":"ldl","k":">","l":"대표 예","s":"LDL은 수용체 매개 세포내섭취로 들어온다."},{"a":"clath","b":"ldl","k":">","l":"싣는다","s":"수용체에 붙은 LDL을 클라트린 소낭이 감싸 들인다."},{"a":"ldl","b":"endos","k":">","l":"갈라진다","s":"엔도솜에서 수용체는 세포막으로 돌아가고 LDL만 리소좀으로 간다."},{"a":"ldl","b":"lyso","k":">","l":"분해된다","s":"리소좀에서 껍질이 벗겨지며 콜레스테롤이 나온다."},{"a":"ldl","b":"chol","k":">","l":"나른다","s":"LDL의 속에 든 것이 콜레스테롤이다."},{"a":"ldl","b":"lipo","k":"~","l":"한 겹짜리","s":"LDL의 겉은 인지질 한 층이다. 마이셀도 한 겹이고, 둘 다 속에 소수성 물질을 담는다."},{"a":"ldl","b":"m6p","k":"~","l":"수용체가 골라 싣는다","s":"LDL 수용체는 세포막에서, M6P 수용체는 TGN에서 화물을 붙잡는다. 둘 다 클라트린 소낭이다."},{"a":"ldl","b":"rec","k":"~","l":"수용체의 두 일","s":"LDL 수용체는 화물을 들여오고, 신호전달 수용체는 신호만 안으로 넘긴다."},{"a":"exo","b":"asym","k":">","l":"방향이 이어진다","s":"소낭이 세포막과 합쳐지면 내강 쪽 면이 세포 바깥쪽이 된다."},{"a":"asym","b":"nak","k":"~","l":"단백질도 안팎이 다르다","s":"펌프가 ATP를 쓰는 부위는 ATP가 많은 세포질 쪽에 있다."},{"a":"exo","b":"syn","k":">","l":"시냅스에서","s":"신경전달물질이 나오는 것도 소낭이 세포막과 융합하는 세포외배출이다."},{"a":"perm","b":"vesi","k":">","l":"큰 것은 싸서","s":"막을 못 지나는 큰 물질은 소낭에 담아 옮긴다."},{"a":"curv","b":"vesi","k":">","l":"막을 휜다","s":"지질의 모양이 바뀌면 막이 구부러져 소낭이 생긴다."},{"a":"asym","b":"vesi","k":">","l":"필수 조건","s":"두 층의 성분이 달라야 막이 휘고 소낭이 생긴다."},{"a":"dag","b":"vesi","k":">","l":"떨어져 나오게","s":"머리가 너무 작은 DAG가 이중층의 평형을 깨서 막 융합과 절단을 돕는다."},{"a":"amphi","b":"bilay","k":">","l":"스스로 모인다","s":"물속에서 꼬리는 안으로 숨고 머리는 물을 향해 이중층이 된다."},{"a":"amphi","b":"lipo","k":">","l":"스스로 모인다","s":"꼬리 수에 따라 마이셀이 되거나 리포솜이 된다."},{"a":"amphi","b":"deterg","k":">","l":"세제의 성질","s":"머리와 꼬리를 함께 가져서 막 사이로 파고들 수 있다."},{"a":"bilay","b":"lipo","k":"~","l":"꼬리의 수","s":"꼬리 2개짜리가 만든 이중층이 둥글게 닫힌 것이 리포솜이다."},{"a":"lang","b":"bilay","k":">","l":"증명","s":"한 층으로 펼친 넓이가 표면적의 2배라서 막이 두 겹임을 알았다."},{"a":"bilay","b":"perm","k":">","l":"기름층","s":"안쪽이 소수성이라 작고 소수성인 분자만 바로 지난다."},{"a":"bilay","b":"comp","k":">","l":"칸막이","s":"구획을 만드는 벽이 인지질 이중층이다."},{"a":"glyc","b":"bilay","k":">","l":"주재료","s":"꼬리가 2개라 이중층을 이룬다."},{"a":"tail","b":"glyc","k":">","l":"2개 붙는다","s":"글리세롤에는 지방산 2개가 에스터 결합으로 붙는다."},{"a":"tail","b":"sph","k":">","l":"1개 붙는다","s":"스핑고신은 꼬리가 이미 1개 있어서 지방산 1개만 아마이드 결합으로 붙는다."},{"a":"tail","b":"fluid","k":">","l":"꺾이면 묽다","s":"cis 불포화 꼬리가 많으면 촘촘히 못 쌓여 잘 흐르고, 포화가 많으면 단단해진다."},{"a":"glyc","b":"sph","k":"~","l":"뼈대 비교","s":"글리세롤은 지방산 2개를 에스터로, 스핑고신은 1개를 아마이드로 붙인다."},{"a":"dag","b":"pc","k":">","l":"머리가 붙으면","s":"DAG에 인산기와 콜린이 함께 붙으면 PC가 된다."},{"a":"dag","b":"pe","k":">","l":"머리가 붙으면","s":"DAG에 인산기와 에탄올아민이 함께 붙으면 PE가 된다."},{"a":"dag","b":"sph","k":"~","l":"머리를 기다리는 재료","s":"둘 다 인산기가 없는 전구체다. 인산기와 머리가 붙어야 인지질이 된다."},{"a":"glyc","b":"ps","k":">","l":"한 종류","s":"PS도 글리세롤 뼈대의 인지질이다."},{"a":"glyc","b":"pi","k":">","l":"한 종류","s":"PI도 글리세롤 뼈대의 인지질이다."},{"a":"sph","b":"sm","k":">","l":"머리가 붙으면","s":"세라마이드에 인산기와 콜린이 붙으면 스핑고미엘린이다."},{"a":"sph","b":"sugar","k":">","l":"당이 붙으면","s":"세라마이드에 당이 붙으면 당지질이다."},{"a":"pc","b":"sm","k":"~","l":"머리가 같다","s":"인산기와 콜린으로 된 머리는 같고 뼈대만 다르다. 둘 다 원통형이고 바깥층에 많다."},{"a":"pc","b":"curv","k":">","l":"원통","s":"머리와 꼬리 굵기가 비슷해 평평하게 쌓인다."},{"a":"pe","b":"curv","k":">","l":"원뿔","s":"머리가 작아 막을 휘게 한다."},{"a":"ps","b":"curv","k":">","l":"두 얼굴","s":"기본형은 원통, 음전하끼리 밀어내면 역원뿔처럼 행동한다(유효형)."},{"a":"pi","b":"curv","k":">","l":"역원뿔","s":"이노시톨 머리가 커서 역원뿔형이다."},{"a":"dag","b":"curv","k":">","l":"극단적 원뿔","s":"머리가 거의 없다."},{"a":"pc","b":"asym","k":">","l":"바깥층","s":"중성인 PC와 SM은 바깥층에 많다."},{"a":"pe","b":"asym","k":">","l":"안쪽층","s":"PE는 안쪽층에 많다."},{"a":"ps","b":"asym","k":">","l":"안쪽층","s":"건강한 세포에서 PS는 늘 안쪽에 격리된다."},{"a":"pi","b":"asym","k":">","l":"안쪽층","s":"음전하인 PI와 PIP₂는 안쪽층에 있다."},{"a":"elec","b":"ps","k":">","l":"끌어당긴다","s":"음전하인 PS와 PI가 신호 전달 단백질을 막 쪽으로 모은다."},{"a":"atp","b":"flip","k":">","l":"연료","s":"지질을 한 방향으로 뒤집으려면 ATP가 필요하다."},{"a":"flip","b":"asym","k":">","l":"만들고 지킨다","s":"플리는 안으로, 플로는 밖으로 넘겨 두 층을 다르게 유지한다."},{"a":"flip","b":"ps","k":">","l":"안으로 돌려보낸다","s":"플리페이스가 PS와 PE를 안쪽층으로 넘긴다."},{"a":"scram","b":"asym","k":">","l":"무너뜨린다","s":"양쪽을 무작위로 섞으면 비대칭이 깨진다."},{"a":"flip","b":"scram","k":"~","l":"ATP의 유무","s":"플리와 플로는 ATP를 쓰고 한 방향, 스크램블은 ATP 없이 양방향이다."},{"a":"ca","b":"scram","k":">","l":"깨운다","s":"세포막의 스크램블레이스는 평소 꺼져 있다가 Ca²⁺가 들어오면 작동한다."},{"a":"scram","b":"ps","k":">","l":"바깥에 드러낸다","s":"두 층이 섞이면서 안쪽에 있던 PS가 바깥으로 나온다."},{"a":"ps","b":"apop","k":">","l":"먹어 달라는 신호","s":"바깥에 나온 PS를 보고 대식세포가 와서 먹는다."},{"a":"ca","b":"apop","k":">","l":"첫 단계","s":"Ca²⁺가 들어오면서 시작된다. 다음이 스크램블레이스, 그다음이 PS 노출이다."},{"a":"asym","b":"dir","k":">","l":"막의 안팎","s":"두 층의 성분이 달라서 막에 안팎이라는 방향이 생긴다."},{"a":"sm","b":"raft","k":">","l":"재료","s":"스핑고미엘린의 중요한 역할이 지질 뗏목을 만드는 것이다."},{"a":"chol","b":"raft","k":">","l":"재료","s":"콜레스테롤이 스핑고지질과 함께 뭉친다."},{"a":"sugar","b":"raft","k":">","l":"재료","s":"당지질이 많다는 점이 신호와 관련 있다는 힌트다."},{"a":"raft","b":"rec","k":">","l":"싣고 다닌다","s":"수용체와 신호 전달 단백질이 뗏목에 모여 있다."},{"a":"deterg","b":"raft","k":"~","l":"발견한 방법","s":"세제를 써도 녹지 않는 부분이 있어서 지질 뗏목을 찾았다."},{"a":"sugar","b":"asym","k":">","l":"100% 바깥층","s":"당사슬은 바깥층에만 있다."},{"a":"chol","b":"fluid","k":">","l":"완충","s":"더우면 붙잡아 덜 묽게, 추우면 끼어들어 굳지 않게 한다."},{"a":"fluid","b":"mosaic","k":">","l":"바탕","s":"이중층이 흐르기 때문에 박힌 단백질이 떠다닌다."},{"a":"frap","b":"fluid","k":">","l":"숫자로 잰다","s":"빨리 밝아질수록 유동성이 크다. 37 ℃가 15 ℃보다 빠르다."},{"a":"mosaic","b":"integ","k":">","l":"박힌 조각","s":"막단백질이 모자이크 조각처럼 흩어져 있다."},{"a":"helix","b":"integ","k":">","l":"꿰뚫는 방법","s":"막관통 단백질은 바깥이 소수성인 α나선으로 막을 지난다."},{"a":"bilay","b":"helix","k":">","l":"기름층을 지나려면","s":"사슬 골격은 극성이라 α나선을 이뤄 수소 결합으로 극성을 가려야 한다."},{"a":"deterg","b":"integ","k":">","l":"떼어 낸다","s":"막에 박혀 있어서 세제로 지질을 조각내야 나온다."},{"a":"helix","b":"gpcr","k":">","l":"7번","s":"GPCR은 α나선이 막을 7번 관통한다."},{"a":"helix","b":"rtk","k":">","l":"1번","s":"RTK는 막을 한 번만 관통한다."},{"a":"helix","b":"chan","k":">","l":"막공","s":"나선 여러 개가 둘러서면 안쪽이 친수성인 구멍이 생긴다."},{"a":"integ","b":"rec","k":">","l":"맡은 일","s":"수용체도 막단백질의 한 종류다."},{"a":"perm","b":"simple","k":">","l":"그냥 지난다","s":"O₂, CO₂ 같은 작은 비극성 분자."},{"a":"perm","b":"facil","k":">","l":"도움이 필요하다","s":"전하가 있거나, 극성이 크거나, 크기가 크면 운반체가 있어야 한다."},{"a":"perm","b":"chan","k":">","l":"이온은 구멍으로","s":"이온은 아무리 작아도 이중층을 못 지난다."},{"a":"perm","b":"rec","k":">","l":"신호도 못 지난다","s":"신호분자 대부분이 막을 못 지나서 세포 표면에 수용체가 있어야 한다."},{"a":"simple","b":"facil","k":"~","l":"포화","s":"단순 확산은 계속 빨라지고, 촉진 확산은 운반체가 다 차면 더 빨라지지 않는다."},{"a":"facil","b":"active","k":"~","l":"구배의 방향","s":"촉진 확산은 구배를 따라, 능동 수송은 거슬러 간다."},{"a":"shape","b":"facil","k":">","l":"모양을 구별한다","s":"포도당 수송체에는 D형만 붙고 거울상인 L형은 못 붙는다."},{"a":"facil","b":"symp","k":"~","l":"한 세포의 양쪽","s":"장 상피세포는 Na⁺와 함께 포도당을 들여오고, 반대쪽에서는 수동 수송체로 내보낸다."},{"a":"active","b":"grad","k":">","l":"쌓는다","s":"펌프가 미리 농도 차이를 만들어 둔다."},{"a":"active","b":"nak","k":">","l":"ATP 구동","s":"ATP를 쓰는 펌프의 대표다."},{"a":"active","b":"symp","k":">","l":"구배 구동","s":"다른 물질의 구배를 빌려 거슬러 올리는 펌프다."},{"a":"atp","b":"nak","k":">","l":"연료","s":"ATP로 스스로 인산화된다."},{"a":"phos","b":"nak","k":">","l":"스스로 붙인다","s":"인산기가 붙고 떨어질 때마다 펌프의 모양이 바뀐다."},{"a":"nak","b":"grad","k":">","l":"Na⁺ 구배","s":"Na⁺는 밖에, K⁺는 안에 쌓아 둔다."},{"a":"nak","b":"capump","k":"~","l":"거의 같은 방식","s":"둘 다 ATP로 자기 인산화한다. 나르는 이온이 두 종류냐 한 종류냐가 다르다."},{"a":"atp","b":"capump","k":">","l":"연료","s":"ATP로 스스로 인산화되며 Ca²⁺를 퍼낸다."},{"a":"active","b":"capump","k":">","l":"ATP 구동","s":"Ca²⁺ 한 종류만 구배를 거슬러 퍼낸다."},{"a":"nak","b":"symp","k":">","l":"뒷받침","s":"Na⁺ 펌프가 Na⁺를 계속 퍼내야 Na⁺가 다시 들어올 힘이 남는다."},{"a":"nak","b":"dimer","k":"~","l":"누구를 인산화하나","s":"펌프는 자기 자신을, RTK는 짝이 된 상대편을 인산화한다."},{"a":"grad","b":"symp","k":">","l":"빌려 쓴다","s":"Na⁺가 구배를 따라 들어오는 힘으로 포도당을 끌어올린다."},{"a":"capump","b":"ca","k":">","l":"치운다","s":"Ca²⁺를 세포 밖이나 소포체 안으로 퍼내 신호를 끝낸다."},{"a":"capump","b":"ser","k":">","l":"다시 채운다","s":"소포체 막의 Ca²⁺ 펌프(SERCA)가 저장고를 채운다."},{"a":"grad","b":"echem","k":">","l":"더하기 막전위","s":"이온은 전하가 있어서 농도 차이에 막전위까지 더해야 한다."},{"a":"vm","b":"echem","k":">","l":"더하기 농도","s":"안쪽이 음이라 양이온은 안으로 끌린다."},{"a":"echem","b":"chan","k":">","l":"따라 흐른다","s":"통로는 열고 닫을 뿐, 방향은 구배가 정한다."},{"a":"echem","b":"nernst","k":">","l":"두 힘이 같은 점","s":"농도의 힘과 전기의 힘이 같아질 때의 전압을 구하는 식이다."},{"a":"echem","b":"ap","k":">","l":"쏟아져 들어온다","s":"Na⁺는 농도와 전기가 모두 안쪽을 향해서 통로만 열리면 들어온다."},{"a":"kleak","b":"vm","k":">","l":"만든다","s":"K⁺가 조금 새어 나가 안쪽이 음이 된다."},{"a":"nak","b":"vm","k":">","l":"바탕을 깐다","s":"펌프가 K⁺를 안에 쌓아 두어야 K⁺가 새어 나가며 막전위가 생긴다."},{"a":"elec","b":"vm","k":">","l":"붙잡는다","s":"안쪽이 음이 되면 전기적 힘이 K⁺를 도로 당겨 순이동이 0이 된다."},{"a":"kleak","b":"nernst","k":">","l":"평형","s":"K⁺의 두 힘이 같아지는 막전위를 네른스트 식으로 구한다."},{"a":"nernst","b":"vm","k":">","l":"계산한다","s":"안팎 농도를 넣으면 그 이온의 평형 전위가 나온다. K⁺만 지나는 막이라면 그 값이 막전위다."},{"a":"chan","b":"kleak","k":">","l":"한 종류","s":"신호 없이도 여닫히는 통로다."},{"a":"chan","b":"vg","k":">","l":"전압으로 연다","s":"막전위의 변화가 여는 열쇠다."},{"a":"chan","b":"lg","k":">","l":"분자로 연다","s":"리간드가 여는 열쇠다."},{"a":"chan","b":"facil","k":"~","l":"통로와 수송체","s":"통로는 여닫을 때만 모양이 바뀌고, 수송체는 용질이 붙을 때마다 바뀐다."},{"a":"chan","b":"npc","k":"~","l":"고르는 정도","s":"핵공은 작은 분자면 그냥 보내고, 이온 통로는 정해진 이온만 보낸다."},{"a":"shape","b":"chan","k":">","l":"여닫이","s":"자극이 구조를 바꿔 문을 열고 닫는다."},{"a":"patch","b":"chan","k":">","l":"하나만 잰다","s":"통로는 완전히 열리거나 완전히 닫힌다. 달라지는 것은 열리는 빈도와 시간이다."},{"a":"vm","b":"ap","k":">","l":"출발점","s":"안쪽이 음인 상태에서 탈분극이 역치를 넘어야 시작된다."},{"a":"vg","b":"ap","k":">","l":"만든다","s":"Na⁺ 통로가 먼저 열려 치솟고, 느린 K⁺ 통로가 열려 되돌린다."},{"a":"ap","b":"dir","k":">","l":"한 방향","s":"지나온 자리의 Na⁺ 통로가 불활성이라 뒤로 못 간다."},{"a":"ap","b":"syn","k":">","l":"도착하면","s":"활동전위가 신경말단에 닿으면 시냅스가 일을 시작한다."},{"a":"vg","b":"ca","k":">","l":"들여보낸다","s":"신경말단에서는 전위 의존 Ca²⁺ 통로가 열려 Ca²⁺가 들어온다."},{"a":"ca","b":"syn","k":">","l":"방아쇠","s":"들어온 Ca²⁺가 시냅스 소낭을 세포막과 융합시킨다."},{"a":"syn","b":"nt","k":">","l":"내보낸다","s":"전기 신호가 화학 물질로 바뀌는 자리다."},{"a":"nt","b":"lg","k":">","l":"연다","s":"다음 세포의 리간드 의존 통로에 붙어 문을 연다."},{"a":"nt","b":"ap","k":">","l":"쉽게 또는 어렵게","s":"흥분성은 Na⁺를 들여 활동전위를 돕고, 억제성은 Cl⁻를 들여 막는다."},{"a":"nt","b":"rec","k":"~","l":"수용체가 반응을 정한다","s":"같은 아세틸콜린도 수용체가 다르면 세포마다 반응이 다르다."},{"a":"opto","b":"chan","k":">","l":"빛으로 연다","s":"통로로돕신은 빛을 받으면 열리는 양이온 통로다."},{"a":"opto","b":"ap","k":">","l":"골라 켠다","s":"빛을 비추면 그 뉴런만 탈분극된다."},{"a":"rec","b":"lg","k":">","l":"이온 통로 연계","s":"신경에서 배운 리간드 의존 통로가 세 수용체 중 하나다."},{"a":"rec","b":"gpcr","k":">","l":"G 단백질 연계","s":"G 단백질을 거쳐 신호를 넘긴다."},{"a":"rec","b":"rtk","k":">","l":"효소 연계","s":"수용체 자신이 효소다."},{"a":"gpcr","b":"rtk","k":"~","l":"7번과 1번","s":"GPCR은 막을 7번 관통해 G 단백질을 켜고, RTK는 1번 관통해 스스로 인산화한다."},{"a":"gef","b":"gtp","k":">","l":"켜고 끈다","s":"GEF는 충전기, GAP는 방전기다."},{"a":"gef","b":"gpcr","k":"~","l":"GPCR이 곧 GEF","s":"GPCR은 Gα에서 GDP를 빼고 GTP가 붙게 하니 GEF 일을 한다."},{"a":"allo","b":"gpcr","k":">","l":"다른 자리의 변화","s":"리간드는 바깥에 붙는데 세포질 쪽 나선이 움직인다."},{"a":"shape","b":"gpcr","k":">","l":"나선이 움직인다","s":"리간드가 붙으면 나선 배열이 바뀌어 G 단백질 자리가 열린다."},{"a":"gpcr","b":"gp","k":">","l":"켠다","s":"GDP를 빼고 GTP를 붙여 Gα-GTP와 Gβγ로 갈라놓는다."},{"a":"gpcr","b":"amp","k":">","l":"하나가 여럿을","s":"리간드가 붙어 있는 동안 수용체 하나가 G 단백질 여러 개를 켠다."},{"a":"gtp","b":"gp","k":">","l":"삼량체 스위치","s":"Gα도 GTP면 켜지고 스스로 가수분해해 꺼진다."},{"a":"rab","b":"gp","k":"~","l":"작은 GTPase와 G 단백질","s":"켜는 것이 다르다. 작은 GTPase는 전용 GEF가, G 단백질은 GPCR이 켠다."},{"a":"gp","b":"gs","k":">","l":"Gαs","s":"s는 자극(stimulation)의 s다."},{"a":"gp","b":"gq","k":">","l":"Gαq","s":"어떤 Gα가 켜지느냐로 다음 효소가 갈린다."},{"a":"gs","b":"gq","k":"~","l":"나란히 외우기","s":"Gs는 AC, cAMP, PKA. Gq는 PLC, IP₃와 DAG, Ca²⁺, PKC."},{"a":"gs","b":"ac","k":">","l":"켠다","s":"Gαs-GTP가 막의 AC를 활성화한다."},{"a":"ac","b":"camp","k":">","l":"만든다","s":"ATP를 재료로 cAMP를 늘린다."},{"a":"atp","b":"camp","k":">","l":"재료","s":"cAMP는 ATP로 만든다."},{"a":"camp","b":"pka","k":">","l":"켠다","s":"A는 A. cAMP는 PKA를 켠다."},{"a":"second","b":"camp","k":">","l":"그중 하나","s":"대표적인 2차 전달자다."},{"a":"pka","b":"phos","k":">","l":"인산기를 붙인다","s":"PKA가 다른 단백질을 인산화하며 신호를 잇는다."},{"a":"pka","b":"pkc","k":"~","l":"A와 C","s":"cAMP는 PKA, Ca²⁺는 PKC."},{"a":"gq","b":"plc","k":">","l":"켠다","s":"Gαq-GTP가 PLC를 활성화한다."},{"a":"plc","b":"pi","k":">","l":"자른다","s":"세포막 안쪽층의 PIP₂를 자른다. 지질을 배운 이유가 여기 있다."},{"a":"plc","b":"ip3","k":">","l":"떼어 낸 머리","s":"인산기 3개가 달린 머리가 세포질로 떨어져 나간다."},{"a":"plc","b":"dag","k":">","l":"남은 꼬리","s":"꼬리 부분은 소수성이라 막에 남는다."},{"a":"ip3","b":"ser","k":">","l":"문을 연다","s":"소포체의 IP₃ 수용체에 붙어 Ca²⁺를 내보내게 한다."},{"a":"ip3","b":"lg","k":"~","l":"같은 방식의 문","s":"IP₃ 수용체도 리간드가 붙으면 열리는 Ca²⁺ 통로다."},{"a":"second","b":"ip3","k":">","l":"그중 하나","s":"cAMP, Ca²⁺와 함께 IP₃도 2차 전달자다."},{"a":"dag","b":"pkc","k":">","l":"붙잡는다","s":"막에 남은 DAG가 PKC를 막에 붙잡아 둔다."},{"a":"ca","b":"pkc","k":">","l":"켠다","s":"DAG가 붙잡은 PKC에 Ca²⁺가 붙어야 켜진다."},{"a":"second","b":"ca","k":">","l":"그중 하나","s":"무기 이온인데도 2차 전달자로 쓴다. 국소적이고 빠른 신호다."},{"a":"pkc","b":"phos","k":">","l":"인산기를 붙인다","s":"PKC도 다른 단백질을 인산화한다."},{"a":"gp","b":"second","k":">","l":"멀리 보내려면","s":"G 단백질은 막에 붙어 있어서 멀리 있는 표적에는 2차 전달자를 보낸다."},{"a":"second","b":"amp","k":">","l":"많이 만든다","s":"AC가 켜지면 cAMP가 급증해서 신호가 커진다."},{"a":"rtk","b":"dimer","k":">","l":"켜지는 방법","s":"따로 있던 둘이 신호분자를 만나 짝을 이룬다."},{"a":"dimer","b":"phos","k":">","l":"타이로신에","s":"서로 상대편의 타이로신에 ATP의 인산기를 붙인다."},{"a":"rtk","b":"amp","k":">","l":"인산화 연쇄","s":"인산화가 잇따라 일어나며 신호가 커지고 갈라진다."}],"threads":[{"id":"gtp","t":"GTP 스위치 가족","d":"Ran, Rab, G 단백질 모두 GTP가 붙으면 켜지고 가수분해하면 꺼진다. 켜고 끄는 일을 돕는 단백질은 서로 다르다.","n":["gtp","gef","ran","rab","gp","gpcr"]},{"id":"ca","t":"Ca²⁺가 나오는 곳 모두","d":"펌프로 비워 두고, 문을 열어 신호로 쓰고, 다시 퍼낸다.","n":["ca","capump","ser","ip3","pkc","vg","syn","scram","apop"]},{"id":"sec","t":"분비 단백질의 여행","d":"리보솜에서 세포 밖까지.","n":["ribo","srp","trans","rer","nglyc","fold","cop2","golgi","exo","snare"]},{"id":"lys","t":"리소좀 효소의 여행","d":"주소표가 있어야 도착하고, 산성이어야 일한다.","n":["rer","cop2","golgi","m6p","clath","lyso","vatp","icell"]},{"id":"ldl","t":"콜레스테롤의 여행","d":"LDL에 실려 들어와 풀려나기까지. 그리고 콜레스테롤이 막에서 하는 일.","n":["ldl","endoc","clath","dyn","endos","lyso","chol","fluid","raft"]},{"id":"lipid","t":"막지질이 신호가 되는 길","d":"지질 단원이 신호전달에서 다시 나온다.","n":["gpcr","gp","gq","plc","pi","ip3","dag","ser","ca","pkc"]},{"id":"asym","t":"막 비대칭의 일생","d":"만들고, 나누고, 지키다가, 세포를 정리할 때 일부러 깨뜨린다.","n":["ser","scram","asym","golgi","flip","sugar","exo","ps","apop"]},{"id":"grad","t":"구배가 시키는 일","d":"미리 만들어 둔 농도 차이를 빌려 쓴다. 이온의 차이는 펌프가, Ran-GTP의 차이는 GEF와 GAP의 위치가 만든다.","n":["atp","nak","grad","symp","echem","ap","ran","vatp"]},{"id":"nerve","t":"신경 신호 한 바퀴","d":"전기에서 화학으로, 다시 전기로.","n":["kleak","vm","ap","vg","ca","syn","nt","lg"]},{"id":"phos","t":"인산이 붙는 곳 모두","d":"붙는 상대와 하는 일이 다르다.","n":["phos","pka","pkc","dimer","rtk","nak","m6p"]},{"id":"tag","t":"주소표 모음","d":"어디로 갈지 알려 주는 표지들.","n":["imp","srp","m6p","rab"]},{"id":"dir","t":"왜 뒤로 가지 않나","d":"되돌릴 수 없는 단계를 넣거나, 갈 방향을 미리 정해 둔다.","n":["dir","atp","motor","gtp","ran","cop2","cop1","ap"]},{"id":"door","t":"막을 건너는 길","d":"무엇을 옮기느냐에 따라 길이 다르다.","n":["perm","simple","facil","active","chan","npc","trans","vesi"]},{"id":"elec","t":"전하가 하는 일","d":"전하가 중요한 구실을 하는 곳들.","n":["elec","phos","llps","ps","vm","chrom","sds","ief"]},{"id":"lab","t":"단백질 하나를 밝히기까지","d":"나누고, 확인하고, 이름을 알아내고, 구조를 본다.","n":["ab","chrom","sds","ief","twod","ms","xray","cryo"]}],"units":{"ch11-u1":["12/1 소낭 수송 — 세포내섭취와 세포외배출, 그리고 세포내막계 지도","ch11.html#u1"],"ch11-u10":["12/1 Gs 경로와 Gq 경로","ch11.html#u10"],"ch11-u2":["12/1 피복 소낭 세 가지와 소낭의 한살이","ch11.html#u2"],"ch11-u3":["12/1 세포내섭취 세 가지와 리소좀","ch11.html#u3"],"ch11-u4":["12/1 LDL과 콜레스테롤 — 수용체 매개 세포내섭취의 예","ch11.html#u4"],"ch11-u5":["12/1 세포 신호전달의 일반 원리 — 외우지 말고 이해하기","ch11.html#u5"],"ch11-u6":["12/1 세 가지 세포표면 수용체와 분자 스위치","ch11.html#u6"],"ch11-u7":["12/1 왜 GTP인가 — 스위치의 의의 세 가지와 공통 원리","ch11.html#u7"],"ch11-u8":["12/1 GPCR — 7번 막을 관통하는 수용체와 G 단백질의 활성화","ch11.html#u8"],"ch11-u9":["12/1 2차 전달자 — cAMP와 Ca²⁺","ch11.html#u9"],"ch11b-u1":["12/2 효소 연계 수용체와 RTK의 구조","ch11b.html#u1"],"ch11b-u2":["12/2 RTK의 활성화 — 이량체화와 교차 인산화","ch11b.html#u2"],"ch11b-u3":["12/2 학기 총정리 ① 구획화 — 장점 · 막 · 단점","ch11b.html#u3"],"ch11b-u4":["12/2 학기 총정리 ② 방향성과 입체 구조, 그리고 신호전달","ch11b.html#u4"],"ch4-u1":["11/3 항체 — 특이적으로 결합하는 단백질","ch4.html#u1"],"ch4-u10":["11/3 단백질의 동정 — 질량분석법(MS)","ch4.html#u10"],"ch4-u11":["11/3 구조 결정 — X선 결정학 vs Cryo-EM","ch4.html#u11"],"ch4-u2":["11/3 다른자리 입체성 조절과 협동성","ch4.html#u2"],"ch4-u3":["11/3 되먹임 억제 (negative feedback)","ch4.html#u3"],"ch4-u4":["11/3 인산화 (phosphorylation)","ch4.html#u4"],"ch4-u5":["11/3 GTP 분자 스위치 · ATP로 비가역성 부여","ch4.html#u5"],"ch4-u6":["11/3 단백질 기구와 지역화","ch4.html#u6"],"ch4-u7":["11/3 세포 내 영역 — 막 없는 구획, 응축체","ch4.html#u7"],"ch4-u8":["11/3 분리·정제 ① 관 크로마토그래피","ch4.html#u8"],"ch4-u9":["11/3 분리·정제 ② 젤 전기영동 — SDS-PAGE · IEF · 2D-PAGE","ch4.html#u9"],"ch5-u1":["11/4 구획화와 막성 소기관","ch5.html#u1"],"ch5-u2":["11/4 핵의 기능과 핵막 · 핵 라미나","ch5.html#u2"],"ch5-u3":["11/4 핵공복합체(NPC) — 구조와 두 가지 통과 방식","ch5.html#u3"],"ch5-u4":["11/4 능동 수송의 세 준비물 — 표식 · 수송체 · Ran-GTP 구배","ch5.html#u4"],"ch5-u5":["11/4 수입·수출 사이클과 생물학적 의의","ch5.html#u5"],"ch5-u6":["11/4 인 — 리보솜 공장과 rRNA의 합성·가공","ch5.html#u6"],"ch5-u7":["11/4 인의 구조 — 상분리와 생체 응축물","ch5.html#u7"],"ch5-u8":["11/4 리보솜 — 침강계수, 구성, 항생제, A·P·E 자리","ch5.html#u8"],"ch5b-u1":["11/10 자유 리보솜 · 부착 리보솜과 소포체의 두 얼굴","ch5b.html#u1"],"ch5b-u10":["11/10 수송소낭 ② 도착과 융합 — Rab GTPase와 SNARE","ch5b.html#u10"],"ch5b-u2":["11/10 거친면 소포체 ① 목적지가 있는 단백질과 공동번역 전좌","ch5b.html#u2"],"ch5b-u3":["11/10 거친면 소포체 ② N-결합 당화 · 접힘 · 품질 관리","ch5b.html#u3"],"ch5b-u4":["11/10 매끈면 소포체 — 지질 합성 · 해독 · 근소포체","ch5b.html#u4"],"ch5b-u5":["11/10 골지체의 세 가지 가공 — 당화 · M6P 태깅 · 절단해 성숙","ch5b.html#u5"],"ch5b-u6":["11/10 골지체의 구조적 극성과 시스터나 성숙 모델","ch5b.html#u6"],"ch5b-u7":["11/10 엔도솜의 성숙과 산성화","ch5b.html#u7"],"ch5b-u8":["11/10 리소좀 효소의 배송 — M6P 경로, I-세포병, pH 안전장치","ch5b.html#u8"],"ch5b-u9":["11/10 수송소낭 ① 형성 4단계와 피복 단백질 3종","ch5b.html#u9"],"ch6-u1":["11/11 5차시 정정 — 엔도솜과 리소좀 다시 보기","ch6.html#u1"],"ch6-u2":["11/11 5차시 복습 — 소낭 수송과 G단백질 스위치","ch6.html#u2"],"ch6-u3":["11/11 세포막의 구성과 지방산 꼬리","ch6.html#u3"],"ch6-u4":["11/11 두 가지 뼈대 — 글리세롤과 스핑고신","ch6.html#u4"],"ch6-u5":["11/11 막지질의 합성 — 장소와 경로","ch6.html#u5"],"ch6-u6":["11/11 인지질의 종류와 모양 — 막을 휘게 하는 법","ch6.html#u6"],"ch6-u7":["11/11 4대 인지질 · 막의 비대칭성 · 지질 뗏목","ch6.html#u7"],"ch6-u8":["11/11 양친매성 — 마이셀, 리포솜, 그리고 이중층의 발견","ch6.html#u8"],"ch6-u9":["11/11 당지질과 콜레스테롤","ch6.html#u9"],"ch6b-u1":["11/17 막단백질의 기능과 분류 — 내재성과 표재성","ch6b.html#u1"],"ch6b-u2":["11/17 막관통 구조 — α나선, β원통, 그리고 계면활성제","ch6b.html#u2"],"ch6b-u3":["11/17 세포막의 특성 7가지와 선택적 장벽","ch6b.html#u3"],"ch6b-u4":["11/17 유동 모자이크 모델과 FRAP","ch6b.html#u4"],"ch6b-u5":["11/17 온도에 따른 상변이 — 지방산 꼬리와 콜레스테롤","ch6b.html#u5"],"ch6b-u6":["11/17 선택적 투과성 — 단순 확산과 촉진 확산","ch6b.html#u6"],"ch6b-u7":["11/17 세포막의 비대칭성 — 왜 그렇게 배치하나, 그리고 세포예정사","ch6b.html#u7"],"ch6b-u8":["11/17 비대칭성을 만드는 효소 — 플리페이스 · 플로페이스 · 스크램블레이스","ch6b.html#u8"],"ch6b-u9":["11/17 막 구성 물질의 합성과 막 삽입 — 방향(위상)이 유지된다","ch6b.html#u9"],"ch7-u1":["11/24 무엇이 막을 통과하나 — 지질 이중층과 막수송 단백질","ch7.html#u1"],"ch7-u10":["11/24 뉴런과 활동전위 — Na⁺ 통로가 열고, K⁺ 통로가 닫는다","ch7.html#u10"],"ch7-u11":["11/24 시냅스와 광유전학 — 전기를 화학으로, 다시 전기로","ch7.html#u11"],"ch7-u2":["11/24 이온 분포와 막전위 — 어느 쪽에 더 많은가","ch7.html#u2"],"ch7-u3":["11/24 전기화학적 구배 — 농도와 전압, 두 힘의 합","ch7.html#u3"],"ch7-u4":["11/24 수송체와 수동 수송체 — 방향은 못 정하고, 물질만 고른다","ch7.html#u4"],"ch7-u5":["11/24 펌프의 세 종류와 ATP 구동 펌프 — Na⁺-K⁺ 펌프 · Ca²⁺ 펌프","ch7.html#u5"],"ch7-u6":["11/24 구배 구동 펌프와 H⁺ 펌프 — 남의 구배를 빌려 쓰기","ch7.html#u6"],"ch7-u7":["11/24 이온 통로 — 고르고, 열고 닫는다","ch7.html#u7"],"ch7-u8":["11/24 K⁺ 누출 통로와 네른스트 식 — 휴지막전위는 어떻게 생기나","ch7.html#u8"],"ch7-u9":["11/24 패치클램프 기록 — 통로 하나의 열림과 닫힘을 본다","ch7.html#u9"]}};
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const ICON = n => '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const still = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia('(max-width: 860px)');
+const N = Object.fromEntries(D.nodes.map(n => [n.id, n])), G = Object.fromEntries(D.groups.map(g => [g.id, g])), T = Object.fromEntries(D.threads.map(t => [t.id, t]));
+const C = g => 'var(--g-' + g + ')';
+// 줄이 바뀔 때 Ca²⁺와 조사가 떨어지지 않게 붙인다
+[...D.nodes.map(n => [n, 'd']), ...D.edges.map(e => [e, 's']), ...D.threads.map(t => [t, 'd'])].forEach(([o, k]) => { o[k] = o[k].replace(/([²⁺⁻₁₂₃)])(?=[가-힣])/g, '$1\u2060').replace(/Ca²⁺/g, 'Ca\u2060²⁺').replace(/([A-Za-z])([²⁺⁻₁₂₃])/g, '$1\u2060$2'); });
+D.nodes.forEach(n => { n.e = []; });
+D.edges.forEach(e => { N[e.a].e.push(e); N[e.b].e.push(e); });
+const other = (e, id) => N[e.a === id ? e.b : e.a];
+const SX = D.W / 2, SY = D.H / 2, H = 27;
+
+/* ---------- 바탕 거미줄: 굵은 실은 갈래의 경계 ---------- */
+const onRim = (t, r) => { const c = Math.cos(t), s = Math.sin(t), q = r / (Math.abs(c) ** D.P + Math.abs(s) ** D.P) ** (1 / D.P); return [q * c * SX, q * s * SY]; };
+const spokes = [];
+D.groups.filter(g => D.sect[g.id]).map(g => ({ g, s: D.sect[g.id] })).sort((a, b) => a.s[0] - b.s[0]).forEach(({ g, s }) => {
+  const k = Math.max(2, Math.round((s[1] - s[0]) / .42));
+  for (let i = 0; i < k; i++) spokes.push({ t: s[0] + (s[1] - s[0]) * i / k, edge: i === 0 });
+  const [x, y, w] = D.lab[g.id], q = el('g', { class: 'sec' }, $('secs'));
+  el('circle', { cx: x - w / 2 + 7, cy: y, r: 5.5, fill: C(g.id) }, q); el('text', { x: x + 8, y }, q).textContent = g.name;
+});
+spokes.forEach(p => { const a = onRim(p.t, .05), b = onRim(p.t, 1.03); el('path', { d: 'M' + a + 'L' + b, class: p.edge ? 'edge' : '' }, $('silk')); });
+[.16, .34, .5, .66, .82, 1].forEach(r => {
+  let d = '';
+  spokes.forEach((p, i) => { const q = spokes[(i + 1) % spokes.length], t2 = i + 1 === spokes.length ? q.t + 2 * Math.PI : q.t; d += 'M' + onRim(p.t, r) + 'Q' + onRim((p.t + t2) / 2, r * .9) + ' ' + onRim(t2, r); });
+  el('path', { d }, $('silk'));
+});
+
+/* ---------- 선과 개념 ---------- */
+const curve = e => { const a = N[e.a], b = N[e.b]; return [a.x, a.y, (a.x + b.x) / 2 * .93, (a.y + b.y) / 2 * .93, b.x, b.y]; };
+const at = (q, t) => { const u = 1 - t; return [u * u * q[0] + 2 * u * t * q[2] + t * t * q[4], u * u * q[1] + 2 * u * t * q[3] + t * t * q[5]]; };
+D.edges.forEach(e => {
+  const q = curve(e), inn = N[e.a].g === N[e.b].g; e.q = q; e.len = Math.hypot(q[0] - q[4], q[1] - q[5]);
+  e.el = el('path', { class: 'ln' + (inn ? ' in' : '') + (e.k === '~' ? ' eq' : ''), d: 'M' + q[0] + ' ' + q[1] + 'Q' + q[2] + ' ' + q[3] + ' ' + q[4] + ' ' + q[5], style: '--c:' + C(N[e.a].g) }, $('lns'));
+});
+D.nodes.forEach(n => {
+  const g = el('g', { class: 'nd' + (n.e.length >= 8 ? ' big' : ''), 'data-id': n.id, transform: 'translate(' + n.x + ' ' + n.y + ')', style: '--c:' + C(n.g) }, $('nds')), i = el('g', { class: 'in' }, g);
+  el('rect', { x: -n.w / 2, y: -H / 2, width: n.w, height: H, rx: H / 2 }, i);
+  el('text', { y: .5 }, i).textContent = n.t;
+  if (n.tag && n.tag !== '강조') el('circle', { class: 'dot', r: 4.6, cx: n.w / 2 - 7, cy: -H / 2 + 1 }, i);
+  el('circle', { class: 'far', r: 10 }, g);
+  n.el = g;
+});
+
+/* ---------- 멀리서 볼 때의 이름: 선이 많은 개념부터, 서로 겹치지 않는 만큼만. 갈래 이름은 남은 빈 곳에 ---------- */
+const Z = 2.3, taken = [], inside = (x, w) => Math.max(w / 2 - SX, Math.min(SX - w / 2, x));
+const clash = (x, y, w, h) => taken.some(b => Math.abs(x - b[0]) < (w + b[2]) / 2 + 8 && Math.abs(y - b[1]) < (h + b[3]) / 2 + 8);
+D.nodes.filter(n => n.e.length >= 8).sort((a, b) => b.e.length - a.e.length).forEach(n => {
+  const w = n.w * Z, x = inside(n.x, w); if (clash(x, n.y, w, H * Z)) return;
+  taken.push([x, n.y, w, H * Z]); n.el.classList.add('name'); n.el.style.setProperty('--dx', x - n.x + 'px');
+});
+D.groups.filter(g => D.sect[g.id]).forEach(g => {
+  const s = D.sect[g.id], w = [...g.short].reduce((a, c) => a + (c.charCodeAt(0) > 0x2fff ? 36 : 20), 0); let best = [1e9];
+  for (const r of [1.06, .98, .9, .82, .74, .66]) for (const f of [.5, .4, .6, .3, .7, .2, .8]) {
+    const p = onRim(s[0] + (s[1] - s[0]) * f, r), x = inside(p[0], w), y = p[1];
+    const v = (clash(x, y, w, 40) ? 99 : 0) + 3 * D.nodes.filter(n => !n.el.classList.contains('name') && Math.abs(n.x - x) < w / 2 + 10 && Math.abs(n.y - y) < 32).length + Math.abs(f - .5) * 2 + (1.06 - r) * 3;
+    if (v < best[0]) best = [v, x, y];
+  }
+  taken.push([best[1], best[2], w, 40]); el('text', { class: 'afar', x: best[1], y: best[2] }, $('secs')).textContent = g.short;
+});
+
+/* ---------- 보는 자리(이동, 확대) ---------- */
+const svg = $('m'), cam = $('cam'); let V = { x: 0, y: 0, k: 1 }, anim = 0;
+const size = () => [$('map').clientWidth, $('map').clientHeight];
+function put() { const [w, h] = size(); cam.setAttribute('transform', 'translate(' + (w / 2 - V.x * V.k) + ' ' + (h / 2 - V.y * V.k) + ') scale(' + V.k + ')'); svg.classList.toggle('away', V.k < .5); }
+const lim = k => Math.max(.18, Math.min(2.6, k));
+function fly(to, at0) {
+  cancelAnimationFrame(anim); to.k = lim(to.k);
+  if (at0 || still.matches) { V = to; put(); return; }
+  const a = { ...V }, t0 = performance.now();
+  const f = t => { const p = Math.max(0, Math.min(1, (t - t0) / 420)), q = 1 - (1 - p) ** 3; V = { x: a.x + (to.x - a.x) * q, y: a.y + (to.y - a.y) * q, k: a.k * (to.k / a.k) ** q }; put(); if (p < 1) anim = requestAnimationFrame(f); };
+  anim = requestAnimationFrame(f);
+}
+const whole = () => { const [w, h] = size(); return { x: 0, y: 14, k: Math.min(w / (D.W + 24), h / (D.H + 62)) }; };
+const home = () => small.matches ? { x: 0, y: 0, k: .62 } : whole();
+function frame(ids, main) {
+  const [w, h] = size(), b = [1e9, 1e9, -1e9, -1e9], foot = small.matches ? 44 : 0;   // 좁은 화면은 아래 단추 자리를 비운다
+  ids.forEach(id => { const n = N[id]; b[0] = Math.min(b[0], n.x - n.w / 2); b[2] = Math.max(b[2], n.x + n.w / 2); b[1] = Math.min(b[1], n.y - 20); b[3] = Math.max(b[3], n.y + 20); });
+  const k = Math.min(1.3, (w - 50) / (b[2] - b[0]), (h - 90 - foot) / (b[3] - b[1])), low = small.matches ? .72 : .62;
+  if (k >= low || !main) return { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2 + foot / 2 / k, k };
+  return { x: N[main].x, y: N[main].y + foot / 2 / low, k: low };
+}
+const zoomAt = (f, cx, cy) => { const [w, h] = size(), k = lim(V.k * f), px = V.x + (cx - w / 2) / V.k, py = V.y + (cy - h / 2) / V.k; V = { x: px - (cx - w / 2) / k, y: py - (cy - h / 2) / k, k }; put(); };
+const step = f => fly({ x: V.x, y: V.y, k: V.k * f });
+$('zin').onclick = () => step(1.35); $('zout').onclick = () => step(1 / 1.35); $('zall').onclick = () => fly(whole());
+svg.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); const r = svg.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+const P = new Map(); let moved = 0, hit = null;
+svg.addEventListener('pointerdown', e => { if (e.button) return; cancelAnimationFrame(anim); if (!P.size) { moved = 0; hit = e.target.closest('.nd'); } P.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); });
+svg.addEventListener('pointermove', e => {
+  if (!P.has(e.pointerId)) { if (e.pointerType === 'mouse') hover(e.target.closest('.nd')); return; }
+  const a = P.get(e.pointerId), b = [e.clientX, e.clientY];
+  if (P.size === 1) { moved += Math.hypot(b[0] - a[0], b[1] - a[1]); if (moved > 5) { svg.classList.add('drag'); V.x -= (b[0] - a[0]) / V.k; V.y -= (b[1] - a[1]) / V.k; put(); } }
+  else if (P.size === 2) {
+    moved = 99; const o = [...P.entries()].find(([i]) => i !== e.pointerId)[1], r = svg.getBoundingClientRect(), d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    V.x -= (b[0] - a[0]) / 2 / V.k; V.y -= (b[1] - a[1]) / 2 / V.k; zoomAt(d(b, o) / Math.max(1, d(a, o)), (b[0] + o[0]) / 2 - r.left, (b[1] + o[1]) / 2 - r.top);
+  }
+  P.set(e.pointerId, b);
+});
+const up = e => { if (!P.delete(e.pointerId) || P.size) return; svg.classList.remove('drag'); if (e.type === 'pointerup' && moved <= 5) { if (hit) go(hit.dataset.id); else if (now.kind) go(''); } };
+svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+svg.addEventListener('pointerleave', () => hover(null));
+
+/* ---------- 밝히기 ---------- */
+let now = { kind: '', id: '' }, over = null;
+function hover(g) { const id = g ? g.dataset.id : null; if (id === over || P.size) return; over = id; if (id) lightNode(id); else relight(); }
+function relight() { if (now.kind === 'n') lightNode(now.id); else if (now.kind === 't') lightThread(now.id); else dim(); }
+function dim() {
+  svg.classList.remove('focus'); svg.querySelectorAll('.hot,.me').forEach(x => x.classList.remove('hot', 'me')); svg.querySelectorAll('.num').forEach(x => x.remove()); $('wds').textContent = ''; $('ahs').textContent = '';
+}
+function light(nodes, edges, me, tint) {
+  dim(); svg.classList.add('focus');
+  nodes.forEach(id => N[id].el.classList.add('hot')); if (me) N[me].el.classList.add('me');
+  const boxes = nodes.map(id => [N[id].x, N[id].y, N[id].w / 2 + 3, H / 2 + 2]);
+  edges.forEach(e => {
+    const c = C(tint(e)); e.el.classList.add('hot'); e.el.style.setProperty('--c2', c); e.el.parentNode.appendChild(e.el);
+    if (e.k === '>') {                                   // 화살촉은 이름표 바로 앞에
+      const b = N[e.b]; let t = 1; while (t > .5) { const [x, y] = at(e.q, t); if (Math.abs(x - b.x) > b.w / 2 + 2 || Math.abs(y - b.y) > H / 2 + 2) break; t -= .008; }
+      const [x, y] = at(e.q, t), [x0, y0] = at(e.q, t - .04), r = Math.atan2(y - y0, x - x0) * 180 / Math.PI;
+      el('path', { class: 'ah', d: 'M0 0-11-5.2-11 5.2z', transform: 'translate(' + x + ' ' + y + ') rotate(' + r + ')', style: '--c2:' + c }, $('ahs'));
+    }
+  });
+  [...edges].sort((a, b) => a.len - b.len).forEach(e => {   // 링크말은 빈 곳에만. 자리가 없으면 설명 칸에서 본다
+    const w = [...e.l].reduce((s, ch) => s + (ch.charCodeAt(0) > 0x2fff ? 11.4 : 6.4), 0) / 2 + 3;
+    for (const t of [.5, .58, .42, .66, .34, .73, .27, .8, .2]) {
+      const [x, y] = at(e.q, t);
+      if (boxes.every(b => Math.abs(x - b[0]) > b[2] + w || Math.abs(y - b[1]) > b[3] + 8)) { boxes.push([x, y, w, 8]); el('text', { x, y }, $('wds')).textContent = e.l; break; }
+    }
+  });
+}
+const lightNode = id => light([id, ...N[id].e.map(e => other(e, id).id)], N[id].e, id, e => other(e, id).g);
+function lightThread(id) {
+  const t = T[id]; light(t.n, D.edges.filter(e => t.n.includes(e.a) && t.n.includes(e.b)), null, e => N[e.b].g);
+  t.n.forEach((n, i) => { const g = el('g', { class: 'num', transform: 'translate(' + (-N[n].w / 2 - 3) + ' -11)' }, N[n].el); el('circle', { r: 9.5 }, g); el('text', { y: .5 }, g).textContent = i + 1; });
+}
+
+/* ---------- 설명 칸 ---------- */
+const chip = (n, c) => '<button type="button" class="w-chip" data-go="' + n.id + '" style="--c:' + C(n.g) + '"><i></i>' + n.t + (c ? ' <small>' + n.e.length + '</small>' : '') + '</button>';
+const ARROW = { out: '<path d="M1 6h12M9.5 1.5 14 6 9.5 10.5"/>', back: '<path d="M16 6H4M7.5 1.5 3 6l4.5 4.5"/>', eq: '<path d="M1 6h15" stroke-dasharray="3.4 3.2"/>' };
+const item = (e, id) => {
+  const n = other(e, id), d = e.k === '~' ? 'eq' : e.a === id ? 'out' : 'back', say = d === 'eq' ? '비교할 짝' : d === 'out' ? '다음으로' : '여기로 오는 개념';
+  return '<li style="--c:' + C(n.g) + '"><button type="button" class="go" data-go="' + n.id + '"><span class="hd"><svg class="dr" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + say + '">' + ARROW[d] + '</svg><i></i><b>' + n.t + '</b><em>' + e.l + '</em></span><span class="w-why">' + e.s + '</span></button></li>';
+};
+const threads = l => '<div class="w-ths">' + l.map(t => '<button type="button" class="w-th" data-go="t-' + t.id + '"><b>' + t.t + '</b><span>' + t.d + '</span></button>').join('') + '</div>';
+function sideHome() {
+  const top = [...D.nodes].sort((a, b) => b.e.length - a.e.length).slice(0, 10);
+  return '<p>개념을 누르면 이어진 개념이 밝아지고, 왜 이어지는지 여기에 나옵니다. 가운데에 가까울수록 다른 갈래와 많이 엮인 개념입니다.</p>' +
+    '<h3>한 줄로 따라가기 <small>' + D.threads.length + '</small></h3>' + threads(D.threads) +
+    '<h3>선이 가장 많은 개념</h3><div class="w-chips">' + top.map(n => chip(n, 1)).join('') + '</div>' +
+    '<h3>갈래별 개념 <small>개념 ' + D.nodes.length + ', 선 ' + D.edges.length + '</small></h3>' + D.groups.map(g => { const l = D.nodes.filter(n => n.g === g.id); return '<details class="w-all" style="--c:' + C(g.id) + '"><summary><i></i>' + g.name + '<small>' + l.length + '</small></summary><div class="w-chips">' + l.map(n => chip(n)).join('') + '</div></details>'; }).join('');
+}
+const BACK = '<button type="button" class="w-x" data-go="">' + ICON('arrow') + '처음으로</button>';
+function sideNode(id) {
+  const n = N[id], far = n.e.filter(e => other(e, id).g !== n.g), near = n.e.filter(e => other(e, id).g === n.g), th = D.threads.filter(t => t.n.includes(id));
+  const list = (h, l) => l.length ? '<h3>' + h + ' <small>' + l.length + '</small></h3><ul class="w-ls">' + l.map(e => item(e, id)).join('') + '</ul>' : '';
+  return BACK + '<p class="w-g" style="--c:' + C(n.g) + '"><i></i>' + G[n.g].name + (n.tag ? '<span class="w-tag' + (n.tag === '강조' ? ' talk' : '') + '">' + n.tag + '</span>' : '') + '</p><h2>' + n.t + '</h2><p class="w-lead">' + n.d + '</p>' +
+    '<ul class="w-link">' + n.u.map(u => '<li><a href="' + D.units[u][1] + '">' + D.units[u][0] + ICON('arrow') + '</a></li>').join('') + '</ul>' +
+    list('다른 갈래와 이어진 선', far) + list('같은 갈래 안에서', near) + (th.length ? '<h3>이 개념을 지나는 줄</h3>' + threads(th) : '');
+}
+function sideThread(id) {
+  const t = T[id];
+  const why = i => {
+    const me = t.n[i];
+    for (const p of t.n.slice(0, i).reverse()) { const e = N[me].e.find(e => other(e, me).id === p); if (e) return '<span class="w-why"><em>' + (p === t.n[i - 1] ? '' : N[p].t + '와 함께: ') + e.l + '</em>' + e.s + '</span>'; }
+    return '<span class="w-why">' + N[me].d + '</span>';
+  };
+  return BACK + '<h2>' + t.t + '</h2><p class="w-lead">' + t.d + '</p><h3>순서대로 <small>' + t.n.length + '</small></h3><ol class="w-ls">' +
+    t.n.map((n, i) => '<li style="--c:' + C(N[n].g) + '"><button type="button" class="go" data-go="' + n + '"><span class="hd"><span class="n">' + (i + 1) + '</span><b>' + N[n].t + '</b><em>' + G[N[n].g].short + '</em></span>' + why(i) + '</button></li>').join('') + '</ol>' +
+    '<h3>다른 줄</h3>' + threads(D.threads.filter(x => x !== t));
+}
+/* 주소의 # 뒤가 지금 보는 것이다. 그래서 뒤로 가기가 그대로 통한다 */
+const where = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+const go = id => { if (where() === id) return show(); if (id) location.hash = id; else { history.pushState(null, '', location.pathname + location.search); show(); } };
+function show(first) {
+  const h = where(), side = $('side'); over = null;
+  if (N[h]) { now = { kind: 'n', id: h }; side.innerHTML = sideNode(h); fly(frame([h, ...N[h].e.map(e => other(e, h).id)], h), first); }
+  else if (h.startsWith('t-') && T[h.slice(2)]) { now = { kind: 't', id: h.slice(2) }; side.innerHTML = sideThread(now.id); fly(frame(T[now.id].n), first); }
+  else { now = { kind: '', id: '' }; side.innerHTML = sideHome(); fly(home(), first); }
+  relight(); side.scrollTop = 0; document.title = (now.kind === 'n' ? N[now.id].t + ' · ' : now.kind === 't' ? T[now.id].t + ' · ' : '') + '개념 거미줄';
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { closeHits(); go(b.dataset.go); } });
+addEventListener('hashchange', () => show()); addEventListener('popstate', () => { if (!location.hash) show(); });
+const point = id => { svg.querySelectorAll('.pt').forEach(x => x.classList.remove('pt')); if (N[id]) N[id].el.classList.add('pt'); };
+$('side').addEventListener('pointerover', e => { if (e.pointerType === 'mouse') point(e.target.closest('[data-go]')?.dataset.go); });
+$('side').addEventListener('pointerleave', () => point(''));
+addEventListener('resize', () => { if (now.kind) put(); else fly(home(), true); });
+
+/* ---------- 찾기 ---------- */
+const PLAIN = { '²': '2', '⁺': '+', '⁻': '-', '₁': '1', '₂': '2', '₃': '3' };
+const norm = s => s.replace(/\u2060/g, '').toLowerCase().replace(/[²⁺⁻₁₂₃]/g, c => PLAIN[c]).replace(/[\s()-]/g, '');
+D.nodes.forEach(n => { n.kt = norm(n.t); n.kd = norm(n.d); });
+let hits = [], cur = 0;
+const closeHits = () => { $('hits').hidden = true; };
+function find() {
+  const q = norm($('q').value); if (!q) return closeHits();
+  hits = D.nodes.map(n => [n.kt.startsWith(q) ? 0 : n.kt.includes(q) ? 1 : n.kd.includes(q) ? 2 : 9, n]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0] || b[1].e.length - a[1].e.length).slice(0, 12).map(x => x[1]); cur = 0; draw();
+}
+function draw() { $('hits').innerHTML = hits.length ? hits.map((n, i) => '<li class="' + (i === cur ? 'on' : '') + '"><button type="button" data-go="' + n.id + '" tabindex="-1">' + n.t + '<small>' + G[n.g].name + '</small></button></li>').join('') : '<li class="none">이 말이 든 개념은 지도에 없습니다.</li>'; $('hits').hidden = false; }
+$('q').addEventListener('input', find); $('q').addEventListener('focus', find);
+$('q').addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (hits.length) { cur = (cur + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; draw(); } }
+  else if (e.key === 'Enter' && hits[cur] && !$('hits').hidden) { closeHits(); $('q').blur(); go(hits[cur].id); }
+  else if (e.key === 'Escape') { closeHits(); $('q').blur(); e.stopPropagation(); }
+});
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.w-find')) closeHits(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && now.kind) go(''); });
+
+const root = document.documentElement, themeBtn = $('themeBtn');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paintTheme = () => { const d = isDark(), t = d ? '밝은 화면' : '어두운 화면'; themeBtn.innerHTML = ICON(d ? 'sun' : 'moon') + '<span>' + t + '</span>'; themeBtn.setAttribute('aria-label', t); };
+try { const t0 = localStorage.getItem('cellbio-theme'); if (t0) root.dataset.theme = t0; } catch (e) {}
+paintTheme();
+themeBtn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('cellbio-theme', root.dataset.theme); } catch (e) {} paintTheme(); });
+show(true);
+</script>
+</body>
+</html>
