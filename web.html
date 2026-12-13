@@ -392,14 +392,16 @@ html,body{height:100%;overflow:hidden}
 .w-hits button:hover,.w-hits .on button{background:var(--brand-soft)}
 .w-hits .none{padding:9px 11px;color:var(--muted);font-size:14px}
 .w-map{position:relative;min-width:0;min-height:0;overflow:hidden}
-.w-map svg.m{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.w-pan{position:absolute;left:-40%;top:-40%;width:180%;height:180%;will-change:transform}
+.w-map svg.m{display:block;width:100%;height:100%;max-width:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .w-map svg.m.drag{cursor:grabbing}
-.silk path{fill:none;stroke:var(--silk);stroke-width:1.1;vector-effect:non-scaling-stroke}
-.silk .edge{stroke-width:2.2}
+.m text{text-rendering:geometricPrecision}   /* 배율이 바뀌어도 글자 자리를 다시 계산하지 않게 */
+.silk path{fill:none;stroke:var(--silk);stroke-width:1.4}
+.silk .edge{stroke-width:2.8}
 .sec text{font-size:16.5px;font-weight:800;letter-spacing:-.03em;fill:var(--muted);text-anchor:middle;dominant-baseline:central}
-.ln{fill:none;stroke:var(--thr);stroke-width:1;opacity:.3;transition:opacity .18s}
-.ln.in{stroke:var(--c);opacity:.5}
-.nd{cursor:pointer;transition:opacity .18s}
+.ln,.hl{fill:none;stroke:var(--thr);stroke-width:1;stroke-opacity:.34}
+.ln.in{stroke:var(--c);stroke-opacity:.5}
+.nd{cursor:pointer}
 .nd rect{fill:var(--card);stroke:var(--c);stroke-width:1.5}
 .nd text{font-size:13.4px;font-weight:600;letter-spacing:-.02em;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .nd.big rect{fill:color-mix(in srgb,var(--c) 15%,var(--card));stroke-width:2.2}
@@ -410,12 +412,11 @@ html,body{height:100%;overflow:hidden}
 .nd.pt rect{stroke-width:4.5}
 .nd .num circle{fill:var(--ink)}
 .nd .num text{font-size:11.5px;font-weight:800;fill:var(--card)}
-.m.focus .ln{opacity:.05}
-.m.focus .nd{opacity:.16}
-.m.focus .sec{opacity:.35}
-.m.focus .ln.hot{opacity:1;stroke:var(--c2);stroke-width:2.1}
-.m.focus .ln.hot.eq{stroke-dasharray:5 5}
-.m.focus .nd.hot{opacity:1}
+/* 흐리게 하는 일은 묶음에 한 번만 한다. 개념마다 투명도를 주면 그릴 때마다 층이 수백 개 생긴다 */
+.m.focus :is(#lns,#nds){opacity:.16}
+.m.focus #secs{opacity:.35}
+.hl{stroke:var(--c2);stroke-width:2.1;stroke-opacity:1}
+.hl.eq{stroke-dasharray:5 5}
 .m.focus .nd.me rect{fill:var(--ink);stroke:var(--ink)}
 .m.focus .nd.me text{fill:var(--bg);font-weight:800}
 .ah{fill:var(--c2)}
@@ -425,10 +426,9 @@ html,body{height:100%;overflow:hidden}
 .m.away .nd:not(.name):not(.me) .in,.m.away .nd .dot,.m.away .num,.m.away .wd,.m.away .ah,.m.away .sec{display:none}
 .m.away .nd:not(.name):not(.me) .far,.m.away .afar{display:block}
 .m.away .nd:is(.name,.me) .in{transform:translateX(var(--dx,0)) scale(2.3)}
-.m.focus .afar{opacity:.35}
 .w-zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:6px}
 .w-zoom .icon-btn{min-width:42px;min-height:42px;justify-content:center;margin:0;font-size:14px}
-.w-key{position:absolute;left:16px;bottom:14px;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:3px 16px;font-size:12.8px;line-height:1.5;color:var(--muted);pointer-events:none}
+.w-key{position:absolute;left:8px;bottom:8px;margin:0;padding:5px 10px 5px 8px;border-radius:10px;background:var(--bg);list-style:none;display:flex;flex-wrap:wrap;gap:3px 16px;font-size:12.8px;line-height:1.5;color:var(--muted);pointer-events:none}
 .w-key li{display:flex;align-items:center;gap:7px}
 .w-key svg{width:30px;height:10px;overflow:visible}
 .w-side{min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px 22px 40px;border-left:1px solid var(--line);background:var(--card);scrollbar-width:thin;outline:0}
@@ -487,7 +487,6 @@ ol.w-ls .w-why{padding-left:29px}
 }
 /* 손가락으로 벌려 키울 수 있으면 + − 단추는 자리만 차지한다 */
 @media (max-width:860px) and (pointer:coarse){#zin,#zout{display:none}}
-@media (prefers-reduced-motion:reduce){.ln,.nd{transition:none}}
 </style>
 <div class="w">
   <header class="w-top">
@@ -497,7 +496,7 @@ ol.w-ls .w-why{padding-left:29px}
     <button class="icon-btn" id="themeBtn" type="button"></button>
   </header>
   <div class="w-map" id="map">
-    <svg class="m" id="m" role="img" aria-label="개념들이 선으로 이어진 지도. 같은 내용이 설명 칸의 갈래별 개념 목록에도 있습니다."><g id="cam"><g class="silk" id="silk"></g><g id="secs"></g><g id="lns"></g><g id="ahs"></g><g id="nds"></g><g class="wd" id="wds"></g></g></svg>
+    <div class="w-pan" id="pan"><svg class="m" id="m" role="img" aria-label="개념들이 선으로 이어진 지도. 같은 내용이 설명 칸의 갈래별 개념 목록에도 있습니다."><g id="cam"><g class="silk" id="silk"></g><g id="secs"></g><g id="lns"></g><g id="nds"></g><g id="hls"></g><g id="ahs"></g><g id="hns"></g><g class="wd" id="wds"></g></g></svg></div>
     <ul class="w-key">
       <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h22" stroke="currentColor" stroke-width="2"/><path d="M21 .5 30 5 21 9.5z" fill="currentColor"/></svg>이어진다</li>
       <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h30" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></svg>비교할 짝</li>
@@ -532,20 +531,22 @@ D.groups.filter(g => D.sect[g.id]).map(g => ({ g, s: D.sect[g.id] })).sort((a, b
   const [x, y, w] = D.lab[g.id], q = el('g', { class: 'sec' }, $('secs'));
   el('circle', { cx: x - w / 2 + 7, cy: y, r: 5.5, fill: C(g.id) }, q); el('text', { x: x + 8, y }, q).textContent = g.name;
 });
-spokes.forEach(p => { const a = onRim(p.t, .05), b = onRim(p.t, 1.03); el('path', { d: 'M' + a + 'L' + b, class: p.edge ? 'edge' : '' }, $('silk')); });
+let thin = '', thick = '';
+spokes.forEach(p => { const d = 'M' + onRim(p.t, .05) + 'L' + onRim(p.t, 1.03); if (p.edge) thick += d; else thin += d; });
 [.16, .34, .5, .66, .82, 1].forEach(r => {
-  let d = '';
-  spokes.forEach((p, i) => { const q = spokes[(i + 1) % spokes.length], t2 = i + 1 === spokes.length ? q.t + 2 * Math.PI : q.t; d += 'M' + onRim(p.t, r) + 'Q' + onRim((p.t + t2) / 2, r * .9) + ' ' + onRim(t2, r); });
-  el('path', { d }, $('silk'));
+  spokes.forEach((p, i) => { const q = spokes[(i + 1) % spokes.length], t2 = i + 1 === spokes.length ? q.t + 2 * Math.PI : q.t; thin += 'M' + onRim(p.t, r) + 'Q' + onRim((p.t + t2) / 2, r * .9) + ' ' + onRim(t2, r); });
 });
+el('path', { d: thin }, $('silk')); el('path', { d: thick, class: 'edge' }, $('silk'));
 
 /* ---------- 선과 개념 ---------- */
 const curve = e => { const a = N[e.a], b = N[e.b]; return [a.x, a.y, (a.x + b.x) / 2 * .93, (a.y + b.y) / 2 * .93, b.x, b.y]; };
 const at = (q, t) => { const u = 1 - t; return [u * u * q[0] + 2 * u * t * q[2] + t * t * q[4], u * u * q[1] + 2 * u * t * q[3] + t * t * q[5]]; };
+const web = {};   // 평소의 선은 갈래마다 path 하나로 합친다. 밝힌 선만 그때 따로 만든다
 D.edges.forEach(e => {
-  const q = curve(e), inn = N[e.a].g === N[e.b].g; e.q = q; e.len = Math.hypot(q[0] - q[4], q[1] - q[5]);
-  e.el = el('path', { class: 'ln' + (inn ? ' in' : '') + (e.k === '~' ? ' eq' : ''), d: 'M' + q[0] + ' ' + q[1] + 'Q' + q[2] + ' ' + q[3] + ' ' + q[4] + ' ' + q[5], style: '--c:' + C(N[e.a].g) }, $('lns'));
+  const q = e.q = curve(e), k = N[e.a].g === N[e.b].g ? N[e.a].g : ''; e.len = Math.hypot(q[0] - q[4], q[1] - q[5]);
+  e.d = 'M' + q[0] + ' ' + q[1] + 'Q' + q[2].toFixed(1) + ' ' + q[3].toFixed(1) + ' ' + q[4] + ' ' + q[5]; web[k] = (web[k] || '') + e.d;
 });
+for (const k in web) el('path', k ? { class: 'ln in', d: web[k], style: '--c:' + C(k) } : { class: 'ln', d: web[k] }, $('lns'));
 D.nodes.forEach(n => {
   const g = el('g', { class: 'nd' + (n.e.length >= 8 ? ' big' : ''), 'data-id': n.id, transform: 'translate(' + n.x + ' ' + n.y + ')', style: '--c:' + C(n.g) }, $('nds')), i = el('g', { class: 'in' }, g);
   el('rect', { x: -n.w / 2, y: -H / 2, width: n.w, height: H, rx: H / 2 }, i);
@@ -573,15 +574,25 @@ D.groups.filter(g => D.sect[g.id]).forEach(g => {
 });
 
 /* ---------- 보는 자리(이동, 확대) ---------- */
-const svg = $('m'), cam = $('cam'); let V = { x: 0, y: 0, k: 1 }, anim = 0;
-const size = () => [$('map').clientWidth, $('map').clientHeight];
-function put() { const [w, h] = size(); cam.setAttribute('transform', 'translate(' + (w / 2 - V.x * V.k) + ' ' + (h / 2 - V.y * V.k) + ') scale(' + V.k + ')'); svg.classList.toggle('away', V.k < .5); }
+/* 움직이는 동안에는 이미 그린 그림을 통째로 밀고 늘리기만 한다(CSS transform). 멈추거나 그린 범위를 벗어날 때만 bake로 새로 그린다.
+   매 장면 cam의 배율을 바꾸면 글자 122개의 자리를 매번 다시 계산해서 심하게 느려진다. 그림은 보이는 칸보다 M배 크게 그려 둔다(web_style.css의 180%와 짝). */
+const svg = $('m'), cam = $('cam'), pan = $('pan'), M = 1.8; let V = { x: 0, y: 0, k: 1 }, B = { ...V }, R, anim = 0, rest = 0;
+const measure = () => { R = $('map').getBoundingClientRect(); }, size = () => [R.width, R.height]; measure();
+function bake() {
+  clearTimeout(rest); B = { ...V }; svg.classList.toggle('away', V.k < .5); pan.style.transform = 'none';
+  cam.setAttribute('transform', 'translate(' + (R.width * M / 2 - V.x * V.k) + ' ' + (R.height * M / 2 - V.y * V.k) + ') scale(' + V.k + ')');
+}
+function put() {
+  const s = V.k / B.k, x = (B.x - V.x) * V.k, y = (B.y - V.y) * V.k, out = (t, n) => Math.abs(t) + n / 2 > n * M / 2 * s + 1;
+  if (s > 2.4 || out(x, R.width) || out(y, R.height)) return bake();
+  pan.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; clearTimeout(rest); rest = setTimeout(bake, 170);
+}
 const lim = k => Math.max(.18, Math.min(2.6, k));
 function fly(to, at0) {
   cancelAnimationFrame(anim); to.k = lim(to.k);
-  if (at0 || still.matches) { V = to; put(); return; }
+  if (at0 || still.matches) { V = to; bake(); return; }
   const a = { ...V }, t0 = performance.now();
-  const f = t => { const p = Math.max(0, Math.min(1, (t - t0) / 420)), q = 1 - (1 - p) ** 3; V = { x: a.x + (to.x - a.x) * q, y: a.y + (to.y - a.y) * q, k: a.k * (to.k / a.k) ** q }; put(); if (p < 1) anim = requestAnimationFrame(f); };
+  const f = t => { const p = Math.max(0, Math.min(1, (t - t0) / 420)), q = 1 - (1 - p) ** 3; V = { x: a.x + (to.x - a.x) * q, y: a.y + (to.y - a.y) * q, k: a.k * (to.k / a.k) ** q }; if (p < 1) { put(); anim = requestAnimationFrame(f); } else bake(); };
   anim = requestAnimationFrame(f);
 }
 const whole = () => { const [w, h] = size(); return { x: 0, y: 14, k: Math.min(w / (D.W + 24), h / (D.H + 62)) }; };
@@ -596,16 +607,16 @@ function frame(ids, main) {
 const zoomAt = (f, cx, cy) => { const [w, h] = size(), k = lim(V.k * f), px = V.x + (cx - w / 2) / V.k, py = V.y + (cy - h / 2) / V.k; V = { x: px - (cx - w / 2) / k, y: py - (cy - h / 2) / k, k }; put(); };
 const step = f => fly({ x: V.x, y: V.y, k: V.k * f });
 $('zin').onclick = () => step(1.35); $('zout').onclick = () => step(1 / 1.35); $('zall').onclick = () => fly(whole());
-svg.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); const r = svg.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+svg.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX - R.left, e.clientY - R.top); }, { passive: false });
 const P = new Map(); let moved = 0, hit = null;
-svg.addEventListener('pointerdown', e => { if (e.button) return; cancelAnimationFrame(anim); if (!P.size) { moved = 0; hit = e.target.closest('.nd'); } P.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); });
+svg.addEventListener('pointerdown', e => { if (e.button) return; cancelAnimationFrame(anim); clearTimeout(soon); if (!P.size) { moved = 0; hit = e.target.closest('.nd'); } P.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); });
 svg.addEventListener('pointermove', e => {
   if (!P.has(e.pointerId)) { if (e.pointerType === 'mouse') hover(e.target.closest('.nd')); return; }
   const a = P.get(e.pointerId), b = [e.clientX, e.clientY];
   if (P.size === 1) { moved += Math.hypot(b[0] - a[0], b[1] - a[1]); if (moved > 5) { svg.classList.add('drag'); V.x -= (b[0] - a[0]) / V.k; V.y -= (b[1] - a[1]) / V.k; put(); } }
   else if (P.size === 2) {
-    moved = 99; const o = [...P.entries()].find(([i]) => i !== e.pointerId)[1], r = svg.getBoundingClientRect(), d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-    V.x -= (b[0] - a[0]) / 2 / V.k; V.y -= (b[1] - a[1]) / 2 / V.k; zoomAt(d(b, o) / Math.max(1, d(a, o)), (b[0] + o[0]) / 2 - r.left, (b[1] + o[1]) / 2 - r.top);
+    moved = 99; const o = [...P.entries()].find(([i]) => i !== e.pointerId)[1], d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    V.x -= (b[0] - a[0]) / 2 / V.k; V.y -= (b[1] - a[1]) / 2 / V.k; zoomAt(d(b, o) / Math.max(1, d(a, o)), (b[0] + o[0]) / 2 - R.left, (b[1] + o[1]) / 2 - R.top);
   }
   P.set(e.pointerId, b);
 });
@@ -614,18 +625,19 @@ svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up)
 svg.addEventListener('pointerleave', () => hover(null));
 
 /* ---------- 밝히기 ---------- */
-let now = { kind: '', id: '' }, over = null;
-function hover(g) { const id = g ? g.dataset.id : null; if (id === over || P.size) return; over = id; if (id) lightNode(id); else relight(); }
-function relight() { if (now.kind === 'n') lightNode(now.id); else if (now.kind === 't') lightThread(now.id); else dim(); }
+let now = { kind: '', id: '' }, over = null, soon = 0, lit = '';
+function hover(g) { const id = g ? g.dataset.id : null; if (id === over || P.size) return; over = id; clearTimeout(soon); soon = setTimeout(() => { if (id) lightNode(id); else relight(); }, id ? 60 : 110); }   // 스치기만 한 개념은 밝히지 않는다
+function relight() { if (now.kind === 'n') lightNode(now.id); else if (now.kind === 't') lightThread(now.id); else if (lit) { dim(); lit = ''; } }
 function dim() {
-  svg.classList.remove('focus'); svg.querySelectorAll('.hot,.me').forEach(x => x.classList.remove('hot', 'me')); svg.querySelectorAll('.num').forEach(x => x.remove()); $('wds').textContent = ''; $('ahs').textContent = '';
+  svg.classList.remove('focus'); ['hls', 'ahs', 'wds'].forEach(i => { $(i).textContent = ''; }); svg.querySelectorAll('.num').forEach(x => x.remove());
+  [...$('hns').children].forEach(x => { x.classList.remove('hot', 'me'); $('nds').appendChild(x); });
 }
 function light(nodes, edges, me, tint) {
   dim(); svg.classList.add('focus');
-  nodes.forEach(id => N[id].el.classList.add('hot')); if (me) N[me].el.classList.add('me');
+  nodes.forEach(id => { N[id].el.classList.add('hot'); $('hns').appendChild(N[id].el); }); if (me) N[me].el.classList.add('me');
   const boxes = nodes.map(id => [N[id].x, N[id].y, N[id].w / 2 + 3, H / 2 + 2]);
   edges.forEach(e => {
-    const c = C(tint(e)); e.el.classList.add('hot'); e.el.style.setProperty('--c2', c); e.el.parentNode.appendChild(e.el);
+    const c = C(tint(e)); el('path', { class: 'hl' + (e.k === '~' ? ' eq' : ''), d: e.d, style: '--c2:' + c }, $('hls'));
     if (e.k === '>') {                                   // 화살촉은 이름표 바로 앞에
       const b = N[e.b]; let t = 1; while (t > .5) { const [x, y] = at(e.q, t); if (Math.abs(x - b.x) > b.w / 2 + 2 || Math.abs(y - b.y) > H / 2 + 2) break; t -= .008; }
       const [x, y] = at(e.q, t), [x0, y0] = at(e.q, t - .04), r = Math.atan2(y - y0, x - x0) * 180 / Math.PI;
@@ -640,9 +652,9 @@ function light(nodes, edges, me, tint) {
     }
   });
 }
-const lightNode = id => light([id, ...N[id].e.map(e => other(e, id).id)], N[id].e, id, e => other(e, id).g);
+const lightNode = id => { if (lit !== id) { lit = id; light([id, ...N[id].e.map(e => other(e, id).id)], N[id].e, id, e => other(e, id).g); } };
 function lightThread(id) {
-  const t = T[id]; light(t.n, D.edges.filter(e => t.n.includes(e.a) && t.n.includes(e.b)), null, e => N[e.b].g);
+  if (lit === 't-' + id) return; lit = 't-' + id; const t = T[id]; light(t.n, D.edges.filter(e => t.n.includes(e.a) && t.n.includes(e.b)), null, e => N[e.b].g);
   t.n.forEach((n, i) => { const g = el('g', { class: 'num', transform: 'translate(' + (-N[n].w / 2 - 3) + ' -11)' }, N[n].el); el('circle', { r: 9.5 }, g); el('text', { y: .5 }, g).textContent = i + 1; });
 }
 
@@ -683,11 +695,12 @@ function sideThread(id) {
 /* 주소의 # 뒤가 지금 보는 것이다. 그래서 뒤로 가기가 그대로 통한다 */
 const where = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
 const go = id => { if (where() === id) return show(); if (id) location.hash = id; else { history.pushState(null, '', location.pathname + location.search); show(); } };
+const goal = () => now.kind === 'n' ? frame([now.id, ...N[now.id].e.map(e => other(e, now.id).id)], now.id) : now.kind === 't' ? frame(T[now.id].n) : home();
 function show(first) {
-  const h = where(), side = $('side'); over = null;
-  if (N[h]) { now = { kind: 'n', id: h }; side.innerHTML = sideNode(h); fly(frame([h, ...N[h].e.map(e => other(e, h).id)], h), first); }
-  else if (h.startsWith('t-') && T[h.slice(2)]) { now = { kind: 't', id: h.slice(2) }; side.innerHTML = sideThread(now.id); fly(frame(T[now.id].n), first); }
-  else { now = { kind: '', id: '' }; side.innerHTML = sideHome(); fly(home(), first); }
+  const h = where(), side = $('side'); over = null; clearTimeout(soon);
+  if (N[h]) { now = { kind: 'n', id: h }; side.innerHTML = sideNode(h); fly(goal(), first); }
+  else if (h.startsWith('t-') && T[h.slice(2)]) { now = { kind: 't', id: h.slice(2) }; side.innerHTML = sideThread(now.id); fly(goal(), first); }
+  else { now = { kind: '', id: '' }; side.innerHTML = sideHome(); fly(goal(), first); }
   relight(); side.scrollTop = 0; document.title = (now.kind === 'n' ? N[now.id].t + ' · ' : now.kind === 't' ? T[now.id].t + ' · ' : '') + '개념 거미줄';
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { closeHits(); go(b.dataset.go); } });
@@ -695,7 +708,7 @@ addEventListener('hashchange', () => show()); addEventListener('popstate', () =>
 const point = id => { svg.querySelectorAll('.pt').forEach(x => x.classList.remove('pt')); if (N[id]) N[id].el.classList.add('pt'); };
 $('side').addEventListener('pointerover', e => { if (e.pointerType === 'mouse') point(e.target.closest('[data-go]')?.dataset.go); });
 $('side').addEventListener('pointerleave', () => point(''));
-addEventListener('resize', () => { if (now.kind) put(); else fly(home(), true); });
+addEventListener('resize', () => { const w = R.width; measure(); if (R.width !== w || !now.kind && !small.matches) fly(goal(), true); else bake(); });   // 휴대폰 글자판이나 주소창 때문에 높이만 바뀌면 보던 자리를 지킨다
 
 /* ---------- 찾기 ---------- */
 const PLAIN = { '²': '2', '⁺': '+', '⁻': '-', '₁': '1', '₂': '2', '₃': '3' };
