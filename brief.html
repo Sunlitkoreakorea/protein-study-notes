@@ -430,7 +430,7 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
 <div class="b">
   <nav class="b-nav">
     <a class="icon-btn back" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>처음 화면</a>
-    <button class="icon-btn" id="themeBtn" type="button"></button>
+    <span style="display:flex;align-items:center;gap:8px"><button class="icon-btn" id="themeBtn" type="button"></button><span data-sync-slot></span></span>
   </nav>
   <h1>세포생물학 기말 · 아침 요약</h1>
   <p class="lead">노란 칸부터 보세요. 시간이 없으면 노란 칸과 맨 아래 서술형 쓰는 법을 먼저 보세요.</p>
@@ -619,5 +619,6 @@ const t0 = read('cellbio-theme'); if (t0) root.dataset.theme = t0;
 paintThemeBtn();
 themeBtn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; write('cellbio-theme', root.dataset.theme); paintThemeBtn(); });
 </script>
+<script src="/sync/sync.js" defer></script>
 </body>
 </html>

@@ -501,7 +501,7 @@ body.star-only .unit:not(.u-star) .q:not(.q-star){display:none}
 <div class="hub">
   <header class="hub-top">
     <div><h1>세포생물학 기말고사 대비</h1><p>세포생물학의 이해 · 수업 날짜별로 정리한 학습 페이지와 퀴즈</p></div>
-    <button class="icon-btn" id="themeBtn" type="button"><svg class="i"><use href="#i-moon"/></svg><span>어두운 화면</span></button>
+    <span style="display:flex;align-items:center;gap:8px"><button class="icon-btn" id="themeBtn" type="button"><svg class="i"><use href="#i-moon"/></svg><span>어두운 화면</span></button><span data-sync-slot></span></span>
   </header>
   <a class="runc qz br1" href="brief.html"><div><h2>시험 날 아침 요약</h2><p>수업마다 꼭 알아야 할 것만 두 쪽에 모았습니다. 출제 예고, 기출, 꼭 외울 것이 맨 위에 있습니다.</p></div><span class="rg">요약 보기<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a class="runc" id="runc"></a>
@@ -700,5 +700,6 @@ const t0 = read('cellbio-theme'); if (t0) root.dataset.theme = t0;
 paintThemeBtn();
 themeBtn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; write('cellbio-theme', root.dataset.theme); paintThemeBtn(); });
 </script>
+<script src="/sync/sync.js" defer></script>
 </body>
 </html>

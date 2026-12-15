@@ -497,7 +497,7 @@ dialog.eps::backdrop{background:rgba(8,12,10,.55)}
     <button class="icon-btn sq back" id="prev" type="button" aria-label="이전 화" title="이전 화 (←)"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>
     <button class="icon-btn sq" id="next" type="button" aria-label="다음 화" title="다음 화 (→)"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>
     <button class="icon-btn" id="openList" type="button"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>회차</button>
-    <button class="icon-btn sq" id="themeBtn" type="button"></button>
+    <button class="icon-btn sq" id="themeBtn" type="button"></button><span data-sync-slot="tight"></span>
   </div>
   <div class="rb-bar"><i id="rbBar"></i></div>
 </header>
@@ -8425,5 +8425,6 @@ if (location.hash !== '#' + start) history.replaceState(null, '', '#' + start);
 route();
 if (cur < 0) { history.replaceState(null, '', '#' + EPS[0].id); route(); }
 </script>
+<script src="/sync/sync.js" defer></script>
 </body>
 </html>

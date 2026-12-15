@@ -493,7 +493,7 @@ ol.w-ls .w-why{padding-left:29px}
     <a class="icon-btn back" href="index.html" aria-label="기말고사 대비 첫 화면으로"><svg class="i"><use href="#i-arrow"/></svg><span>기말 대비</span></a>
     <h1>개념 거미줄</h1>
     <div class="w-find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="개념 찾기" autocomplete="off" aria-label="개념 찾기" aria-controls="hits"><ul class="w-hits" id="hits" hidden></ul></div>
-    <button class="icon-btn" id="themeBtn" type="button"></button>
+    <button class="icon-btn" id="themeBtn" type="button"></button><span data-sync-slot="tight"></span>
   </header>
   <div class="w-map" id="map">
     <div class="w-pan" id="pan"><svg class="m" id="m" role="img" aria-label="개념들이 선으로 이어진 지도. 같은 내용이 설명 칸의 갈래별 개념 목록에도 있습니다."><g id="cam"><g class="silk" id="silk"></g><g id="secs"></g><g id="lns"></g><g id="nds"></g><g id="hls"></g><g id="ahs"></g><g id="hns"></g><g class="wd" id="wds"></g></g></svg></div>
@@ -739,5 +739,6 @@ paintTheme();
 themeBtn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('cellbio-theme', root.dataset.theme); } catch (e) {} paintTheme(); });
 show(true);
 </script>
+<script src="/sync/sync.js" defer></script>
 </body>
 </html>
